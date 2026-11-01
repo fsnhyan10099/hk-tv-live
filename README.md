@@ -71,6 +71,23 @@ icon 支持外链或同目录相对路径（如 `icon-goldrama.png`）；pool �
 3. 找到可用源后缓存下来，下次直接秒开；全部失败才提示改用官方 App。
 手动点「🔄 重搜」可随时强制重新搜索。
 
+## 部署到 GitHub Pages（永久链接，推荐）
+
+仓库已初始化好（main 分支），在你**能访问 GitHub 的电脑**上执行：
+
+```bash
+cd hk-tv-live                         # 进入仓库目录
+git remote add origin https://github.com/<你的用户名>/hk-tv-live.git
+git branch -M main
+git push -u origin main
+```
+
+推送后在 GitHub 仓库 **Settings → Pages → Build and deployment → Source 选 Deploy from a branch → 选 `main` / `root` → Save**。
+约 1 分钟后访问：`https://<你的用户名>.github.io/hk-tv-live/`
+
+> GitHub Pages 默认开放 CORS（`access-control-allow-origin: *`），因此应用里的「↻ 更新源」拉取同目录 `channels.json` 完全可用。
+> 以后要增删频道或换源，只需改仓库里的 `channels.json` 重新 push，所有用户刷新即更新；若把仓库协作者加上助手，他也能直接帮你推更新。
+
 ## 说明
 - 播放使用 hls.js（Android/Chrome）与原生 HLS（iOS）自适应，支持全屏、横屏、上/下台切换。
 - 直播源为社区公开源，稳定性不保证，失效后由应用的自动搜源能力兜底；若公开列表里也无该频道可用源，则需人工更新。
