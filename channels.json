@@ -1,268 +1,167 @@
 [
   {
     "name": "翡翠台 Jade",
-    "sub": "TVB 主频道 · 1080p · 自动搜源",
-    "icon": "",
-    "kw": [
-      "jade"
-    ],
-    "url": "http://103.172.187.30:12000/stream/mytv/null-1/master.m3u8",
+    "sub": "TVB 主频道 · 实测可用",
+    "icon": "https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/TVB1.png",
+    "kw": ["翡翠台", "jade"],
+    "url": "/proxy?url=http%3A%2F%2F120.198.95.220%3A9901%2Ftsfile%2Flive%2F1004_1.m3u8%3Fkey%3Dtxiptv",
     "pool": [
-      "http://103.172.187.30:12000/stream/mytv/null-1/master.m3u8"
+      "/proxy?url=http%3A%2F%2F120.198.95.220%3A9901%2Ftsfile%2Flive%2F1004_1.m3u8%3Fkey%3Dtxiptv",
+      "http://120.198.95.220:9901/tsfile/live/1004_1.m3u8?key=txiptv"
     ]
   },
   {
-    "name": "明珠台 Golden Jade",
-    "sub": "英语频道 · 1080p · 自动搜源",
-    "icon": "",
-    "kw": [
-      "golden"
-    ],
-    "url": "http://103.172.187.30:12000/stream/mytv/null-12/master.m3u8",
+    "name": "无线新闻台 TVB News",
+    "sub": "TVB 24小时粤语新闻 · 秒开高清",
+    "icon": "https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/TVB1.png",
+    "kw": ["无线新闻", "tvbnews"],
+    "url": "https://h5cdn3.kylintv.tv/live/tvbnews_iphone.m3u8",
     "pool": [
-      "http://103.172.187.30:12000/stream/mytv/null-12/master.m3u8"
+      "https://h5cdn3.kylintv.tv/live/tvbnews_iphone.m3u8",
+      "/proxy?url=https%3A%2F%2Fh5cdn3.kylintv.tv%2Flive%2Ftvbnews_iphone.m3u8"
     ]
   },
   {
-    "name": "剧集台 Asian Drama",
-    "sub": "港剧 · 1080p · 自动搜源",
-    "icon": "",
-    "kw": [
-      "asiandrama",
-      "asian drama"
-    ],
-    "url": "http://103.172.187.30:12000/stream/mytv/null-11/master.m3u8",
+    "name": "HOY TV (77台)",
+    "sub": "香港开电视 · 免地域限制中转",
+    "icon": "https://i.imgur.com/NfVZPTT.png",
+    "kw": ["hoy tv", "hoy"],
+    "url": "/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Fhoy%2Fstream.m3u8",
     "pool": [
-      "http://103.172.187.30:12000/stream/mytv/null-11/master.m3u8"
+      "/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Fhoy%2Fstream.m3u8",
+      "/proxy?url=https%3A%2F%2Fhoytv-live-stream.hoy.tv%2Fch77%2Findex.m3u8"
     ]
   },
   {
-    "name": "美亚电影台",
-    "sub": "华语电影 · 1080p · 自动搜源",
-    "icon": "",
-    "kw": [
-      "meiah",
-      "mei ah"
-    ],
-    "url": "http://103.172.187.30:12000/stream/mytv/null-9/master.m3u8",
+    "name": "HOY 资讯台 (78台)",
+    "sub": "新闻财经资讯 · 免地域限制中转",
+    "icon": "https://i.imgur.com/LNokYLQ.png",
+    "kw": ["hoy infotainment", "hoy78"],
+    "url": "/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Fhoy78%2Fstream.m3u8",
     "pool": [
-      "http://103.172.187.30:12000/stream/mytv/null-9/master.m3u8",
-      "http://103.172.187.30:12000/stream/mytv/null-2/master.m3u8",
-      "http://103.172.187.30:12000/stream/mytv/null-10/master.m3u8"
+      "/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Fhoy78%2Fstream.m3u8",
+      "/proxy?url=https%3A%2F%2Fhoytv-live-stream.hoy.tv%2Fch78%2Findex.m3u8"
     ]
   },
   {
-    "name": "黄金华剧台",
-    "sub": "TVB 华语剧集 · 1080p · 自动搜源",
-    "icon": "",
-    "kw": [
-      "华剧",
-      "huaju"
-    ],
-    "url": "http://103.172.187.30:12000/stream/mytv/null-8/master.m3u8",
+    "name": "Now 新闻台",
+    "sub": "香港 Now TV 24小时新闻",
+    "icon": "https://i.imgur.com/LNokYLQ.png",
+    "kw": ["now新闻", "now tv"],
+    "url": "/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Fnow%2Fstream.m3u8",
     "pool": [
-      "http://103.172.187.30:12000/stream/mytv/null-8/master.m3u8"
-    ]
-  },
-  {
-    "name": "中国电影频道",
-    "sub": "CHINA MOVIE · 1080p · 自动搜源",
-    "icon": "",
-    "kw": [
-      "china movie",
-      "中国电影"
-    ],
-    "url": "http://103.172.187.30:12000/stream/mytv/null-3/master.m3u8",
-    "pool": [
-      "http://103.172.187.30:12000/stream/mytv/null-3/master.m3u8"
-    ]
-  },
-  {
-    "name": "创世电视 Creation TV",
-    "sub": "香港免费台 17 · 1080p · 自动搜源",
-    "icon": "",
-    "kw": [
-      "creation"
-    ],
-    "url": "http://103.172.187.30:12000/stream/mytv/null-4/master.m3u8",
-    "pool": [
-      "http://103.172.187.30:12000/stream/mytv/null-4/master.m3u8"
+      "/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Fnow%2Fstream.m3u8"
     ]
   },
   {
     "name": "港台电视 31",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "rthktv31",
-      "rthk tv 31"
-    ],
-    "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
+    "sub": "RTHK TV 31 · 综合粤语频道",
+    "icon": "https://i.imgur.com/kf818kM.png",
+    "kw": ["rthktv31", "港台31"],
+    "url": "/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Frthk31%2Fstream.m3u8",
     "pool": [
-      "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
-      "https://rthklive1-lh.akamaihd.net/i/rthk31_1@167495/master.m3u8",
-      "https://www.rthk.hk/feeds/dtt/rthktv31_https.m3u8"
+      "/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Frthk31%2Fstream.m3u8",
+      "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8"
     ]
   },
   {
     "name": "港台电视 32",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "rthktv32"
-    ],
-    "url": "https://rthktv32-live.akamaized.net/hls/live/2036819/RTHKTV32/master.m3u8",
+    "sub": "RTHK TV 32 · 现场直播及体育",
+    "icon": "https://i.imgur.com/MXLuUoU.png",
+    "kw": ["rthktv32", "港台32"],
+    "url": "/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Frthk32%2Fstream.m3u8",
     "pool": [
-      "https://rthktv32-live.akamaized.net/hls/live/2036819/RTHKTV32/master.m3u8",
-      "https://rthklive2-lh.akamaihd.net/i/rthk32_1@168450/master.m3u8"
+      "/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Frthk32%2Fstream.m3u8",
+      "/proxy?url=https%3A%2F%2Frthktv32-live.akamaized.net%2Fhls%2Flive%2F2036819%2FRTHKTV32%2Fmaster.m3u8"
     ]
   },
   {
-    "name": "港台电视 33",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "rthktv33"
-    ],
-    "url": "https://rthktv33-live.akamaized.net/hls/live/2101641/RTHKTV33/master.m3u8",
+    "name": "凤凰卫视香港台",
+    "sub": "粤语综合资讯 · 双线备用",
+    "icon": "https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Phoenix1.png",
+    "kw": ["凤凰香港", "phoenix hk"],
+    "url": "/proxy?url=http%3A%2F%2F183.239.108.37%3A1698%2Fhls%2F97%2Findex.m3u8",
     "pool": [
-      "https://rthktv33-live.akamaized.net/hls/live/2101641/RTHKTV33/master.m3u8",
-      "https://www.rthk.hk/feeds/dtt/rthktv33_https.m3u8"
-    ]
-  },
-  {
-    "name": "港台电视 34",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "rthktv34"
-    ],
-    "url": "https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/master.m3u8",
-    "pool": [
-      "https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/master.m3u8"
-    ]
-  },
-  {
-    "name": "港台电视 35",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "rthktv35"
-    ],
-    "url": "https://rthktv35-live.akamaized.net/hls/live/2101643/RTHKTV35/master.m3u8",
-    "pool": [
-      "https://rthktv35-live.akamaized.net/hls/live/2101643/RTHKTV35/master.m3u8"
-    ]
-  },
-  {
-    "name": "HOY TV",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "hoy tv"
-    ],
-    "url": "https://hoytv-live-stream.hoy.tv/ch77/index.m3u8",
-    "pool": [
-      "https://hoytv-live-stream.hoy.tv/ch77/index.m3u8",
-      "https://hoytv-live-stream.hoy.tv/ch77/index-fhd.m3u8",
-      "https://cdn.qd.je/163189/hoy2"
-    ]
-  },
-  {
-    "name": "HOY 资讯台",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "hoy infotainment"
-    ],
-    "url": "https://hoytv-live-stream.hoy.tv/ch78/index.m3u8",
-    "pool": [
-      "https://hoytv-live-stream.hoy.tv/ch78/index.m3u8",
-      "https://hoytv-live-stream.hoy.tv/ch78/index-fhd.m3u8"
-    ]
-  },
-  {
-    "name": "香港国际财经台",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "hong kong international business"
-    ],
-    "url": "https://hoytv-live-stream.hoy.tv/ch76/index-fhd.m3u8",
-    "pool": [
-      "https://hoytv-live-stream.hoy.tv/ch76/index-fhd.m3u8"
+      "/proxy?url=http%3A%2F%2F183.239.108.37%3A1698%2Fhls%2F97%2Findex.m3u8",
+      "/proxy?url=http%3A%2F%2F120.198.95.220%3A9901%2Ftsfile%2Flive%2F1037_1.m3u8%3Fkey%3Dtxiptv",
+      "http://183.239.108.37:1698/hls/97/index.m3u8"
     ]
   },
   {
     "name": "凤凰卫视中文台",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "phoenix chinese"
-    ],
-    "url": "http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8",
+    "sub": "华语综合频道 · 实测可用",
+    "icon": "https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Phoenix1.png",
+    "kw": ["凤凰中文", "phoenix chinese"],
+    "url": "/proxy?url=http%3A%2F%2F120.198.95.220%3A9901%2Ftsfile%2Flive%2F1036_1.m3u8%3Fkey%3Dtxiptv",
     "pool": [
-      "http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8"
+      "/proxy?url=http%3A%2F%2F120.198.95.220%3A9901%2Ftsfile%2Flive%2F1036_1.m3u8%3Fkey%3Dtxiptv",
+      "http://120.198.95.220:9901/tsfile/live/1036_1.m3u8?key=txiptv"
     ]
   },
   {
     "name": "凤凰卫视资讯台",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "phoenix infonews"
-    ],
-    "url": "http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8",
+    "sub": "24小时全球新闻资讯",
+    "icon": "https://i.imgur.com/mt4h3VO.png",
+    "kw": ["凤凰资讯", "phoenix infonews"],
+    "url": "/proxy?url=http%3A%2F%2F183.236.161.115%3A8960%2Flive1171.m3u8",
     "pool": [
-      "http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8"
+      "/proxy?url=http%3A%2F%2F183.236.161.115%3A8960%2Flive1171.m3u8",
+      "http://183.236.161.115:8960/live1171.m3u8"
     ]
   },
   {
-    "name": "BSTV 香港",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "bstv"
-    ],
-    "url": "http://202.69.67.66:443/webcast/bshdlive-pc/playlist.m3u8",
+    "name": "凤凰卫视电影台",
+    "sub": "精选电影频道",
+    "icon": "https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Phoenix1.png",
+    "kw": ["凤凰电影"],
+    "url": "/proxy?url=http%3A%2F%2F221.7.175.154%3A8445%2Ftsfile%2Flive%2F1022_1.m3u8%3Fkey%3Dtxiptv%26playlive%3D1%26authid%3D0",
     "pool": [
-      "http://202.69.67.66:443/webcast/bshdlive-pc/playlist.m3u8"
+      "/proxy?url=http%3A%2F%2F221.7.175.154%3A8445%2Ftsfile%2Flive%2F1022_1.m3u8%3Fkey%3Dtxiptv%26playlive%3D1%26authid%3D0",
+      "http://221.7.175.154:8445/tsfile/live/1022_1.m3u8?key=txiptv&playlive=1&authid=0"
     ]
   },
   {
-    "name": "天映电影台",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "celestial"
-    ],
-    "url": "http://103.58.160.157:8278/720-CELESTIALMOVIES/playlist.m3u8",
+    "name": "美亚电影台 C+",
+    "sub": "华语及港产电影 · 实测可用",
+    "icon": "https://i.imgur.com/laGiFM1.png",
+    "kw": ["meiah", "美亚"],
+    "url": "/proxy?url=http%3A%2F%2Fottproxy2.ist.ooo%2Flivehls%2FMOB-U1-NO%2F03.m3u8",
     "pool": [
-      "http://103.58.160.157:8278/720-CELESTIALMOVIES/playlist.m3u8"
+      "/proxy?url=http%3A%2F%2Fottproxy2.ist.ooo%2Flivehls%2FMOB-U1-NO%2F03.m3u8",
+      "http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/03.m3u8"
     ]
   },
   {
-    "name": "Pet Club TV",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "pet club"
-    ],
-    "url": "https://petclub-samsungaus.amagi.tv/playlist.m3u8",
+    "name": "香港卫视",
+    "sub": "香港卫视综合台 · 秒开直连",
+    "icon": "icon-goldrama.png",
+    "kw": ["香港卫视"],
+    "url": "https://piccpndali.v.myalicdn.com/audio/xianggangweishi_2.m3u8",
     "pool": [
-      "https://petclub-samsungaus.amagi.tv/playlist.m3u8"
+      "https://piccpndali.v.myalicdn.com/audio/xianggangweishi_2.m3u8",
+      "https://piccpndks.v.kcdnvip.com/audio/xianggangweishi_2/index.m3u8?playHost=piccpndks.v.kcdnvip.com"
     ]
   },
   {
-    "name": "ViuTV",
-    "sub": "⚠️ 受限 · 多数网络不可看 · 自动搜源",
-    "icon": "",
-    "kw": [
-      "viutv"
-    ],
-    "url": "http://61.238.6.49:8000/bysid/99",
+    "name": "澳视澳门",
+    "sub": "TDM 澳门粤语综合 · 1080p",
+    "icon": "icon-creation.png",
+    "kw": ["澳视澳门"],
+    "url": "https://live5.tdm.com.mo/ch1/ch1.live/chunklist_w526431840.m3u8",
     "pool": [
-      "http://61.238.6.49:8000/bysid/99"
+      "https://live5.tdm.com.mo/ch1/ch1.live/chunklist_w526431840.m3u8",
+      "/proxy?url=https%3A%2F%2Flive5.tdm.com.mo%2Fch1%2Fch1.live%2Fchunklist_w526431840.m3u8"
+    ]
+  },
+  {
+    "name": "澳门资讯",
+    "sub": "TDM 澳门新闻财经 · 1080p",
+    "icon": "icon-chinamovie.png",
+    "kw": ["澳门资讯"],
+    "url": "https://live5.tdm.com.mo/ch5/info_ch5.live/chunklist_w1574417638.m3u8",
+    "pool": [
+      "https://live5.tdm.com.mo/ch5/info_ch5.live/chunklist_w1574417638.m3u8",
+      "/proxy?url=https%3A%2F%2Flive5.tdm.com.mo%2Fch5%2Finfo_ch5.live%2Fchunklist_w1574417638.m3u8"
     ]
   }
 ]
