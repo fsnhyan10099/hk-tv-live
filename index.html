@@ -17,7 +17,8 @@
   header{padding:10px 14px;background:linear-gradient(90deg,#0d2a47,#0b1622);
     display:flex;align-items:center;gap:10px;border-bottom:1px solid #1d3350}
   header h1{font-size:17px;margin:0;font-weight:600}
-  header .live{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;text-align:right}
+  header .live{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;text-align:right;cursor:pointer;user-select:none}
+  header .live:hover{color:var(--txt)}
   .dot{width:8px;height:8px;border-radius:50%;background:#3ad07a;box-shadow:0 0 8px #3ad07a;flex:none}
   .dot.off{background:#d05a5a;box-shadow:none}
   .dot.search{background:#f0b429;box-shadow:0 0 8px #f0b429;animation:pulse 1s infinite}
@@ -25,32 +26,42 @@
   .stage{flex:1;position:relative;background:#000;min-height:0}
   video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
   .stage .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    color:var(--muted);font-size:14px;text-align:center;padding:20px;background:#0b1622}
+    color:var(--muted);font-size:14px;text-align:center;padding:20px;background:#0b1622;line-height:1.6}
   .fs-btn{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);border:1px solid #2a4a6b;
-    color:#fff;border-radius:8px;padding:6px 10px;font-size:13px}
+    color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
   .controls{display:flex;gap:8px;padding:8px 12px;background:var(--panel)}
   .controls button{flex:1;background:#1c3450;border:1px solid #2a4a6b;color:var(--txt);
-    border-radius:10px;padding:10px;font-size:14px}
+    border-radius:10px;padding:10px;font-size:14px;cursor:pointer}
   .controls button:active{background:#2a4a6b}
   .controls button.ghost{background:transparent;color:var(--accent)}
+  /* 手动选源（线路切换）栏 */
+  .sources-bar{display:none;align-items:center;gap:6px;padding:6px 12px;background:#0f1e30;
+    border-top:1px solid #1d3350;overflow-x:auto;scrollbar-width:thin}
+  .sources-bar.show{display:flex}
+  .sources-bar .s-label{font-size:12px;color:var(--muted);white-space:nowrap;margin-right:2px;flex:none}
+  .src-chip{flex:none;background:#172b44;border:1px solid #2a4a6b;color:#c9ddf2;
+    border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;white-space:nowrap;transition:all .15s}
+  .src-chip:hover{border-color:var(--accent);color:#fff}
+  .src-chip.active{background:#1e6bb8;border-color:#4db2ff;color:#fff;font-weight:600;box-shadow:0 0 8px rgba(43,157,244,.35)}
+  .src-chip.trying{border-color:#f0b429;color:#ffdf8e;animation:pulse 1s infinite}
+  .src-chip.fail{opacity:.6;border-color:#6b2a2a;color:#d98c8c}
   .toolbar{display:flex;gap:8px;padding:8px 12px;background:var(--panel);border-top:1px solid #1d3350}
-  .toolbar input{flex:1;background:#0d1f33;border:1px solid #2a4a6b;color:var(--txt);
+  .toolbar input{flex:1;background:#0d1f33;border:1px solid #2a4a6b;color(--txt);color:var(--txt);
     border-radius:10px;padding:9px 12px;font-size:14px;outline:none}
   .toolbar button{background:transparent;border:1px solid #2a4a6b;color:var(--muted);
-    border-radius:10px;padding:9px 12px;font-size:13px;white-space:nowrap}
+    border-radius:10px;padding:9px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
   .toolbar button.on{color:#ffcf6b;border-color:#ffcf6b}
-  .ch .star{margin-left:auto;font-size:18px;color:#3a4f66;padding:0 4px;background:none;border:none}
+  .ch .star{margin-left:auto;font-size:18px;color:#3a4f66;padding:0 4px;background:none;border:none;cursor:pointer}
   .ch .star.on{color:#ffcf6b}
   .ch .meta{display:flex;flex-direction:column}
-  .ch .badge{font-size:11px;color:#ffcf6b}
-  .channels{overflow-y:auto;background:var(--panel);border-top:1px solid #1d3350;max-height:38%}
+  .channels{overflow-y:auto;background:var(--panel);border-top:1px solid #1d3350;max-height:36%}
   .ch{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #16273d;cursor:pointer}
   .ch:active{background:#1c3450}
   .ch.active{background:#16304a}
   .ch .ic{width:42px;height:42px;border-radius:8px;object-fit:cover;background:#0d2036;flex:none}
   .ch .nm{font-size:15px}
   .ch .sub{font-size:12px;color:var(--muted);margin-top:2px}
-  .ch .badge{margin-left:auto;font-size:11px;color:#ffcf6b;display:flex;align-items:center;gap:4px}
+  .ch .badge{margin-left:auto;font-size:11px;color:#ffcf6b;display:flex;align-items:center;gap:4px;white-space:nowrap}
   .bar{height:env(safe-area-inset-bottom,0)}
 </style>
 </head>
@@ -58,12 +69,14 @@
 <div class="app">
   <header>
     <h1>📺 香港电视直播</h1>
-    <div class="live"><span class="dot off" id="statusDot"></span><span id="statusTxt">未连接</span></div>
+    <div class="live" id="liveStatus" title="点击可快捷切换下一条直播源">
+      <span class="dot off" id="statusDot"></span><span id="statusTxt">未连接</span>
+    </div>
   </header>
 
   <div class="stage">
-    <video id="video" playsinline webkit-playsinline x5-playsinline></video>
-    <div class="ph" id="placeholder">请选择下方频道开始观看<br>（源失效会自动重新搜索）</div>
+    <video id="video" autoplay playsinline webkit-playsinline x5-playsinline></video>
+    <div class="ph" id="placeholder">请选择下方频道开始观看<br>（支持手动点选直播源，源失效也会自动重搜）</div>
     <button class="fs-btn" id="fsBtn">全屏</button>
   </div>
 
@@ -74,6 +87,8 @@
     <button id="searchBtn" class="ghost">🔄 重搜</button>
     <button id="updateBtn" class="ghost">↻ 更新源</button>
   </div>
+
+  <div class="sources-bar" id="sourcesBar"></div>
 
   <div class="toolbar">
     <input id="search" type="search" placeholder="搜索频道名称…" autocomplete="off">
@@ -86,110 +101,81 @@
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <script>
-// 频道定义：url 为默认源；pool 为内置备用源；kw 用于联网从公开列表里匹配同名/同 tvg-id 频道
 const ICON = {
   jade:"https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/TVB1.png",
   golden:"https://i.imgur.com/lPYxsUr.png",
-  asian:"https://i.imgur.com/wqtN7mH.png",
   meiah:"https://i.imgur.com/laGiFM1.png",
   r31:"https://i.imgur.com/kf818kM.png", r32:"https://i.imgur.com/MXLuUoU.png",
-  r33:"https://i.imgur.com/2MProun.png", r34:"https://i.imgur.com/Kq5A6Qn.png", r35:"https://i.imgur.com/FQmNKDS.png",
   hoy:"https://i.imgur.com/NfVZPTT.png", hoyInfo:"https://i.imgur.com/LNokYLQ.png",
-  hoyBiz:"https://i.imgur.com/jaIdkbz.png", bstv:"https://i.imgur.com/GVYSSgm.png",
-  celestial:"https://i.imgur.com/Mb5ssnu.png", petclub:"https://i.imgur.com/ykPNNwQ.png",
+  celestial:"https://i.imgur.com/Mb5ssnu.png",
   phxCN:"https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Phoenix1.png",
   phxInfo:"https://i.imgur.com/mt4h3VO.png",
   goldrama:"icon-goldrama.png", chinamovie:"icon-chinamovie.png", creation:"icon-creation.png"
 };
+
 let CHANNELS = [
-  // —— 常用稳定源（mytv 中转，实测可直连）——
-  { name:"翡翠台 Jade", sub:"TVB 主频道 · 1080p · 自动搜源", icon:ICON.jade,
-    kw:["jade"], url:"http://103.172.187.30:12000/stream/mytv/null-1/master.m3u8",
-    pool:["http://103.172.187.30:12000/stream/mytv/null-1/master.m3u8"] },
-  { name:"明珠台 Golden Jade", sub:"英语频道 · 1080p · 自动搜源", icon:ICON.golden,
-    kw:["golden"], url:"http://103.172.187.30:12000/stream/mytv/null-12/master.m3u8",
-    pool:["http://103.172.187.30:12000/stream/mytv/null-12/master.m3u8"] },
-  { name:"剧集台 Asian Drama", sub:"港剧 · 1080p · 自动搜源", icon:ICON.asian,
-    kw:["asiandrama","asian drama"], url:"http://103.172.187.30:12000/stream/mytv/null-11/master.m3u8",
-    pool:["http://103.172.187.30:12000/stream/mytv/null-11/master.m3u8"] },
-  { name:"美亚电影台", sub:"华语电影 · 1080p · 自动搜源", icon:ICON.meiah,
-    kw:["meiah","mei ah"], url:"http://103.172.187.30:12000/stream/mytv/null-9/master.m3u8",
-    pool:["http://103.172.187.30:12000/stream/mytv/null-9/master.m3u8",
-          "http://103.172.187.30:12000/stream/mytv/null-2/master.m3u8",
-          "http://103.172.187.30:12000/stream/mytv/null-10/master.m3u8"] },
-  { name:"黄金华剧台", sub:"TVB 华语剧集 · 1080p · 自动搜源", icon:ICON.goldrama,
-    kw:["华剧","huaju"], url:"http://103.172.187.30:12000/stream/mytv/null-8/master.m3u8",
-    pool:["http://103.172.187.30:12000/stream/mytv/null-8/master.m3u8"] },
-  { name:"中国电影频道", sub:"CHINA MOVIE · 1080p · 自动搜源", icon:ICON.chinamovie,
-    kw:["china movie","中国电影"], url:"http://103.172.187.30:12000/stream/mytv/null-3/master.m3u8",
-    pool:["http://103.172.187.30:12000/stream/mytv/null-3/master.m3u8"] },
-  { name:"创世电视 Creation TV", sub:"香港免费台 17 · 1080p · 自动搜源", icon:ICON.creation,
-    kw:["creation"], url:"http://103.172.187.30:12000/stream/mytv/null-4/master.m3u8",
-    pool:["http://103.172.187.30:12000/stream/mytv/null-4/master.m3u8"] },
-  { name:"港台电视 31", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.r31,
-    kw:["rthktv31","rthk tv 31"], url:"https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
-    pool:["https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
-          "https://rthklive1-lh.akamaihd.net/i/rthk31_1@167495/master.m3u8",
-          "https://www.rthk.hk/feeds/dtt/rthktv31_https.m3u8"] },
-  // —— 港台电视其余频道（官方源 + 备用源池，部分地区可能受地域限制）——
-  { name:"港台电视 32", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.r32,
-    kw:["rthktv32"], url:"https://rthktv32-live.akamaized.net/hls/live/2036819/RTHKTV32/master.m3u8",
-    pool:["https://rthktv32-live.akamaized.net/hls/live/2036819/RTHKTV32/master.m3u8",
-          "https://rthklive2-lh.akamaihd.net/i/rthk32_1@168450/master.m3u8"] },
-  { name:"港台电视 33", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.r33,
-    kw:["rthktv33"], url:"https://rthktv33-live.akamaized.net/hls/live/2101641/RTHKTV33/master.m3u8",
-    pool:["https://rthktv33-live.akamaized.net/hls/live/2101641/RTHKTV33/master.m3u8",
-          "https://www.rthk.hk/feeds/dtt/rthktv33_https.m3u8"] },
-  { name:"港台电视 34", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.r34,
-    kw:["rthktv34"], url:"https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/master.m3u8",
-    pool:["https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/master.m3u8"] },
-  { name:"港台电视 35", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.r35,
-    kw:["rthktv35"], url:"https://rthktv35-live.akamaized.net/hls/live/2101643/RTHKTV35/master.m3u8",
-    pool:["https://rthktv35-live.akamaized.net/hls/live/2101643/RTHKTV35/master.m3u8"] },
-  // —— HOY 系列（香港开电视 / 奇妙电视，部分地区受地域限制，已加社区备用源）——
-  { name:"HOY TV", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.hoy,
-    kw:["hoy tv"], url:"https://hoytv-live-stream.hoy.tv/ch77/index.m3u8",
-    pool:["https://hoytv-live-stream.hoy.tv/ch77/index.m3u8",
-          "https://hoytv-live-stream.hoy.tv/ch77/index-fhd.m3u8",
-          "https://cdn.qd.je/163189/hoy2"] },
-  { name:"HOY 资讯台", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.hoyInfo,
-    kw:["hoy infotainment"], url:"https://hoytv-live-stream.hoy.tv/ch78/index.m3u8",
-    pool:["https://hoytv-live-stream.hoy.tv/ch78/index.m3u8",
-          "https://hoytv-live-stream.hoy.tv/ch78/index-fhd.m3u8"] },
-  { name:"香港国际财经台", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.hoyBiz,
-    kw:["hong kong international business"], url:"https://hoytv-live-stream.hoy.tv/ch76/index-fhd.m3u8",
-    pool:["https://hoytv-live-stream.hoy.tv/ch76/index-fhd.m3u8"] },
-  // —— 凤凰卫视（总部香港，免费源）——
-  { name:"凤凰卫视中文台", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.phxCN,
-    kw:["phoenix chinese"], url:"http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8",
-    pool:["http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8"] },
-  { name:"凤凰卫视资讯台", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.phxInfo,
-    kw:["phoenix infonews"], url:"http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8",
-    pool:["http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8"] },
-  // —— 其他免费频道 ——
-  { name:"BSTV 香港", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.bstv,
-    kw:["bstv"], url:"http://202.69.67.66:443/webcast/bshdlive-pc/playlist.m3u8",
-    pool:["http://202.69.67.66:443/webcast/bshdlive-pc/playlist.m3u8"] },
-  { name:"天映电影台", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.celestial,
-    kw:["celestial"], url:"http://103.58.160.157:8278/720-CELESTIALMOVIES/playlist.m3u8",
-    pool:["http://103.58.160.157:8278/720-CELESTIALMOVIES/playlist.m3u8"] },
-  { name:"Pet Club TV", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.petclub,
-    kw:["pet club"], url:"https://petclub-samsungaus.amagi.tv/playlist.m3u8",
-    pool:["https://petclub-samsungaus.amagi.tv/playlist.m3u8"] },
-  // —— 额外补充（iptv-org 列表未收录的主流港台）——
-  { name:"ViuTV", sub:"⚠️ 受限 · 多数网络不可看 · 自动搜源", icon:ICON.hoy,
-    kw:["viutv"], url:"http://61.238.6.49:8000/bysid/99",
-    pool:["http://61.238.6.49:8000/bysid/99"] }
+  { name:"翡翠台 Jade (81台)", sub:"TVB 粤语主频道", icon:ICON.jade, kw:["翡翠台","jade"],
+    url:"/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fjade",
+    pool:["/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fjade","/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Ffct"] },
+  { name:"无线新闻台 TVB News (83台)", sub:"TVB 24小时粤语新闻", icon:ICON.jade, kw:["无线新闻","tvbnews"],
+    url:"https://h5cdn3.kylintv.tv/live/tvbnews_iphone.m3u8",
+    pool:["https://h5cdn3.kylintv.tv/live/tvbnews_iphone.m3u8","/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fwxxw"] },
+  { name:"明珠台 Pearl (84台)", sub:"TVB 英语频道", icon:ICON.golden, kw:["明珠台","pearl"],
+    url:"/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fmzt",
+    pool:["/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fmzt"] },
+  { name:"HOY TV (77台)", sub:"香港开电视", icon:ICON.hoy, kw:["hoy tv","hoy"],
+    url:"/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Fhoy%2Fstream.m3u8",
+    pool:["/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Fhoy%2Fstream.m3u8"] },
+  { name:"港台电视 31", sub:"RTHK TV 31", icon:ICON.r31, kw:["rthktv31","港台31"],
+    url:"/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Frthk31%2Fstream.m3u8",
+    pool:["/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Frthk31%2Fstream.m3u8"] }
 ];
 
-const M3U_URL = "https://iptv-org.github.io/iptv/countries/hk.m3u"; // 公开源列表（CORS 开放），应用自己拉取、自动筛选
+const M3U_URLS = [
+  "https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/channels/hmtv.m3u8",
+  "https://raw.githubusercontent.com/jamsluuuuu/iptv/main/china-hk-mo-tw-live.m3u",
+  "https://iptv-org.github.io/iptv/countries/hk.m3u"
+];
 
-// —— 自动更新源：启动 / 手动时拉取在线源清单覆盖本地内置源 ——
-// 候选地址：1) 自托管同目录 ./channels.json（同源，最稳）；2) 线上版同站点（同源时生效，跨域失败自动跳过）
 const SOURCE_CANDIDATES = [
-  './channels.json',
-  'https://a088c815e08a190d9.app.workbuddy.host/channels.json?sharecode=ROW5UYXDZ7'
+  './channels.json'
 ];
+
+function unwrapUrl(u){
+  if(!u) return '';
+  return u.startsWith('/proxy?url=') ? decodeURIComponent(u.slice(11)) : u;
+}
+function wrapProxy(u){
+  if(!u || u.startsWith('/proxy?url=')) return u;
+  return '/proxy?url=' + encodeURIComponent(u);
+}
+function getHostLabel(u){
+  try{
+    const raw = unwrapUrl(u);
+    const h = new URL(raw).hostname.replace(/^www\./,'');
+    const parts = h.split('.');
+    return parts.length >= 2 ? parts.slice(-2).join('.') : h;
+  }catch(e){ return ''; }
+}
+// 获取某频道去重后的所有可用线路列表
+function getSources(ch){
+  if(!ch) return [];
+  const rawList = [];
+  if(Array.isArray(ch.pool)) rawList.push(...ch.pool);
+  if(ch.url) rawList.unshift(ch.url);
+  if(Array.isArray(ch._extra)) rawList.push(...ch._extra);
+  const seen = new Set();
+  const out = [];
+  for(const u of rawList){
+    if(!u) continue;
+    const key = unwrapUrl(u);
+    if(seen.has(key)) continue;
+    seen.add(key);
+    out.push(u);
+  }
+  return out;
+}
+
 async function fetchRemoteSources(){
   for(const u of SOURCE_CANDIDATES){
     try{
@@ -197,20 +183,33 @@ async function fetchRemoteSources(){
       if(!r.ok) continue;
       const j = await r.json();
       if(Array.isArray(j) && j.length && j[0] && j[0].name && Array.isArray(j[0].pool)) return j;
-    }catch(e){ /* 跨域/网络失败，试下一个 */ }
+    }catch(e){}
   }
   return null;
 }
+
 async function applyRemote(){
-  const lastName = (current>=0) ? CHANNELS[current].name : null;
+  const lastName = (current>=0 && CHANNELS[current]) ? CHANNELS[current].name : null;
+  const lastUrl = (current>=0 && currentSrcIdx>=0) ? getSources(CHANNELS[current])[currentSrcIdx] : null;
   const remote = await fetchRemoteSources();
   if(!remote) return false;
   CHANNELS = remote;
   localStorage.setItem('hk_remote_channels', JSON.stringify(remote));
-  if(lastName){ const ni = CHANNELS.findIndex(c=>c.name===lastName); if(ni>=0) current = ni; }
+  if(lastName){
+    const ni = CHANNELS.findIndex(c=>c.name===lastName);
+    if(ni>=0){
+      current = ni;
+      if(lastUrl){
+        const sIdx = getSources(CHANNELS[ni]).findIndex(x=>unwrapUrl(x)===unwrapUrl(lastUrl));
+        currentSrcIdx = sIdx >= 0 ? sIdx : 0;
+      }
+    }
+  }
   render();
+  renderSources();
   return true;
 }
+
 function toast(msg){
   let t = document.getElementById('toast');
   if(!t){
@@ -220,12 +219,20 @@ function toast(msg){
   t.textContent = msg; t.style.display='block';
   clearTimeout(t._t); t._t = setTimeout(()=>{ if(t) t.style.display='none'; }, 2600);
 }
+
 const video = document.getElementById('video');
 const list = document.getElementById('list');
+const sourcesBar = document.getElementById('sourcesBar');
 const ph = document.getElementById('placeholder');
 const dot = document.getElementById('statusDot');
 const stxt = document.getElementById('statusTxt');
+
 let hls = null, current = -1, searching = false;
+let currentSrcIdx = -1, tryingSrcIdx = -1;
+let failedSet = new Set();
+let playToken = 0;
+let cancelCurrentTry = null;
+
 let favs = JSON.parse(localStorage.getItem('hk_fav_names') || '[]');
 let query = '', favOnly = false;
 
@@ -234,16 +241,52 @@ function setStatus(state, txt){
   stxt.textContent = txt;
 }
 
+// 渲染手动选源（源 1 / 源 2 / 源 3 / 源 4...）按钮栏
+function renderSources(){
+  if(current < 0 || !CHANNELS[current]){
+    sourcesBar.classList.remove('show');
+    sourcesBar.innerHTML = '';
+    return;
+  }
+  const ch = CHANNELS[current];
+  const sources = getSources(ch);
+  sourcesBar.classList.add('show');
+  sourcesBar.innerHTML = '';
+
+  const lbl = document.createElement('span');
+  lbl.className = 's-label';
+  lbl.textContent = `📡 直播源 (${sources.length})：`;
+  sourcesBar.appendChild(lbl);
+
+  sources.forEach((u, idx)=>{
+    const btn = document.createElement('button');
+    const isPlaying = (!searching && idx === currentSrcIdx);
+    const isTrying = (searching && idx === tryingSrcIdx);
+    const isFail = (!isPlaying && !isTrying && failedSet.has(idx));
+
+    btn.className = 'src-chip' + (isPlaying ? ' active' : '') + (isTrying ? ' trying' : '') + (isFail ? ' fail' : '');
+    const prefix = isPlaying ? '▶ ' : isTrying ? '⏳ ' : isFail ? '✕ ' : '';
+    btn.textContent = `${prefix}源 ${idx + 1}`;
+    const host = getHostLabel(u);
+    btn.title = host ? `点击切换至 源 ${idx + 1} (${host})` : `点击切换至 源 ${idx + 1}`;
+    btn.onclick = ()=> manualSelectSource(idx);
+    sourcesBar.appendChild(btn);
+  });
+}
+
 function render(){
   list.innerHTML = '';
   CHANNELS.forEach((c,i)=>{
     if(favOnly && !favs.includes(c.name)) return;
     if(query && !c.name.toLowerCase().includes(query.toLowerCase())) return;
     const isFav = favs.includes(c.name);
+    const sources = getSources(c);
     const d = document.createElement('div');
     d.className = 'ch' + (i===current?' active':'');
-    const badge = (i===current && !searching) ? '<span class="badge">▶ 播放中</span>'
-                : (i===current && searching) ? '<span class="badge">🔄 搜索中</span>' : '';
+    const badge = (i===current && !searching && currentSrcIdx>=0)
+                  ? `<span class="badge">▶ 源 ${currentSrcIdx+1}/${sources.length}</span>`
+                : (i===current && searching)
+                  ? '<span class="badge">🔄 连接中</span>' : '';
     d.innerHTML = `<img class="ic" src="${c.icon}" onerror="this.style.visibility='hidden'">
       <div class="meta"><div class="nm">${c.name}</div><div class="sub">${c.sub}</div></div>${badge}
       <button class="star ${isFav?'on':''}" title="收藏">${isFav?'★':'☆'}</button>`;
@@ -261,94 +304,232 @@ function render(){
   }
 }
 
-// 把某个源加载进 video，返回 Promise：首次 playing 即 resolve，致命错误或超时 reject
 function trySource(url){
+  if(cancelCurrentTry){ cancelCurrentTry(); cancelCurrentTry = null; }
   return new Promise((resolve,reject)=>{
     if(hls){ hls.destroy(); hls = null; }
     let settled = false;
-    const cleanup = ()=>{ video.removeEventListener('playing',ok); video.removeEventListener('error',bad); clearTimeout(timer); };
+    const cleanup = ()=>{
+      video.removeEventListener('playing',ok);
+      video.removeEventListener('error',bad);
+      clearTimeout(timer);
+      if(cancelCurrentTry === abort) cancelCurrentTry = null;
+    };
     const ok = ()=>{ if(!settled){ settled=true; cleanup(); resolve(); } };
     const bad = ()=>{ if(!settled){ settled=true; cleanup(); reject(new Error('fail')); } };
+    const abort = ()=>{ if(!settled){ settled=true; cleanup(); reject(new Error('aborted')); } };
+    cancelCurrentTry = abort;
+
+    const startPlay = ()=>{
+      const p = video.play();
+      if(p && typeof p.catch === 'function'){
+        p.catch(err=>{
+          if(err && err.name === 'NotAllowedError' && !video.muted){
+            video.muted = true;
+            video.play().then(()=> toast('浏览器限制自动发声，已静音播放（点画面开声）')).catch(()=>{});
+          }
+        });
+      }
+    };
+
     video.addEventListener('playing', ok);
     video.addEventListener('error', bad);
-    if(video.canPlayType('application/vnd.apple.mpegurl')){
-      video.src = url; video.play().catch(()=>{});
-    } else if(window.Hls && Hls.isSupported()){
+    if(window.Hls && Hls.isSupported()){
       hls = new Hls({ liveSyncDuration:3 });
-      hls.loadSource(url); hls.attachMedia(video);
+      hls.loadSource(url);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, startPlay);
       hls.on(Hls.Events.ERROR, (e,d)=>{ if(d.fatal) bad(); });
-    } else { video.src = url; video.play().catch(()=>{}); }
-    const timer = setTimeout(bad, 9000); // 单源最多等 9 秒
+    } else if(video.canPlayType('application/vnd.apple.mpegurl')){
+      video.src = url;
+      video.addEventListener('loadedmetadata', startPlay, { once:true });
+      startPlay();
+    } else {
+      video.src = url;
+      startPlay();
+    }
+    const timer = setTimeout(bad, 10000);
   });
 }
 
-// 联网抓取公开源列表，按关键词为本频道筛选候选源
-async function fetchLiveCandidates(ch){
+// 手动直接选用第 srcIdx 个直播源（0 为源 1，2 为源 3，以此类推）
+async function manualSelectSource(srcIdx){
+  if(current < 0 || !CHANNELS[current]) return;
+  const ch = CHANNELS[current];
+  const sources = getSources(ch);
+  if(srcIdx < 0 || srcIdx >= sources.length) return;
+
+  const token = ++playToken;
+  ph.style.display = 'none';
+  searching = true;
+  tryingSrcIdx = srcIdx;
+  failedSet.delete(srcIdx);
+  setStatus('search', `切换至 源 ${srcIdx+1}/${sources.length}…`);
+  renderSources();
+  render();
+
   try{
-    const res = await fetch(M3U_URL, { cache:'no-store' });
-    if(!res.ok) return [];
-    const text = await res.text();
-    const out = [];
-    const blocks = text.split('#EXTINF:').slice(1);
-    for(const b of blocks){
-      const urlLine = b.split('\n').find(l=>l.trim().startsWith('http'));
-      const url = urlLine && urlLine.trim();
-      const label = (b.split('\n')[0]||'').split(',').slice(1).join(',').trim();
-      if(!url) continue;
-      const hay = (label + ' ' + b).toLowerCase();
-      if(ch.kw.some(k=>hay.includes(k.toLowerCase()))) out.push({ label, url });
+    await trySource(sources[srcIdx]);
+    if(token !== playToken) return;
+    finish(current, srcIdx, sources[srcIdx]);
+    toast(`已切换到 源 ${srcIdx+1}`);
+  }catch(e){
+    if(token !== playToken || e.message === 'aborted') return;
+    failedSet.add(srcIdx);
+    tryingSrcIdx = -1;
+    searching = false;
+    setStatus('off', `源 ${srcIdx+1} 不可用`);
+    toast(`源 ${srcIdx+1} 连接失败，请点选其他源`);
+    if(video.paused || video.readyState < 2){
+      ph.style.display = 'flex';
+      ph.innerHTML = `${ch.name} 的「源 ${srcIdx+1}」暂时不可用。<br>请直接点击下方其他「源」按钮，或点「🔄 重搜」。`;
     }
-    // 去重
-    const seen = new Set();
-    return out.filter(o=> o.url && !seen.has(o.url) && seen.add(o.url));
-  }catch(e){ return []; }
+    renderSources();
+    render();
+  }
 }
 
-// 核心：确保某频道能播——先试缓存/默认/内置备用，再联网自动搜索
-async function ensurePlay(i){
-  current = i; render();
+async function fetchLiveCandidates(ch){
+  const rawIpRe = /^https?:\/\/\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?(?:\/|$)/;
+  const out = [];
+  const existingKeys = new Set(getSources(ch).map(unwrapUrl));
+
+  await Promise.all(M3U_URLS.map(async (m3uUrl)=>{
+    try{
+      const res = await fetch(m3uUrl, { cache:'no-store' });
+      if(!res.ok) return;
+      const text = await res.text();
+      const blocks = text.split('#EXTINF:').slice(1);
+      for(const b of blocks){
+        const urlLine = b.split('\n').find(l=>l.trim().startsWith('http'));
+        const rawUrl = urlLine && urlLine.trim();
+        if(!rawUrl || rawIpRe.test(rawUrl)) continue;
+        if(/\.(flv|mp4|mp3)(\?|$)/i.test(rawUrl)) continue;
+        const label = (b.split('\n')[0]||'').split(',').slice(1).join(',').trim();
+        const hay = (label + ' ' + b).toLowerCase();
+        if((ch.kw||[]).some(k=>hay.includes(k.toLowerCase()))){
+          if(!existingKeys.has(rawUrl)){
+            existingKeys.add(rawUrl);
+            out.push(wrapProxy(rawUrl));
+          }
+        }
+      }
+    }catch(e){}
+  }));
+  return out.slice(0, 6);
+}
+
+async function ensurePlay(i, forceRescan = false){
+  const token = ++playToken;
+  if(i !== current){
+    failedSet = new Set();
+    currentSrcIdx = -1;
+  } else if(forceRescan){
+    failedSet = new Set();
+  }
+  current = i;
   ph.style.display = 'none';
   const ch = CHANNELS[i];
-  const cached = localStorage.getItem('src_'+encodeURIComponent(ch.name));
-  const pool = [];
-  if(cached) pool.push(cached);
-  pool.push(...ch.pool);
+  let sources = getSources(ch);
 
-  searching = true; render();
-  // 第一轮：内置源
-  for(let k=0;k<pool.length;k++){
-    setStatus('search', `搜索可用源 (${k+1}/${pool.length})`);
-    try{ await trySource(pool[k]); return finish(i, pool[k]); }
-    catch(e){ /* 试下一个 */ }
+  const order = [];
+  const cached = localStorage.getItem('src_'+encodeURIComponent(ch.name));
+  if(cached && !forceRescan){
+    const prefIdx = sources.findIndex(u => unwrapUrl(u) === unwrapUrl(cached));
+    if(prefIdx >= 0) order.push(prefIdx);
   }
-  // 第二轮：联网自动搜索公开源
+  for(let k=0; k<sources.length; k++){
+    if(!order.includes(k)) order.push(k);
+  }
+
+  searching = true;
+  renderSources();
+  render();
+
+  for(const idx of order){
+    if(token !== playToken) return;
+    tryingSrcIdx = idx;
+    setStatus('search', `搜索可用源 (${idx+1}/${sources.length})`);
+    renderSources();
+    try{
+      await trySource(sources[idx]);
+      if(token !== playToken) return;
+      return finish(i, idx, sources[idx]);
+    }catch(e){
+      if(token !== playToken || e.message === 'aborted') return;
+      failedSet.add(idx);
+      renderSources();
+    }
+  }
+
+  if(token !== playToken) return;
   setStatus('search', '联网自动搜索新源…');
-  const live = await fetchLiveCandidates(ch);
-  for(let k=0;k<live.length;k++){
-    setStatus('search', `联网源 (${k+1}/${live.length})`);
-    try{ await trySource(live[k].url); return finish(i, live[k].url); }
-    catch(e){ /* 试下一个 */ }
+  const extraUrls = await fetchLiveCandidates(ch);
+  if(token !== playToken) return;
+  if(extraUrls.length){
+    ch._extra = [...(ch._extra || []), ...extraUrls];
+    const prevLen = sources.length;
+    sources = getSources(ch);
+    renderSources();
+    for(let idx = prevLen; idx < sources.length; idx++){
+      if(token !== playToken) return;
+      tryingSrcIdx = idx;
+      setStatus('search', `尝试新搜源 (${idx+1}/${sources.length})`);
+      renderSources();
+      try{
+        await trySource(sources[idx]);
+        if(token !== playToken) return;
+        return finish(i, idx, sources[idx]);
+      }catch(e){
+        if(token !== playToken || e.message === 'aborted') return;
+        failedSet.add(idx);
+        renderSources();
+      }
+    }
   }
-  // 全部失败
-  searching = false; render();
+
+  if(token !== playToken) return;
+  tryingSrcIdx = -1;
+  searching = false;
+  renderSources();
+  render();
   setStatus('off', '未找到可用源');
   ph.style.display = 'flex';
-  ph.innerHTML = `${ch.name} 当前所有源均不可用。<br>可稍后再试，或改用官方 RTHK TV App。`;
+  ph.innerHTML = `${ch.name} 当前所有源均不可用。<br>可稍后点「↻ 更新源」或点击下方单个源重试。`;
 }
 
-function finish(i, url){
-  localStorage.setItem('src_'+encodeURIComponent(CHANNELS[i].name), url);
-  searching = false; render();
-  setStatus('ok', '直播中 · ' + CHANNELS[i].name);
+function finish(i, srcIdx, url){
+  const ch = CHANNELS[i];
+  const total = getSources(ch).length;
+  localStorage.setItem('src_'+encodeURIComponent(ch.name), url);
+  currentSrcIdx = srcIdx;
+  tryingSrcIdx = -1;
+  failedSet.delete(srcIdx);
+  searching = false;
+  setStatus('ok', `直播中 · ${ch.name} (源 ${srcIdx+1}/${total})`);
+  renderSources();
+  render();
 }
 
-// 观看中掉线 → 自动重搜（避开重复触发）
-video.addEventListener('error', ()=>{ if(current>=0 && !searching && !video.paused) ensurePlay(current); });
+video.onclick = ()=>{ if(video.muted){ video.muted = false; toast('🔊 已开启声音'); } };
+
+video.addEventListener('error', ()=>{
+  if(current>=0 && !searching && !video.paused) ensurePlay(current);
+});
+
+document.getElementById('liveStatus').onclick = ()=>{
+  if(current < 0 || !CHANNELS[current]) return;
+  const sources = getSources(CHANNELS[current]);
+  if(sources.length <= 1){ toast('当前频道只有 1 条源'); return; }
+  const base = searching ? tryingSrcIdx : currentSrcIdx;
+  const nextIdx = ((base >= 0 ? base : 0) + 1) % sources.length;
+  manualSelectSource(nextIdx);
+};
 
 document.getElementById('playBtn').onclick = ()=>{ if(current>=0) video.paused ? video.play() : video.pause(); };
 document.getElementById('nextBtn').onclick = ()=> ensurePlay((current+1)%CHANNELS.length);
 document.getElementById('prevBtn').onclick = ()=> ensurePlay((current-1+CHANNELS.length)%CHANNELS.length);
-document.getElementById('searchBtn').onclick = ()=>{ if(current>=0) ensurePlay(current); };
+document.getElementById('searchBtn').onclick = ()=>{ if(current>=0) ensurePlay(current, true); };
 document.getElementById('updateBtn').onclick = async ()=>{
   const btn = document.getElementById('updateBtn');
   btn.disabled = true; const old = btn.textContent; btn.textContent = '更新中…';
@@ -371,7 +552,6 @@ document.getElementById('fsBtn').onclick = ()=>{
 render();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-// 启动：先用上次缓存的远程源秒开，再后台拉取最新源清单（不打断当前播放）
 (async()=>{
   const cached = JSON.parse(localStorage.getItem('hk_remote_channels')||'null');
   if(cached && Array.isArray(cached) && cached.length && cached[0] && cached[0].name){
