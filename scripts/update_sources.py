@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-全量自动搜源与真视频流验活脚本：
+全量自动搜源与真视频直播验活脚本：
 1. 聚合 16 个活跃维护的国内外开源 IPTV 源库；
 2. 智能归类为【港澳台（香港/澳门/台湾）】与【中国大陆（央视频道/卫视频道/全国31个省市）】；
-3. 底层检测 MPEG-TS 视频 PES 轨道 (0x000001E0)，彻底剔除“有声无画”纯伴音流(/audio/)、裸 IP 与广告假源。
+3. 协议级过滤：彻底剔除 1970-01-01 循环录播片、#EXT-X-ENDLIST 断流录播片、/audio/ 纯伴音无画面流、裸 IP 与广告假源；
+4. 锁定香港本土数码地面电视（无删减香港本地广告原版）为翡翠台首选源。
 """
 
 import json
@@ -38,7 +39,10 @@ PLAYLIST_SOURCES = [
     ("MO", "https://iptv-org.github.io/iptv/countries/mo.m3u"),
 ]
 
+# 协议级假源/录播死片/纯音频伴音流黑名单
 FAKE_STREAM_PATTERNS = [
+    "#ext-x-endlist",
+    "1970-01-01t00:",
     "/audio/",
     "_audio.",
     "_audio-",
@@ -60,16 +64,16 @@ FAKE_STREAM_PATTERNS = [
 RAW_IP_RE = re.compile(r"^https?://\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?(?:/|$)")
 NON_STD_PORT_RE = re.compile(r"^https?://[^/]+:(?!80(?:/|$)|443(?:/|$))\d+(?:/|$)")
 
+# 港澳核心精品频道置顶定义（优先采用香港本土无删减原版信号）
 PINNED_HK_MO_DEFS = [
     {
         "name": "翡翠台 Jade (81台)",
         "region": "港澳台", "group": "香港",
-        "sub": "TVB 粤语主频道",
+        "sub": "TVB 香港本土无删减原版",
         "icon": "https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/TVB1.png",
         "kw": ["翡翠台", "tvb jade"],
         "exclude": ["明珠", "新闻", "新聞", "华剧", "華劇"],
         "seeds": [
-            "https://cdn6.cc.cd/163189/jade",
             "https://cdn6.cc.cd/163189/fct",
             "http://php.jdshipin.com/TVOD/iptv.php?id=fct",
         ],
@@ -81,7 +85,7 @@ PINNED_HK_MO_DEFS = [
         "icon": "https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/TVB1.png",
         "kw": ["tvb plus", "tvbplus", "tvbp"],
         "exclude": [],
-        "seeds": ["https://cdn6.cc.cd/163189/tvbp"],
+        "seeds": [],
     },
     {
         "name": "无线新闻台 TVB News (83台)",
@@ -102,12 +106,12 @@ PINNED_HK_MO_DEFS = [
         "icon": "https://i.imgur.com/lPYxsUr.png",
         "kw": ["明珠台", "tvb pearl", "golden jade", "无线明珠"],
         "exclude": ["翡翠明珠"],
-        "seeds": ["https://cdn6.cc.cd/163189/mzt"],
+        "seeds": [],
     },
     {
         "name": "HOY TV (77台)",
         "region": "港澳台", "group": "香港",
-        "sub": "香港开电视",
+        "sub": "香港开电视 · 本土原版",
         "icon": "https://i.imgur.com/NfVZPTT.png",
         "kw": ["hoy tv", "hoytv", "香港开电视"],
         "exclude": ["78", "76", "资讯", "資訊", "infotainment", "财经", "財經", "business"],
@@ -116,7 +120,7 @@ PINNED_HK_MO_DEFS = [
     {
         "name": "HOY 资讯台 (78台)",
         "region": "港澳台", "group": "香港",
-        "sub": "香港新闻财经资讯",
+        "sub": "香港新闻财经资讯 · 本土原版",
         "icon": "https://i.imgur.com/LNokYLQ.png",
         "kw": ["hoy 资讯", "hoy资讯", "hoy 資訊", "hoy infotainment", "hoy78"],
         "exclude": [],
@@ -125,7 +129,7 @@ PINNED_HK_MO_DEFS = [
     {
         "name": "ViuTV (99台)",
         "region": "港澳台", "group": "香港",
-        "sub": "香港免费粤语娱乐台",
+        "sub": "香港免费粤语娱乐台 · 本土原版",
         "icon": "https://i.imgur.com/NfVZPTT.png",
         "kw": ["viutv", "viu tv"],
         "exclude": ["six", "6"],
@@ -134,7 +138,7 @@ PINNED_HK_MO_DEFS = [
     {
         "name": "Now 新闻台",
         "region": "港澳台", "group": "香港",
-        "sub": "香港 Now TV 24小时新闻",
+        "sub": "香港 Now TV 24小时新闻 · 本土原版",
         "icon": "https://i.imgur.com/LNokYLQ.png",
         "kw": ["now新闻", "now 新闻", "now新聞"],
         "exclude": ["rightnow"],
@@ -168,7 +172,7 @@ PINNED_HK_MO_DEFS = [
         "icon": "https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Phoenix1.png",
         "kw": ["凤凰香港", "鳳凰香港", "凤凰卫视香港"],
         "exclude": [],
-        "seeds": ["https://cdn6.cc.cd/163189/fhhk"],
+        "seeds": [],
     },
     {
         "name": "凤凰卫视中文台",
@@ -368,7 +372,7 @@ def classify_channel(name: str, group_title: str, hint_tag: str):
 
 
 def has_video_pes(ts_bytes: bytes) -> bool:
-    """检查 TS/fMP4 分片是否包含真实视频流（剔除只有声音无画面的纯音频伴音流）"""
+    """检查 TS/fMP4 分片是否包含真实视频画面流（剔除只有声音无画面的纯音频伴音流）"""
     if b"ftyp" in ts_bytes[:256] or b"moof" in ts_bytes[:256]:
         return True
     idx = 0
@@ -385,7 +389,7 @@ def has_video_pes(ts_bytes: bytes) -> bool:
 
 
 def verify_direct_hls(raw_url: str, timeout: float = 4.5):
-    """真视频流验证：非裸 IP + 标准端口 + 合法 #EXTM3U + TS 分片真实含视频轨道"""
+    """真视频直播验证：非裸 IP + 标准端口 + 无完结录播标签 + TS 分片真实含视频轨道"""
     raw_url = unwrap_proxy(raw_url)
     low = raw_url.lower()
     if RAW_IP_RE.match(raw_url):
@@ -462,6 +466,7 @@ def verify_direct_hls(raw_url: str, timeout: float = 4.5):
 
 
 def verify_via_cf_proxy(raw_url: str, timeout: float = 6.5):
+    """经由线上 Cloudflare /proxy 端到端校验（用于置顶港澳台核心台）"""
     raw_url = unwrap_proxy(raw_url)
     if RAW_IP_RE.match(raw_url) or any(bad in raw_url.lower() for bad in FAKE_STREAM_PATTERNS):
         return (False, 99999, False)
