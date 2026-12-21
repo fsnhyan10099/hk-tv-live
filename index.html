@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#005a9e">
-<title>香港电视直播</title>
+<title>全球电视直播</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
 <style>
@@ -14,61 +14,101 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
     overscroll-behavior:none}
   .app{display:flex;flex-direction:column;height:100%;height:100dvh}
-  header{padding:10px 14px;background:linear-gradient(90deg,#0d2a47,#0b1622);
-    display:flex;align-items:center;gap:10px;border-bottom:1px solid #1d3350}
-  header h1{font-size:17px;margin:0;font-weight:600}
-  header .live{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;text-align:right;cursor:pointer;user-select:none}
+  header{padding:8px 14px;background:linear-gradient(90deg,#0d2a47,#0b1622);
+    display:flex;align-items:center;gap:10px;border-bottom:1px solid #1d3350;flex:none}
+  header h1{font-size:16px;margin:0;font-weight:600;white-space:nowrap}
+  header .live{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;
+    text-align:right;cursor:pointer;user-select:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   header .live:hover{color:var(--txt)}
   .dot{width:8px;height:8px;border-radius:50%;background:#3ad07a;box-shadow:0 0 8px #3ad07a;flex:none}
   .dot.off{background:#d05a5a;box-shadow:none}
   .dot.search{background:#f0b429;box-shadow:0 0 8px #f0b429;animation:pulse 1s infinite}
   @keyframes pulse{50%{opacity:.4}}
-  .stage{flex:1;position:relative;background:#000;min-height:0}
+
+  .stage{flex:1;position:relative;background:#000;min-height:160px}
   video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
   .stage .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     color:var(--muted);font-size:14px;text-align:center;padding:20px;background:#0b1622;line-height:1.6}
-  .fs-btn{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);border:1px solid #2a4a6b;
-    color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
-  .controls{display:flex;gap:8px;padding:8px 12px;background:var(--panel)}
+  .fs-btn{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);border:1px solid #2a4a6b;
+    color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;z-index:5}
+
+  .controls{display:flex;gap:6px;padding:6px 10px;background:var(--panel);flex:none}
   .controls button{flex:1;background:#1c3450;border:1px solid #2a4a6b;color:var(--txt);
-    border-radius:10px;padding:10px;font-size:14px;cursor:pointer}
+    border-radius:8px;padding:8px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
   .controls button:active{background:#2a4a6b}
   .controls button.ghost{background:transparent;color:var(--accent)}
+
   /* 手动选源（线路切换）栏 */
-  .sources-bar{display:none;align-items:center;gap:6px;padding:6px 12px;background:#0f1e30;
-    border-top:1px solid #1d3350;overflow-x:auto;scrollbar-width:thin}
+  .sources-bar{display:none;align-items:center;gap:6px;padding:5px 10px;background:#0e1c2d;
+    border-top:1px solid #1d3350;overflow-x:auto;scrollbar-width:thin;flex:none}
   .sources-bar.show{display:flex}
-  .sources-bar .s-label{font-size:12px;color:var(--muted);white-space:nowrap;margin-right:2px;flex:none}
+  .sources-bar .s-label{font-size:12px;color:var(--muted);white-space:nowrap;flex:none}
   .src-chip{flex:none;background:#172b44;border:1px solid #2a4a6b;color:#c9ddf2;
-    border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;white-space:nowrap;transition:all .15s}
+    border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
   .src-chip:hover{border-color:var(--accent);color:#fff}
-  .src-chip.active{background:#1e6bb8;border-color:#4db2ff;color:#fff;font-weight:600;box-shadow:0 0 8px rgba(43,157,244,.35)}
+  .src-chip.active{background:#1e6bb8;border-color:#4db2ff;color:#fff;font-weight:600}
   .src-chip.trying{border-color:#f0b429;color:#ffdf8e;animation:pulse 1s infinite}
   .src-chip.fail{opacity:.6;border-color:#6b2a2a;color:#d98c8c}
-  .toolbar{display:flex;gap:8px;padding:8px 12px;background:var(--panel);border-top:1px solid #1d3350}
-  .toolbar input{flex:1;background:#0d1f33;border:1px solid #2a4a6b;color(--txt);color:var(--txt);
-    border-radius:10px;padding:9px 12px;font-size:14px;outline:none}
-  .toolbar button{background:transparent;border:1px solid #2a4a6b;color:var(--muted);
-    border-radius:10px;padding:9px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
-  .toolbar button.on{color:#ffcf6b;border-color:#ffcf6b}
-  .ch .star{margin-left:auto;font-size:18px;color:#3a4f66;padding:0 4px;background:none;border:none;cursor:pointer}
-  .ch .star.on{color:#ffcf6b}
-  .ch .meta{display:flex;flex-direction:column}
-  .channels{overflow-y:auto;background:var(--panel);border-top:1px solid #1d3350;max-height:36%}
-  .ch{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #16273d;cursor:pointer}
+
+  /* 一级大区导航 + 搜索栏 */
+  .nav-top{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--panel);
+    border-top:1px solid #1d3350;flex-wrap:wrap;flex:none}
+  .region-tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+  .r-tab{background:#162940;border:1px solid #264362;color:#b8cde3;border-radius:8px;
+    padding:6px 11px;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500}
+  .r-tab.active{background:var(--accent);border-color:#5bb8ff;color:#fff;font-weight:600}
+  .r-tab.fav-tab.active{background:#b87a14;border-color:#ffcf6b;color:#fff}
+  .search-box{flex:1;min-width:130px;display:flex}
+  .search-box input{width:100%;background:#0d1f33;border:1px solid #2a4a6b;color:var(--txt);
+    border-radius:8px;padding:6px 10px;font-size:13px;outline:none}
+
+  /* 二级省市 / 地区 / 国家菜单栏 */
+  .sub-nav-wrap{position:relative;background:#0f1d2e;border-top:1px solid #1a2f48;flex:none}
+  .sub-nav{display:flex;align-items:center;gap:6px;padding:6px 10px}
+  .sub-scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;flex:1;padding-bottom:2px}
+  .sub-chip{flex:none;background:#16283d;border:1px solid #243f5e;color:#a9c1d9;
+    border-radius:14px;padding:4px 11px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .sub-chip:hover{border-color:var(--accent);color:#fff}
+  .sub-chip.active{background:#1b4f82;border-color:#4db2ff;color:#fff;font-weight:600}
+  .sub-chip .cnt{font-size:11px;opacity:.75;margin-left:3px}
+  .expand-btn{flex:none;background:#1c3450;border:1px solid #2f547a;color:#cfe3ff;
+    border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;white-space:nowrap}
+
+  /* 展开的全部省市 / 全球国家网格面板 */
+  .grid-drawer{display:none;position:absolute;left:0;right:0;top:100%;max-height:280px;
+    background:#102033;border-bottom:2px solid var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.65);
+    z-index:50;padding:10px;overflow-y:auto;flex-direction:column;gap:8px}
+  .grid-drawer.open{display:flex}
+  .grid-filter{display:flex;gap:8px}
+  .grid-filter input{flex:1;background:#091523;border:1px solid #2a4a6b;color:var(--txt);
+    border-radius:7px;padding:6px 10px;font-size:12px;outline:none}
+  .grid-filter button{background:#1c3450;border:1px solid #2a4a6b;color:var(--txt);
+    border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer}
+  .grid-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px}
+  .grid-item{background:#172c46;border:1px solid #254363;color:#d0e2f5;border-radius:7px;
+    padding:6px 8px;font-size:12px;cursor:pointer;text-align:center;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap}
+  .grid-item:hover,.grid-item.active{background:#1e6bb8;border-color:#5bb8ff;color:#fff}
+
+  .channels{overflow-y:auto;background:var(--panel);border-top:1px solid #1d3350;height:36%;flex:none}
+  .ch{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #16273d;cursor:pointer}
   .ch:active{background:#1c3450}
   .ch.active{background:#16304a}
-  .ch .ic{width:42px;height:42px;border-radius:8px;object-fit:cover;background:#0d2036;flex:none}
-  .ch .nm{font-size:15px}
-  .ch .sub{font-size:12px;color:var(--muted);margin-top:2px}
-  .ch .badge{margin-left:auto;font-size:11px;color:#ffcf6b;display:flex;align-items:center;gap:4px;white-space:nowrap}
-  .bar{height:env(safe-area-inset-bottom,0)}
+  .ch .ic{width:38px;height:38px;border-radius:8px;object-fit:contain;background:#0d2036;flex:none;padding:2px}
+  .ch .meta{display:flex;flex-direction:column;min-width:0;flex:1}
+  .ch .nm{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ch .sub{font-size:11px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ch .badge{margin-left:6px;font-size:11px;color:#ffcf6b;display:flex;align-items:center;gap:4px;white-space:nowrap}
+  .ch .star{margin-left:6px;font-size:18px;color:#3a4f66;padding:0 4px;background:none;border:none;cursor:pointer;flex:none}
+  .ch .star.on{color:#ffcf6b}
+  .empty-tip{padding:24px 16px;color:var(--muted);text-align:center;font-size:13px;line-height:1.6}
+  .bar{height:env(safe-area-inset-bottom,0);flex:none}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <h1>📺 香港电视直播</h1>
+    <h1>📺 全球电视直播</h1>
     <div class="live" id="liveStatus" title="点击可快捷切换下一条直播源">
       <span class="dot off" id="statusDot"></span><span id="statusTxt">未连接</span>
     </div>
@@ -76,7 +116,7 @@
 
   <div class="stage">
     <video id="video" autoplay playsinline webkit-playsinline x5-playsinline></video>
-    <div class="ph" id="placeholder">请选择下方频道开始观看<br>（支持手动点选直播源，源失效也会自动重搜）</div>
+    <div class="ph" id="placeholder">请选择下方省市 / 港澳台 / 国家频道开始观看<br>（支持多线路手动切源 · 每日自动搜源更新）</div>
     <button class="fs-btn" id="fsBtn">全屏</button>
   </div>
 
@@ -90,9 +130,32 @@
 
   <div class="sources-bar" id="sourcesBar"></div>
 
-  <div class="toolbar">
-    <input id="search" type="search" placeholder="搜索频道名称…" autocomplete="off">
-    <button id="favToggle">☆ 收藏</button>
+  <!-- 一级大区菜单 + 搜索 -->
+  <div class="nav-top">
+    <div class="region-tabs" id="regionTabs">
+      <button class="r-tab active" data-region="港澳台">🇭🇰 港澳台</button>
+      <button class="r-tab" data-region="中国大陆">🇨🇳 中国大陆</button>
+      <button class="r-tab" data-region="国际各国">🌍 国际各国</button>
+      <button class="r-tab fav-tab" data-region="收藏">★ 收藏</button>
+    </div>
+    <div class="search-box">
+      <input id="search" type="search" placeholder="🔍 搜索当前区频道…" autocomplete="off">
+    </div>
+  </div>
+
+  <!-- 二级省市 / 港澳台 / 全球国家菜单 -->
+  <div class="sub-nav-wrap" id="subNavWrap">
+    <div class="sub-nav">
+      <div class="sub-scroll" id="subScroll"></div>
+      <button class="expand-btn" id="expandBtn" title="展开全部省市/国家列表">☷ 展开</button>
+    </div>
+    <div class="grid-drawer" id="gridDrawer">
+      <div class="grid-filter">
+        <input id="gridSearch" type="search" placeholder="输入省市或国家名称快速筛选…" autocomplete="off">
+        <button id="closeDrawerBtn">收起 ▴</button>
+      </div>
+      <div class="grid-items" id="gridItems"></div>
+    </div>
   </div>
 
   <div class="channels" id="list"></div>
@@ -101,45 +164,60 @@
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <script>
-const ICON = {
-  jade:"https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/TVB1.png",
-  golden:"https://i.imgur.com/lPYxsUr.png",
-  meiah:"https://i.imgur.com/laGiFM1.png",
-  r31:"https://i.imgur.com/kf818kM.png", r32:"https://i.imgur.com/MXLuUoU.png",
-  hoy:"https://i.imgur.com/NfVZPTT.png", hoyInfo:"https://i.imgur.com/LNokYLQ.png",
-  celestial:"https://i.imgur.com/Mb5ssnu.png",
-  phxCN:"https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Phoenix1.png",
-  phxInfo:"https://i.imgur.com/mt4h3VO.png",
-  goldrama:"icon-goldrama.png", chinamovie:"icon-chinamovie.png", creation:"icon-creation.png"
-};
+// 全球 189 个海外国家/地区代码（实时对接 iptv-org 全球国家分表）
+const ALL_INTL_CODES = ["us","uk","jp","kr","sg","my","ca","au","fr","de","ru","th","vn","id","ph","in","it","es","pt","nl","ch","se","no","dk","fi","nz","br","ar","mx","cl","co","pe","tr","ae","sa","il","eg","za","pl","cz","at","be","ie","gr","hu","ro","ua","kz","pk","bd","lk","np","mm","kh","la","mn","kp","ad","af","ag","al","am","ao","aw","ax","az","ba","bb","bf","bg","bh","bi","bj","bn","bo","bq","bs","by","bz","cd","cg","ci","cm","cr","cu","cv","cw","cy","dj","do","dz","ec","ee","eh","er","et","fj","fo","ge","gf","gg","gh","gl","gm","gn","gp","gq","gt","gu","gy","hn","hr","ht","iq","ir","is","jm","jo","ke","kg","km","kn","kw","lb","lc","li","lt","lu","lv","ly","ma","mc","md","me","mg","mk","ml","mq","mr","mt","mu","mv","mw","mz","na","nc","ne","ng","ni","om","pa","pf","pg","pr","ps","py","qa","re","rs","rw","sd","si","sk","sl","sm","sn","so","sr","ss","sv","sx","sy","td","tg","tj","tm","tn","tt","tz","ug","uy","uz","va","vc","ve","vg","ws","xk","ye","zw"];
 
-let CHANNELS = [
-  { name:"翡翠台 Jade (81台)", sub:"TVB 粤语主频道", icon:ICON.jade, kw:["翡翠台","jade"],
+const CN_GROUP_ORDER = ["央视频道","卫视频道","广东","北京","上海","江苏","浙江","湖南","四川","山东","河南","湖北","福建","安徽","河北","广西","江西","重庆","云南","辽宁","黑龙江","吉林","山西","陕西","天津","贵州","海南","甘肃","内蒙古","新疆","青海","宁夏","西藏","其他综合"];
+const HMT_GROUP_ORDER = ["香港","台湾","澳门"];
+
+const regionDisplay = (typeof Intl !== 'undefined' && Intl.DisplayNames)
+  ? new Intl.DisplayNames(['zh-Hans'], { type: 'region' })
+  : null;
+
+function codeToFlag(code){
+  const iso = (code === 'uk' ? 'GB' : code.toUpperCase());
+  if(iso.length !== 2) return '🌐';
+  return String.fromCodePoint(...[...iso].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+}
+function codeToCountryName(code){
+  const overrides = { uk:'英国', xk:'科索沃', ae:'阿联酋', kr:'韩国', kp:'朝鲜', us:'美国', ru:'俄罗斯', va:'梵蒂冈', ps:'巴勒斯坦' };
+  if(overrides[code]) return overrides[code];
+  try{
+    return regionDisplay ? regionDisplay.of(code.toUpperCase()) : code.toUpperCase();
+  }catch(e){ return code.toUpperCase(); }
+}
+
+const INTL_COUNTRIES = ALL_INTL_CODES.map(code => ({
+  code,
+  flag: codeToFlag(code),
+  name: codeToCountryName(code),
+  label: `${codeToFlag(code)} ${codeToCountryName(code)}`
+}));
+
+let LOCAL_CHANNELS = [
+  { name:"翡翠台 Jade (81台)", region:"港澳台", group:"香港", sub:"香港 · TVB 粤语主频道",
+    icon:"https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/TVB1.png", kw:["翡翠台","jade"],
     url:"/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fjade",
     pool:["/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fjade","/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Ffct"] },
-  { name:"无线新闻台 TVB News (83台)", sub:"TVB 24小时粤语新闻", icon:ICON.jade, kw:["无线新闻","tvbnews"],
+  { name:"无线新闻台 TVB News (83台)", region:"港澳台", group:"香港", sub:"香港 · TVB 24小时新闻",
+    icon:"https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/TVB1.png", kw:["无线新闻","tvbnews"],
     url:"https://h5cdn3.kylintv.tv/live/tvbnews_iphone.m3u8",
     pool:["https://h5cdn3.kylintv.tv/live/tvbnews_iphone.m3u8","/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fwxxw"] },
-  { name:"明珠台 Pearl (84台)", sub:"TVB 英语频道", icon:ICON.golden, kw:["明珠台","pearl"],
+  { name:"明珠台 Pearl (84台)", region:"港澳台", group:"香港", sub:"香港 · TVB 英语频道",
+    icon:"https://i.imgur.com/lPYxsUr.png", kw:["明珠台","pearl"],
     url:"/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fmzt",
-    pool:["/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fmzt"] },
-  { name:"HOY TV (77台)", sub:"香港开电视", icon:ICON.hoy, kw:["hoy tv","hoy"],
-    url:"/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Fhoy%2Fstream.m3u8",
-    pool:["/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Fhoy%2Fstream.m3u8"] },
-  { name:"港台电视 31", sub:"RTHK TV 31", icon:ICON.r31, kw:["rthktv31","港台31"],
-    url:"/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Frthk31%2Fstream.m3u8",
-    pool:["/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2Flive%2Frthk31%2Fstream.m3u8"] }
+    pool:["/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fmzt"] }
 ];
 
-const M3U_URLS = [
+const intlCache = {};
+let intlLoading = false;
+
+const M3U_FALLBACK_URLS = [
   "https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/channels/hmtv.m3u8",
-  "https://raw.githubusercontent.com/jamsluuuuu/iptv/main/china-hk-mo-tw-live.m3u",
-  "https://iptv-org.github.io/iptv/countries/hk.m3u"
+  "https://raw.githubusercontent.com/jamsluuuuu/iptv/main/china-hk-mo-tw-live.m3u"
 ];
 
-const SOURCE_CANDIDATES = [
-  './channels.json'
-];
+const RAW_IP_RE = /^https?:\/\/\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?(?:\/|$)/;
 
 function unwrapUrl(u){
   if(!u) return '';
@@ -157,7 +235,14 @@ function getHostLabel(u){
     return parts.length >= 2 ? parts.slice(-2).join('.') : h;
   }catch(e){ return ''; }
 }
-// 获取某频道去重后的所有可用线路列表
+function normalizeOldChannel(c){
+  if(!c.region || !c.group){
+    const nm = (c.name || '');
+    if(/澳门|澳视/.test(nm)){ c.region = '港澳台'; c.group = '澳门'; }
+    else { c.region = '港澳台'; c.group = '香港'; }
+  }
+  return c;
+}
 function getSources(ch){
   if(!ch) return [];
   const rawList = [];
@@ -168,7 +253,7 @@ function getSources(ch){
   const out = [];
   for(const u of rawList){
     if(!u) continue;
-    const key = unwrapUrl(u);
+    const key = (u.startsWith('/proxy?url=') ? 'P:' : 'D:') + unwrapUrl(u);
     if(seen.has(key)) continue;
     seen.add(key);
     out.push(u);
@@ -176,80 +261,380 @@ function getSources(ch){
   return out;
 }
 
-async function fetchRemoteSources(){
-  for(const u of SOURCE_CANDIDATES){
-    try{
-      const r = await fetch(u, { cache:'no-store' });
-      if(!r.ok) continue;
-      const j = await r.json();
-      if(Array.isArray(j) && j.length && j[0] && j[0].name && Array.isArray(j[0].pool)) return j;
-    }catch(e){}
-  }
-  return null;
-}
+let activeRegion = '港澳台';
+let activeSubGroup = '香港';
+let query = '';
+let drawerQuery = '';
 
-async function applyRemote(){
-  const lastName = (current>=0 && CHANNELS[current]) ? CHANNELS[current].name : null;
-  const lastUrl = (current>=0 && currentSrcIdx>=0) ? getSources(CHANNELS[current])[currentSrcIdx] : null;
-  const remote = await fetchRemoteSources();
-  if(!remote) return false;
-  CHANNELS = remote;
-  localStorage.setItem('hk_remote_channels', JSON.stringify(remote));
-  if(lastName){
-    const ni = CHANNELS.findIndex(c=>c.name===lastName);
-    if(ni>=0){
-      current = ni;
-      if(lastUrl){
-        const sIdx = getSources(CHANNELS[ni]).findIndex(x=>unwrapUrl(x)===unwrapUrl(lastUrl));
-        currentSrcIdx = sIdx >= 0 ? sIdx : 0;
-      }
-    }
-  }
-  render();
-  renderSources();
-  return true;
-}
+let currentChannel = null;
+let currentList = [];
+let renderedCount = 0;
+const PAGE_SIZE = 80;
 
-function toast(msg){
-  let t = document.getElementById('toast');
-  if(!t){
-    t = document.createElement('div'); t.id='toast'; document.body.appendChild(t);
-    t.style.cssText='position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#0b1622;color:#cfe3ff;border:1px solid #2a4a6b;padding:8px 14px;border-radius:10px;z-index:99;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.45)';
-  }
-  t.textContent = msg; t.style.display='block';
-  clearTimeout(t._t); t._t = setTimeout(()=>{ if(t) t.style.display='none'; }, 2600);
-}
-
-const video = document.getElementById('video');
-const list = document.getElementById('list');
-const sourcesBar = document.getElementById('sourcesBar');
-const ph = document.getElementById('placeholder');
-const dot = document.getElementById('statusDot');
-const stxt = document.getElementById('statusTxt');
-
-let hls = null, current = -1, searching = false;
+let hls = null, searching = false;
 let currentSrcIdx = -1, tryingSrcIdx = -1;
 let failedSet = new Set();
 let playToken = 0;
 let cancelCurrentTry = null;
 
-let favs = JSON.parse(localStorage.getItem('hk_fav_names') || '[]');
-let query = '', favOnly = false;
+let favMap = {};
+try{
+  const savedV2 = JSON.parse(localStorage.getItem('hk_fav_items_v2') || 'null');
+  if(savedV2 && typeof savedV2 === 'object') favMap = savedV2;
+  const oldNames = JSON.parse(localStorage.getItem('hk_fav_names') || '[]');
+  for(const nm of oldNames){
+    if(nm && !favMap[nm]) favMap[nm] = { name: nm, _placeholder: true };
+  }
+}catch(e){}
+
+function saveFavs(){
+  localStorage.setItem('hk_fav_items_v2', JSON.stringify(favMap));
+}
+function isFav(ch){
+  return Boolean(ch && favMap[ch.name]);
+}
+function toggleFav(ch){
+  if(!ch) return;
+  if(favMap[ch.name]){
+    delete favMap[ch.name];
+  } else {
+    favMap[ch.name] = {
+      name: ch.name,
+      region: ch.region || activeRegion,
+      group: ch.group || activeSubGroup,
+      sub: ch.sub || '',
+      icon: ch.icon || 'icon-192.png',
+      kw: ch.kw || [ch.name],
+      url: ch.url,
+      pool: getSources(ch)
+    };
+  }
+  saveFavs();
+}
+
+const video = document.getElementById('video');
+const listEl = document.getElementById('list');
+const sourcesBar = document.getElementById('sourcesBar');
+const ph = document.getElementById('placeholder');
+const dot = document.getElementById('statusDot');
+const stxt = document.getElementById('statusTxt');
+const subNavWrap = document.getElementById('subNavWrap');
+const subScroll = document.getElementById('subScroll');
+const gridDrawer = document.getElementById('gridDrawer');
+const gridItems = document.getElementById('gridItems');
+const gridSearch = document.getElementById('gridSearch');
+
+function toast(msg){
+  let t = document.getElementById('toast');
+  if(!t){
+    t = document.createElement('div'); t.id='toast'; document.body.appendChild(t);
+    t.style.cssText='position:fixed;left:50%;top:58px;transform:translateX(-50%);background:#0b1622;color:#cfe3ff;border:1px solid #2a4a6b;padding:8px 14px;border-radius:10px;z-index:99;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.45)';
+  }
+  t.textContent = msg; t.style.display='block';
+  clearTimeout(t._t); t._t = setTimeout(()=>{ if(t) t.style.display='none'; }, 2600);
+}
 
 function setStatus(state, txt){
   dot.className = 'dot ' + (state==='ok'?'':state==='search'?'search':'off');
   stxt.textContent = txt;
 }
 
-// 渲染手动选源（源 1 / 源 2 / 源 3 / 源 4...）按钮栏
+async function applyRemote(){
+  try{
+    const r = await fetch('./channels.json', { cache:'no-store' });
+    if(!r.ok) return false;
+    const j = await r.json();
+    if(!Array.isArray(j) || !j.length) return false;
+    LOCAL_CHANNELS = j.map(normalizeOldChannel);
+    localStorage.setItem('hk_remote_channels', JSON.stringify(LOCAL_CHANNELS));
+    for(const c of LOCAL_CHANNELS){
+      if(favMap[c.name] && favMap[c.name]._placeholder){
+        favMap[c.name] = c;
+        saveFavs();
+      }
+    }
+    refreshNavigationAndList();
+    return true;
+  }catch(e){ return false; }
+}
+
+async function loadIntlCountry(code){
+  if(intlCache[code]) return intlCache[code];
+  intlLoading = true;
+  renderChannelList();
+  try{
+    const r = await fetch(`https://iptv-org.github.io/iptv/countries/${code}.m3u`);
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const text = await r.text();
+    const countryObj = INTL_COUNTRIES.find(x => x.code === code);
+    const countryTitle = countryObj ? `${countryObj.flag} ${countryObj.name}` : code.toUpperCase();
+
+    const map = new Map();
+    const lines = text.split(/\r?\n/);
+    let curMeta = null;
+    for(const rawLine of lines){
+      const line = rawLine.trim();
+      if(!line) continue;
+      if(line.startsWith('#EXTINF:')){
+        const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
+        const grpMatch = line.match(/group-title="([^"]*)"/i);
+        const rawName = line.split(',').slice(1).join(',').trim() || '未知频道';
+        const cleanName = rawName.replace(/\s*\(\d+p\)\s*/gi, ' ').replace(/\s*\[.*?\]\s*/g, ' ').trim() || rawName;
+        curMeta = {
+          name: cleanName,
+          logo: (logoMatch && logoMatch[1].startsWith('https://')) ? logoMatch[1] : 'icon-192.png',
+          cat: (grpMatch && grpMatch[1]) ? grpMatch[1] : '国际频道'
+        };
+      } else if(!line.startsWith('#') && /^https?:\/\//i.test(line) && curMeta){
+        if(!/\.(flv|mp4|mp3)(\?|$)/i.test(line)){
+          if(!map.has(curMeta.name)){
+            map.set(curMeta.name, {
+              name: curMeta.name,
+              region: '国际各国',
+              group: code,
+              sub: `${countryTitle} · ${curMeta.cat}`,
+              icon: curMeta.logo,
+              kw: [curMeta.name],
+              pool: []
+            });
+          }
+          const entry = map.get(curMeta.name);
+          if(line.startsWith('https://')){
+            if(!entry.pool.includes(line)) entry.pool.push(line);
+            if(!RAW_IP_RE.test(line)){
+              const px = wrapProxy(line);
+              if(!entry.pool.includes(px)) entry.pool.push(px);
+            }
+          } else if(!RAW_IP_RE.test(line)){
+            const px = wrapProxy(line);
+            if(!entry.pool.includes(px)) entry.pool.push(px);
+          }
+        }
+        curMeta = null;
+      }
+    }
+    const arr = [...map.values()].filter(c => c.pool.length > 0).map(c => {
+      c.url = c.pool[0];
+      c.sub = `${c.sub} (${c.pool.length}源)`;
+      return c;
+    });
+    intlCache[code] = arr;
+  }catch(e){
+    intlCache[code] = [];
+  }
+  intlLoading = false;
+  renderChannelList();
+  return intlCache[code];
+}
+
+function getSubGroupsForRegion(region){
+  if(region === '港澳台'){
+    const counts = {};
+    let total = 0;
+    for(const c of LOCAL_CHANNELS){
+      if(c.region === '港澳台'){
+        counts[c.group] = (counts[c.group] || 0) + 1;
+        total++;
+      }
+    }
+    const items = [{ id:'全部', label:'全部', count: total }];
+    for(const g of HMT_GROUP_ORDER){
+      items.push({ id: g, label: g, count: counts[g] || 0 });
+    }
+    return items;
+  }
+  if(region === '中国大陆'){
+    const counts = {};
+    let total = 0;
+    for(const c of LOCAL_CHANNELS){
+      if(c.region === '中国大陆'){
+        counts[c.group] = (counts[c.group] || 0) + 1;
+        total++;
+      }
+    }
+    const items = [{ id:'全部', label:'全部国内', count: total }];
+    for(const g of CN_GROUP_ORDER){
+      if(counts[g] > 0 || ['央视频道','卫视频道','广东','北京','上海','浙江','江苏','湖南','四川'].includes(g)){
+        items.push({ id: g, label: g, count: counts[g] || 0 });
+      }
+    }
+    for(const g of Object.keys(counts)){
+      if(!items.some(x => x.id === g)) items.push({ id: g, label: g, count: counts[g] });
+    }
+    return items;
+  }
+  if(region === '国际各国'){
+    return INTL_COUNTRIES.map(c => ({
+      id: c.code,
+      label: c.label,
+      count: intlCache[c.code] ? intlCache[c.code].length : null
+    }));
+  }
+  return [];
+}
+
+function renderSubNav(){
+  if(activeRegion === '收藏'){
+    subNavWrap.style.display = 'none';
+    gridDrawer.classList.remove('open');
+    return;
+  }
+  subNavWrap.style.display = 'block';
+  const items = getSubGroupsForRegion(activeRegion);
+  if(!items.some(x => x.id === activeSubGroup)){
+    activeSubGroup = items[0] ? items[0].id : '全部';
+  }
+
+  subScroll.innerHTML = '';
+  items.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'sub-chip' + (item.id === activeSubGroup ? ' active' : '');
+    const cntHtml = (item.count !== null && item.count !== undefined) ? `<span class="cnt">${item.count}</span>` : '';
+    btn.innerHTML = `${item.label}${cntHtml}`;
+    btn.onclick = ()=>{
+      activeSubGroup = item.id;
+      gridDrawer.classList.remove('open');
+      renderSubNav();
+      if(activeRegion === '国际各国') loadIntlCountry(activeSubGroup);
+      else renderChannelList();
+    };
+    subScroll.appendChild(btn);
+  });
+
+  requestAnimationFrame(()=>{
+    const act = subScroll.querySelector('.sub-chip.active');
+    if(act) act.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+  });
+
+  renderGridDrawer(items);
+}
+
+function renderGridDrawer(items){
+  const list = items || getSubGroupsForRegion(activeRegion);
+  const kw = drawerQuery.trim().toLowerCase();
+  gridItems.innerHTML = '';
+  list.filter(x => !kw || x.label.toLowerCase().includes(kw) || x.id.toLowerCase().includes(kw)).forEach(item => {
+    const d = document.createElement('button');
+    d.className = 'grid-item' + (item.id === activeSubGroup ? ' active' : '');
+    const cntTxt = (item.count !== null && item.count !== undefined) ? ` (${item.count})` : '';
+    d.textContent = `${item.label}${cntTxt}`;
+    d.onclick = ()=>{
+      activeSubGroup = item.id;
+      gridDrawer.classList.remove('open');
+      renderSubNav();
+      if(activeRegion === '国际各国') loadIntlCountry(activeSubGroup);
+      else renderChannelList();
+    };
+    gridItems.appendChild(d);
+  });
+}
+
+function computeFilteredChannels(){
+  let base = [];
+  if(activeRegion === '收藏'){
+    base = Object.values(favMap).filter(x => x && !x._placeholder);
+  } else if(activeRegion === '国际各国'){
+    base = intlCache[activeSubGroup] || [];
+  } else {
+    base = LOCAL_CHANNELS.filter(c => c.region === activeRegion && (activeSubGroup === '全部' || c.group === activeSubGroup));
+  }
+  if(query){
+    const q = query.toLowerCase();
+    base = base.filter(c => (c.name||'').toLowerCase().includes(q) || (c.sub||'').toLowerCase().includes(q) || (c.group||'').toLowerCase().includes(q));
+  }
+  return base;
+}
+
+function createChannelRow(c){
+  const isCur = Boolean(currentChannel && currentChannel.name === c.name && currentChannel.group === c.group);
+  const fav = isFav(c);
+  const sources = getSources(c);
+  const d = document.createElement('div');
+  d.className = 'ch' + (isCur ? ' active' : '');
+  const badge = (isCur && !searching && currentSrcIdx >= 0)
+                ? `<span class="badge">▶ 源 ${currentSrcIdx+1}/${sources.length}</span>`
+              : (isCur && searching)
+                ? '<span class="badge">🔄 连接中</span>' : '';
+  d.innerHTML = `<img class="ic" loading="lazy" src="${c.icon || 'icon-192.png'}" onerror="this.src='icon-192.png'">
+    <div class="meta"><div class="nm">${c.name}</div><div class="sub">${c.sub || c.group || ''}</div></div>${badge}
+    <button class="star ${fav?'on':''}" title="收藏">${fav?'★':'☆'}</button>`;
+  d.onclick = ()=> ensurePlayChannel(c);
+  d.querySelector('.star').onclick = (e)=>{
+    e.stopPropagation();
+    toggleFav(c);
+    renderChannelList(true);
+  };
+  return d;
+}
+
+function appendMoreRows(){
+  const nextEnd = Math.min(renderedCount + PAGE_SIZE, currentList.length);
+  const frag = document.createDocumentFragment();
+  for(let i = renderedCount; i < nextEnd; i++){
+    frag.appendChild(createChannelRow(currentList[i]));
+  }
+  listEl.appendChild(frag);
+  renderedCount = nextEnd;
+}
+
+function renderChannelList(preserveScroll = false){
+  const prevScroll = listEl.scrollTop;
+  currentList = computeFilteredChannels();
+  listEl.innerHTML = '';
+  renderedCount = 0;
+
+  if(activeRegion === '国际各国' && intlLoading){
+    const cObj = INTL_COUNTRIES.find(x => x.code === activeSubGroup);
+    listEl.innerHTML = `<div class="empty-tip">⏳ 正在实时加载 ${cObj ? cObj.label : ''} 的直播频道列表…</div>`;
+    return;
+  }
+
+  if(!currentList.length){
+    if(activeRegion === '收藏'){
+      listEl.innerHTML = '<div class="empty-tip">还没有收藏任何频道。<br>点击频道右侧的「☆」即可跨国/跨省收藏常看电视台！</div>';
+    } else if(activeRegion === '中国大陆' && LOCAL_CHANNELS.every(c => c.region !== '中国大陆')){
+      listEl.innerHTML = '<div class="empty-tip">当前云端清单尚未同步国内省市频道。<br>请先在 GitHub Actions 点一次「Run workflow」，再点上方「↻ 更新源」！</div>';
+    } else {
+      listEl.innerHTML = '<div class="empty-tip">当前分类暂无匹配的可用频道，可切换其他省市/国家看看。</div>';
+    }
+    return;
+  }
+
+  const targetCount = preserveScroll ? Math.max(PAGE_SIZE, Math.min(currentList.length, renderedCount || PAGE_SIZE)) : PAGE_SIZE;
+  const frag = document.createDocumentFragment();
+  for(let i = 0; i < Math.min(targetCount, currentList.length); i++){
+    frag.appendChild(createChannelRow(currentList[i]));
+  }
+  listEl.appendChild(frag);
+  renderedCount = Math.min(targetCount, currentList.length);
+  if(preserveScroll) listEl.scrollTop = prevScroll;
+}
+
+listEl.addEventListener('scroll', ()=>{
+  if(renderedCount < currentList.length && listEl.scrollTop + listEl.clientHeight >= listEl.scrollHeight - 120){
+    appendMoreRows();
+  }
+});
+
+function refreshNavigationAndList(){
+  document.querySelectorAll('#regionTabs .r-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.region === activeRegion);
+  });
+  renderSubNav();
+  if(activeRegion === '国际各国' && !intlCache[activeSubGroup]){
+    loadIntlCountry(activeSubGroup);
+  } else {
+    renderChannelList();
+  }
+}
+
 function renderSources(){
-  if(current < 0 || !CHANNELS[current]){
+  if(!currentChannel){
     sourcesBar.classList.remove('show');
     sourcesBar.innerHTML = '';
     return;
   }
-  const ch = CHANNELS[current];
-  const sources = getSources(ch);
+  const sources = getSources(currentChannel);
   sourcesBar.classList.add('show');
   sourcesBar.innerHTML = '';
 
@@ -266,42 +651,13 @@ function renderSources(){
 
     btn.className = 'src-chip' + (isPlaying ? ' active' : '') + (isTrying ? ' trying' : '') + (isFail ? ' fail' : '');
     const prefix = isPlaying ? '▶ ' : isTrying ? '⏳ ' : isFail ? '✕ ' : '';
+    const modeTag = u.startsWith('/proxy?url=') ? '代理' : '直连';
     btn.textContent = `${prefix}源 ${idx + 1}`;
     const host = getHostLabel(u);
-    btn.title = host ? `点击切换至 源 ${idx + 1} (${host})` : `点击切换至 源 ${idx + 1}`;
+    btn.title = `点击切换至 源 ${idx + 1} (${modeTag}${host ? ' · ' + host : ''})`;
     btn.onclick = ()=> manualSelectSource(idx);
     sourcesBar.appendChild(btn);
   });
-}
-
-function render(){
-  list.innerHTML = '';
-  CHANNELS.forEach((c,i)=>{
-    if(favOnly && !favs.includes(c.name)) return;
-    if(query && !c.name.toLowerCase().includes(query.toLowerCase())) return;
-    const isFav = favs.includes(c.name);
-    const sources = getSources(c);
-    const d = document.createElement('div');
-    d.className = 'ch' + (i===current?' active':'');
-    const badge = (i===current && !searching && currentSrcIdx>=0)
-                  ? `<span class="badge">▶ 源 ${currentSrcIdx+1}/${sources.length}</span>`
-                : (i===current && searching)
-                  ? '<span class="badge">🔄 连接中</span>' : '';
-    d.innerHTML = `<img class="ic" src="${c.icon}" onerror="this.style.visibility='hidden'">
-      <div class="meta"><div class="nm">${c.name}</div><div class="sub">${c.sub}</div></div>${badge}
-      <button class="star ${isFav?'on':''}" title="收藏">${isFav?'★':'☆'}</button>`;
-    d.onclick = ()=> ensurePlay(i);
-    d.querySelector('.star').onclick = (e)=>{
-      e.stopPropagation();
-      if(isFav) favs = favs.filter(x=>x!==c.name); else favs.push(c.name);
-      localStorage.setItem('hk_fav_names', JSON.stringify(favs));
-      render();
-    };
-    list.appendChild(d);
-  });
-  if(!list.children.length){
-    list.innerHTML = '<div style="padding:20px;color:#8aa3bd;text-align:center">没有匹配的频道</div>';
-  }
 }
 
 function trySource(url){
@@ -326,7 +682,7 @@ function trySource(url){
         p.catch(err=>{
           if(err && err.name === 'NotAllowedError' && !video.muted){
             video.muted = true;
-            video.play().then(()=> toast('浏览器限制自动发声，已静音播放（点画面开声）')).catch(()=>{});
+            video.play().then(()=> toast('已静音自动播放（点击画面恢复声音）')).catch(()=>{});
           }
         });
       }
@@ -348,14 +704,13 @@ function trySource(url){
       video.src = url;
       startPlay();
     }
-    const timer = setTimeout(bad, 10000);
+    const timer = setTimeout(bad, 9500);
   });
 }
 
-// 手动直接选用第 srcIdx 个直播源（0 为源 1，2 为源 3，以此类推）
 async function manualSelectSource(srcIdx){
-  if(current < 0 || !CHANNELS[current]) return;
-  const ch = CHANNELS[current];
+  if(!currentChannel) return;
+  const ch = currentChannel;
   const sources = getSources(ch);
   if(srcIdx < 0 || srcIdx >= sources.length) return;
 
@@ -366,12 +721,12 @@ async function manualSelectSource(srcIdx){
   failedSet.delete(srcIdx);
   setStatus('search', `切换至 源 ${srcIdx+1}/${sources.length}…`);
   renderSources();
-  render();
+  renderChannelList(true);
 
   try{
     await trySource(sources[srcIdx]);
     if(token !== playToken) return;
-    finish(current, srcIdx, sources[srcIdx]);
+    finishPlay(ch, srcIdx, sources[srcIdx]);
     toast(`已切换到 源 ${srcIdx+1}`);
   }catch(e){
     if(token !== playToken || e.message === 'aborted') return;
@@ -382,19 +737,17 @@ async function manualSelectSource(srcIdx){
     toast(`源 ${srcIdx+1} 连接失败，请点选其他源`);
     if(video.paused || video.readyState < 2){
       ph.style.display = 'flex';
-      ph.innerHTML = `${ch.name} 的「源 ${srcIdx+1}」暂时不可用。<br>请直接点击下方其他「源」按钮，或点「🔄 重搜」。`;
+      ph.innerHTML = `${ch.name} 的「源 ${srcIdx+1}」暂时不可用。<br>请点击下方其他「源」按钮，或点「🔄 重搜」。`;
     }
     renderSources();
-    render();
+    renderChannelList(true);
   }
 }
 
 async function fetchLiveCandidates(ch){
-  const rawIpRe = /^https?:\/\/\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?(?:\/|$)/;
   const out = [];
   const existingKeys = new Set(getSources(ch).map(unwrapUrl));
-
-  await Promise.all(M3U_URLS.map(async (m3uUrl)=>{
+  await Promise.all(M3U_FALLBACK_URLS.map(async (m3uUrl)=>{
     try{
       const res = await fetch(m3uUrl, { cache:'no-store' });
       if(!res.ok) return;
@@ -403,11 +756,10 @@ async function fetchLiveCandidates(ch){
       for(const b of blocks){
         const urlLine = b.split('\n').find(l=>l.trim().startsWith('http'));
         const rawUrl = urlLine && urlLine.trim();
-        if(!rawUrl || rawIpRe.test(rawUrl)) continue;
-        if(/\.(flv|mp4|mp3)(\?|$)/i.test(rawUrl)) continue;
+        if(!rawUrl || RAW_IP_RE.test(rawUrl) || /\.(flv|mp4|mp3)(\?|$)/i.test(rawUrl)) continue;
         const label = (b.split('\n')[0]||'').split(',').slice(1).join(',').trim();
         const hay = (label + ' ' + b).toLowerCase();
-        if((ch.kw||[]).some(k=>hay.includes(k.toLowerCase()))){
+        if((ch.kw || [ch.name]).some(k => k && hay.includes(k.toLowerCase()))){
           if(!existingKeys.has(rawUrl)){
             existingKeys.add(rawUrl);
             out.push(wrapProxy(rawUrl));
@@ -416,26 +768,26 @@ async function fetchLiveCandidates(ch){
       }
     }catch(e){}
   }));
-  return out.slice(0, 6);
+  return out.slice(0, 5);
 }
 
-async function ensurePlay(i, forceRescan = false){
+async function ensurePlayChannel(ch, forceRescan = false){
+  if(!ch) return;
   const token = ++playToken;
-  if(i !== current){
+  if(!currentChannel || currentChannel.name !== ch.name || currentChannel.group !== ch.group){
     failedSet = new Set();
     currentSrcIdx = -1;
   } else if(forceRescan){
     failedSet = new Set();
   }
-  current = i;
+  currentChannel = ch;
   ph.style.display = 'none';
-  const ch = CHANNELS[i];
   let sources = getSources(ch);
 
   const order = [];
-  const cached = localStorage.getItem('src_'+encodeURIComponent(ch.name));
+  const cached = localStorage.getItem('src_' + encodeURIComponent(ch.name));
   if(cached && !forceRescan){
-    const prefIdx = sources.findIndex(u => unwrapUrl(u) === unwrapUrl(cached));
+    const prefIdx = sources.findIndex(u => u === cached);
     if(prefIdx >= 0) order.push(prefIdx);
   }
   for(let k=0; k<sources.length; k++){
@@ -444,7 +796,7 @@ async function ensurePlay(i, forceRescan = false){
 
   searching = true;
   renderSources();
-  render();
+  renderChannelList(true);
 
   for(const idx of order){
     if(token !== playToken) return;
@@ -454,7 +806,7 @@ async function ensurePlay(i, forceRescan = false){
     try{
       await trySource(sources[idx]);
       if(token !== playToken) return;
-      return finish(i, idx, sources[idx]);
+      return finishPlay(ch, idx, sources[idx]);
     }catch(e){
       if(token !== playToken || e.message === 'aborted') return;
       failedSet.add(idx);
@@ -463,7 +815,7 @@ async function ensurePlay(i, forceRescan = false){
   }
 
   if(token !== playToken) return;
-  setStatus('search', '联网自动搜索新源…');
+  setStatus('search', '联网搜索备用源…');
   const extraUrls = await fetchLiveCandidates(ch);
   if(token !== playToken) return;
   if(extraUrls.length){
@@ -474,12 +826,12 @@ async function ensurePlay(i, forceRescan = false){
     for(let idx = prevLen; idx < sources.length; idx++){
       if(token !== playToken) return;
       tryingSrcIdx = idx;
-      setStatus('search', `尝试新搜源 (${idx+1}/${sources.length})`);
+      setStatus('search', `尝试新源 (${idx+1}/${sources.length})`);
       renderSources();
       try{
         await trySource(sources[idx]);
         if(token !== playToken) return;
-        return finish(i, idx, sources[idx]);
+        return finishPlay(ch, idx, sources[idx]);
       }catch(e){
         if(token !== playToken || e.message === 'aborted') return;
         failedSet.add(idx);
@@ -492,74 +844,100 @@ async function ensurePlay(i, forceRescan = false){
   tryingSrcIdx = -1;
   searching = false;
   renderSources();
-  render();
+  renderChannelList(true);
   setStatus('off', '未找到可用源');
   ph.style.display = 'flex';
-  ph.innerHTML = `${ch.name} 当前所有源均不可用。<br>可稍后点「↻ 更新源」或点击下方单个源重试。`;
+  ph.innerHTML = `${ch.name} 当前源暂不可用（可能受地域版权限制或源已下线）。<br>可尝试切换其他频道或点击「↻ 更新源」。`;
 }
 
-function finish(i, srcIdx, url){
-  const ch = CHANNELS[i];
+function finishPlay(ch, srcIdx, url){
   const total = getSources(ch).length;
-  localStorage.setItem('src_'+encodeURIComponent(ch.name), url);
+  localStorage.setItem('src_' + encodeURIComponent(ch.name), url);
   currentSrcIdx = srcIdx;
   tryingSrcIdx = -1;
   failedSet.delete(srcIdx);
   searching = false;
-  setStatus('ok', `直播中 · ${ch.name} (源 ${srcIdx+1}/${total})`);
+  setStatus('ok', `${ch.name} (源 ${srcIdx+1}/${total})`);
   renderSources();
-  render();
+  renderChannelList(true);
 }
 
-video.onclick = ()=>{ if(video.muted){ video.muted = false; toast('🔊 已开启声音'); } };
+document.querySelectorAll('#regionTabs .r-tab').forEach(btn => {
+  btn.onclick = ()=>{
+    activeRegion = btn.dataset.region;
+    gridDrawer.classList.remove('open');
+    if(activeRegion === '港澳台') activeSubGroup = '香港';
+    else if(activeRegion === '中国大陆') activeSubGroup = '央视频道';
+    else if(activeRegion === '国际各国' && !ALL_INTL_CODES.includes(activeSubGroup)) activeSubGroup = 'us';
+    refreshNavigationAndList();
+  };
+});
 
+document.getElementById('expandBtn').onclick = ()=>{
+  drawerQuery = '';
+  gridSearch.value = '';
+  renderGridDrawer();
+  gridDrawer.classList.toggle('open');
+  if(gridDrawer.classList.contains('open')) gridSearch.focus();
+};
+document.getElementById('closeDrawerBtn').onclick = ()=> gridDrawer.classList.remove('open');
+gridSearch.addEventListener('input', e => {
+  drawerQuery = e.target.value;
+  renderGridDrawer();
+});
+
+document.getElementById('search').addEventListener('input', e => {
+  query = e.target.value.trim();
+  renderChannelList();
+});
+
+video.onclick = ()=>{ if(video.muted){ video.muted = false; toast('🔊 已开启声音'); } };
 video.addEventListener('error', ()=>{
-  if(current>=0 && !searching && !video.paused) ensurePlay(current);
+  if(currentChannel && !searching && !video.paused) ensurePlayChannel(currentChannel);
 });
 
 document.getElementById('liveStatus').onclick = ()=>{
-  if(current < 0 || !CHANNELS[current]) return;
-  const sources = getSources(CHANNELS[current]);
+  if(!currentChannel) return;
+  const sources = getSources(currentChannel);
   if(sources.length <= 1){ toast('当前频道只有 1 条源'); return; }
   const base = searching ? tryingSrcIdx : currentSrcIdx;
-  const nextIdx = ((base >= 0 ? base : 0) + 1) % sources.length;
-  manualSelectSource(nextIdx);
+  manualSelectSource(((base >= 0 ? base : 0) + 1) % sources.length);
 };
 
-document.getElementById('playBtn').onclick = ()=>{ if(current>=0) video.paused ? video.play() : video.pause(); };
-document.getElementById('nextBtn').onclick = ()=> ensurePlay((current+1)%CHANNELS.length);
-document.getElementById('prevBtn').onclick = ()=> ensurePlay((current-1+CHANNELS.length)%CHANNELS.length);
-document.getElementById('searchBtn').onclick = ()=>{ if(current>=0) ensurePlay(current, true); };
+document.getElementById('playBtn').onclick = ()=>{ if(currentChannel) video.paused ? video.play() : video.pause(); };
+document.getElementById('nextBtn').onclick = ()=>{
+  if(!currentList.length) return;
+  const idx = currentChannel ? currentList.findIndex(c => c.name === currentChannel.name && c.group === currentChannel.group) : -1;
+  ensurePlayChannel(currentList[(idx + 1) % currentList.length]);
+};
+document.getElementById('prevBtn').onclick = ()=>{
+  if(!currentList.length) return;
+  const idx = currentChannel ? currentList.findIndex(c => c.name === currentChannel.name && c.group === currentChannel.group) : 0;
+  ensurePlayChannel(currentList[(idx - 1 + currentList.length) % currentList.length]);
+};
+document.getElementById('searchBtn').onclick = ()=>{ if(currentChannel) ensurePlayChannel(currentChannel, true); };
 document.getElementById('updateBtn').onclick = async ()=>{
   const btn = document.getElementById('updateBtn');
   btn.disabled = true; const old = btn.textContent; btn.textContent = '更新中…';
   const ok = await applyRemote();
   btn.disabled = false; btn.textContent = old;
-  toast(ok ? ('已更新到 '+CHANNELS.length+' 个频道') : '未能拉取在线源，继续使用本地源');
-};
-document.getElementById('search').addEventListener('input', e=>{ query = e.target.value.trim(); render(); });
-document.getElementById('favToggle').onclick = ()=>{
-  favOnly = !favOnly;
-  document.getElementById('favToggle').classList.toggle('on', favOnly);
-  document.getElementById('favToggle').textContent = favOnly ? '★ 收藏' : '☆ 收藏';
-  render();
+  toast(ok ? ('已更新云端频道库 (' + LOCAL_CHANNELS.length + ' 台)') : '未能拉取在线源，继续使用缓存');
 };
 document.getElementById('fsBtn').onclick = ()=>{
   if(!document.fullscreenElement) video.requestFullscreen?.() || video.webkitEnterFullscreen?.();
   else document.exitFullscreen?.();
 };
 
-render();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 (async()=>{
-  const cached = JSON.parse(localStorage.getItem('hk_remote_channels')||'null');
-  if(cached && Array.isArray(cached) && cached.length && cached[0] && cached[0].name){
-    const lastName = (current>=0)?CHANNELS[current].name:null;
-    CHANNELS = cached;
-    if(lastName){ const ni=CHANNELS.findIndex(c=>c.name===lastName); if(ni>=0) current=ni; }
-    render();
-  }
+  try{
+    const cached = JSON.parse(localStorage.getItem('hk_remote_channels') || 'null');
+    if(Array.isArray(cached) && cached.length && cached[0] && cached[0].name){
+      LOCAL_CHANNELS = cached.map(normalizeOldChannel);
+    }
+  }catch(e){}
+  refreshNavigationAndList();
   applyRemote();
 })();
 </script>
