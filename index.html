@@ -116,7 +116,7 @@
 
   <div class="stage">
     <video id="video" autoplay playsinline webkit-playsinline x5-playsinline></video>
-    <div class="ph" id="placeholder">请选择下方省市 / 港澳台 / 国家频道开始观看<br>（支持多线路手动切源 · 每日自动搜源更新）</div>
+    <div class="ph" id="placeholder">请选择下方省市 / 港澳台 / 国家频道开始观看<br>（支持多线路手动切源 · 无画面自动跳过 · 每日自动更新）</div>
     <button class="fs-btn" id="fsBtn">全屏</button>
   </div>
 
@@ -164,7 +164,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <script>
-// 全球 189 个海外国家/地区代码（实时对接 iptv-org 全球国家分表）
+// 全球 189 个海外国家/地区代码（来自 iptv-org 官方实时库，排除 cn/hk/mo/tw 归入前两大区）
 const ALL_INTL_CODES = ["us","uk","jp","kr","sg","my","ca","au","fr","de","ru","th","vn","id","ph","in","it","es","pt","nl","ch","se","no","dk","fi","nz","br","ar","mx","cl","co","pe","tr","ae","sa","il","eg","za","pl","cz","at","be","ie","gr","hu","ro","ua","kz","pk","bd","lk","np","mm","kh","la","mn","kp","ad","af","ag","al","am","ao","aw","ax","az","ba","bb","bf","bg","bh","bi","bj","bn","bo","bq","bs","by","bz","cd","cg","ci","cm","cr","cu","cv","cw","cy","dj","do","dz","ec","ee","eh","er","et","fj","fo","ge","gf","gg","gh","gl","gm","gn","gp","gq","gt","gu","gy","hn","hr","ht","iq","ir","is","jm","jo","ke","kg","km","kn","kw","lb","lc","li","lt","lu","lv","ly","ma","mc","md","me","mg","mk","ml","mq","mr","mt","mu","mv","mw","mz","na","nc","ne","ng","ni","om","pa","pf","pg","pr","ps","py","qa","re","rs","rw","sd","si","sk","sl","sm","sn","so","sr","ss","sv","sx","sy","td","tg","tj","tm","tn","tt","tz","ug","uy","uz","va","vc","ve","vg","ws","xk","ye","zw"];
 
 const CN_GROUP_ORDER = ["央视频道","卫视频道","广东","北京","上海","江苏","浙江","湖南","四川","山东","河南","湖北","福建","安徽","河北","广西","江西","重庆","云南","辽宁","黑龙江","吉林","山西","陕西","天津","贵州","海南","甘肃","内蒙古","新疆","青海","宁夏","西藏","其他综合"];
@@ -386,7 +386,7 @@ async function loadIntlCountry(code){
           cat: (grpMatch && grpMatch[1]) ? grpMatch[1] : '国际频道'
         };
       } else if(!line.startsWith('#') && /^https?:\/\//i.test(line) && curMeta){
-        if(!/\.(flv|mp4|mp3)(\?|$)/i.test(line)){
+        if(!/\.(flv|mp4|mp3)(\?|$)/i.test(line) && !/\/audio\/|_audio[.-]/i.test(line)){
           if(!map.has(curMeta.name)){
             map.set(curMeta.name, {
               name: curMeta.name,
@@ -593,7 +593,7 @@ function renderChannelList(preserveScroll = false){
     if(activeRegion === '收藏'){
       listEl.innerHTML = '<div class="empty-tip">还没有收藏任何频道。<br>点击频道右侧的「☆」即可跨国/跨省收藏常看电视台！</div>';
     } else if(activeRegion === '中国大陆' && LOCAL_CHANNELS.every(c => c.region !== '中国大陆')){
-      listEl.innerHTML = '<div class="empty-tip">当前云端清单尚未同步国内省市频道。<br>请先在 GitHub Actions 点一次「Run workflow」，再点上方「↻ 更新源」！</div>';
+      listEl.innerHTML = '<div class="empty-tip">当前云端清单尚未同步国内省市频道。<br>请先在 GitHub Actions 运行一次自动搜源脚本，再点上方「↻ 更新源」！</div>';
     } else {
       listEl.innerHTML = '<div class="empty-tip">当前分类暂无匹配的可用频道，可切换其他省市/国家看看。</div>';
     }
@@ -660,21 +660,39 @@ function renderSources(){
   });
 }
 
-function trySource(url){
+// 加载流并自动检验是否有真实视频画面（防止“有声音没画面”黑屏）
+function trySource(url, requireVideo = true){
   if(cancelCurrentTry){ cancelCurrentTry(); cancelCurrentTry = null; }
   return new Promise((resolve,reject)=>{
     if(hls){ hls.destroy(); hls = null; }
     let settled = false;
+    let vidTimer = null;
     const cleanup = ()=>{
-      video.removeEventListener('playing',ok);
+      video.removeEventListener('playing',onPlaying);
+      video.removeEventListener('resize',onResize);
       video.removeEventListener('error',bad);
       clearTimeout(timer);
+      clearTimeout(vidTimer);
       if(cancelCurrentTry === abort) cancelCurrentTry = null;
     };
-    const ok = ()=>{ if(!settled){ settled=true; cleanup(); resolve(); } };
+    const ok = (hasVideo = true)=>{ if(!settled){ settled=true; cleanup(); resolve(hasVideo); } };
     const bad = ()=>{ if(!settled){ settled=true; cleanup(); reject(new Error('fail')); } };
     const abort = ()=>{ if(!settled){ settled=true; cleanup(); reject(new Error('aborted')); } };
     cancelCurrentTry = abort;
+
+    const onResize = ()=>{
+      if(video.videoWidth > 0 && !video.paused) ok(true);
+    };
+    const onPlaying = ()=>{
+      if(video.videoWidth > 0){ ok(true); return; }
+      // 已出声但尚无画面：等待最多 2.5 秒确认是否能解出视频帧
+      clearTimeout(vidTimer);
+      vidTimer = setTimeout(()=>{
+        if(video.videoWidth > 0) ok(true);
+        else if(requireVideo) bad(); // 自动选源模式下自动跳过“有声无画”源
+        else ok(false);              // 手动选源模式下保留声音并在屏幕提示原因
+      }, 2500);
+    };
 
     const startPlay = ()=>{
       const p = video.play();
@@ -688,7 +706,8 @@ function trySource(url){
       }
     };
 
-    video.addEventListener('playing', ok);
+    video.addEventListener('playing', onPlaying);
+    video.addEventListener('resize', onResize);
     video.addEventListener('error', bad);
     if(window.Hls && Hls.isSupported()){
       hls = new Hls({ liveSyncDuration:3 });
@@ -704,7 +723,7 @@ function trySource(url){
       video.src = url;
       startPlay();
     }
-    const timer = setTimeout(bad, 9500);
+    const timer = setTimeout(bad, 10000);
   });
 }
 
@@ -724,10 +743,17 @@ async function manualSelectSource(srcIdx){
   renderChannelList(true);
 
   try{
-    await trySource(sources[srcIdx]);
+    const hasVideo = await trySource(sources[srcIdx], false);
     if(token !== playToken) return;
     finishPlay(ch, srcIdx, sources[srcIdx]);
-    toast(`已切换到 源 ${srcIdx+1}`);
+    if(!hasVideo){
+      ph.style.display = 'flex';
+      ph.style.background = 'rgba(11,22,34,0.82)';
+      ph.innerHTML = `🔊 ${ch.name}（源 ${srcIdx+1}）仅有声音、无视频画面<br>原因：该源为纯伴音广播流，或采用了当前浏览器不支持的 H.265 视频编码。<br>👉 请点击下方其他「源」切换，或尝试用 Edge / Safari 浏览器打开。`;
+      toast(`源 ${srcIdx+1} 无视频画面，建议切其他源`);
+    } else {
+      toast(`已切换到 源 ${srcIdx+1}`);
+    }
   }catch(e){
     if(token !== playToken || e.message === 'aborted') return;
     failedSet.add(srcIdx);
@@ -757,6 +783,7 @@ async function fetchLiveCandidates(ch){
         const urlLine = b.split('\n').find(l=>l.trim().startsWith('http'));
         const rawUrl = urlLine && urlLine.trim();
         if(!rawUrl || RAW_IP_RE.test(rawUrl) || /\.(flv|mp4|mp3)(\?|$)/i.test(rawUrl)) continue;
+        if(/\/audio\/|_audio[.-]/i.test(rawUrl)) continue;
         const label = (b.split('\n')[0]||'').split(',').slice(1).join(',').trim();
         const hay = (label + ' ' + b).toLowerCase();
         if((ch.kw || [ch.name]).some(k => k && hay.includes(k.toLowerCase()))){
@@ -804,7 +831,7 @@ async function ensurePlayChannel(ch, forceRescan = false){
     setStatus('search', `搜索可用源 (${idx+1}/${sources.length})`);
     renderSources();
     try{
-      await trySource(sources[idx]);
+      await trySource(sources[idx], true);
       if(token !== playToken) return;
       return finishPlay(ch, idx, sources[idx]);
     }catch(e){
@@ -829,7 +856,7 @@ async function ensurePlayChannel(ch, forceRescan = false){
       setStatus('search', `尝试新源 (${idx+1}/${sources.length})`);
       renderSources();
       try{
-        await trySource(sources[idx]);
+        await trySource(sources[idx], true);
         if(token !== playToken) return;
         return finishPlay(ch, idx, sources[idx]);
       }catch(e){
@@ -845,9 +872,10 @@ async function ensurePlayChannel(ch, forceRescan = false){
   searching = false;
   renderSources();
   renderChannelList(true);
-  setStatus('off', '未找到可用源');
+  setStatus('off', '未找到可用画面源');
   ph.style.display = 'flex';
-  ph.innerHTML = `${ch.name} 当前源暂不可用（可能受地域版权限制或源已下线）。<br>可尝试切换其他频道或点击「↻ 更新源」。`;
+  ph.style.background = '#0b1622';
+  ph.innerHTML = `${ch.name} 当前暂无可解出画面的直播源。<br>可尝试点击下方单个「源」测试（或换 Edge / Safari 打开 H.265 频道），也可点「↻ 更新源」。`;
 }
 
 function finishPlay(ch, srcIdx, url){
@@ -857,6 +885,8 @@ function finishPlay(ch, srcIdx, url){
   tryingSrcIdx = -1;
   failedSet.delete(srcIdx);
   searching = false;
+  ph.style.display = 'none';
+  ph.style.background = '#0b1622';
   setStatus('ok', `${ch.name} (源 ${srcIdx+1}/${total})`);
   renderSources();
   renderChannelList(true);
