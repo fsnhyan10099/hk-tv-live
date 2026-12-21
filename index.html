@@ -13,7 +13,7 @@
   html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
     overscroll-behavior:none}
-  .app{display:flex;flex-direction:column;height:100%;height:100dvh}
+  .app{display:flex;flex-direction:column;height:100%;height:100dvh;overflow:hidden}
   header{padding:8px 14px;background:linear-gradient(90deg,#0d2a47,#0b1622);
     display:flex;align-items:center;gap:10px;border-bottom:1px solid #1d3350;flex:none}
   header h1{font-size:16px;margin:0;font-weight:600;white-space:nowrap}
@@ -25,14 +25,73 @@
   .dot.search{background:#f0b429;box-shadow:0 0 8px #f0b429;animation:pulse 1s infinite}
   @keyframes pulse{50%{opacity:.4}}
 
-  .stage{flex:1;position:relative;background:#000;min-height:160px}
-  video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
-  .stage .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    color:var(--muted);font-size:14px;text-align:center;padding:20px;background:#0b1622;line-height:1.6}
-  .fs-btn{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);border:1px solid #2a4a6b;
-    color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;z-index:5}
+  /* 播放舞台与可自由缩放窗口容器 */
+  .stage{flex:1;position:relative;background:#050b12;min-height:160px;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none}
+  .app.custom-size .stage{flex:none;min-height:90px}
+  .app.custom-size .channels{flex:1;height:auto;min-height:95px}
 
-  .controls{display:flex;gap:6px;padding:6px 10px;background:var(--panel);flex:none}
+  .player-box{position:relative;width:100%;height:100%;background:#000;
+    display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .app.custom-size .player-box{border:1px solid #24466b;border-radius:6px;
+    box-shadow:0 4px 20px rgba(0,0,0,.65)}
+
+  video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+  video:fullscreen,video:-webkit-full-screen{width:100%!important;height:100%!important;
+    max-width:none!important;max-height:none!important;border:none!important;border-radius:0!important}
+
+  .player-box .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:13px;text-align:center;padding:10px 14px;background:#0b1622;
+    line-height:1.55;overflow-y:auto;z-index:2}
+
+  /* 播放区右上角悬浮工具栏（手动窗口大小 + 全屏） */
+  .stage-tools{position:absolute;top:8px;right:10px;display:flex;gap:6px;z-index:9}
+  .st-btn{background:rgba(8,18,30,.72);border:1px solid #2a4a6b;color:#e8f1fb;
+    border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;white-space:nowrap;
+    backdrop-filter:blur(4px)}
+  .st-btn:hover{border-color:var(--accent);color:#fff}
+  .st-btn.active{background:rgba(30,107,184,.85);border-color:#5bb8ff;color:#fff}
+
+  /* 右下角自由拖拽尺寸手柄 & 底部高度拖拽条 */
+  .resize-corner{position:absolute;right:0;bottom:0;width:24px;height:24px;z-index:7;
+    cursor:nwse-resize;touch-action:none;display:flex;align-items:flex-end;justify-content:flex-end;
+    padding:2px 4px;font-size:13px;line-height:1;color:rgba(180,212,245,.78);
+    background:linear-gradient(135deg,transparent 45%,rgba(36,74,112,.72) 46%);
+    border-top-left-radius:6px}
+  .resize-corner:hover,.resize-corner.dragging{color:#fff;
+    background:linear-gradient(135deg,transparent 40%,rgba(43,157,244,.9) 41%)}
+
+  .resize-bottom{position:absolute;left:0;right:28px;bottom:0;height:9px;z-index:6;
+    cursor:ns-resize;touch-action:none;display:flex;align-items:center;justify-content:center}
+  .resize-bottom span{width:42px;height:3px;border-radius:3px;background:rgba(138,163,189,.35);
+    transition:background .15s,width .15s}
+  .resize-bottom:hover span,.resize-bottom.dragging span{background:var(--accent);width:64px}
+
+  /* 拖拽或缩放时的实时尺寸浮标 */
+  .size-hud{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    background:rgba(8,18,30,.88);border:1px solid #3c6e9e;color:#fff;padding:5px 11px;
+    border-radius:8px;font-size:12px;z-index:8;pointer-events:none;white-space:nowrap}
+  .size-hud.show{display:block}
+
+  /* 手动调整播放窗口尺寸与弱网流畅调节栏 */
+  .size-bar{display:none;align-items:center;gap:6px;padding:6px 10px;background:#0d1c2e;
+    border-top:1px solid #1d3350;overflow-x:auto;scrollbar-width:thin;flex:none;flex-wrap:wrap}
+  .size-bar.show{display:flex}
+  .sz-label{font-size:12px;color:var(--muted);white-space:nowrap;flex:none}
+  .sz-chip{flex:none;background:#162940;border:1px solid #264362;color:#c9ddf2;
+    border-radius:7px;padding:4px 9px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .sz-chip:hover{border-color:var(--accent);color:#fff}
+  .sz-chip.active{background:#1e6bb8;border-color:#5bb8ff;color:#fff;font-weight:600}
+  .sz-chip.smooth-on{background:#134e3a;border-color:#3ad07a;color:#9ef5c2}
+  .sz-slider-wrap{display:flex;align-items:center;gap:6px;background:#122338;border:1px solid #233f5d;
+    border-radius:7px;padding:3px 8px;flex:none}
+  .sz-slider-wrap input[type=range]{width:95px;accent-color:var(--accent);cursor:pointer;margin:0;height:16px}
+  .sz-val{font-size:12px;color:#cfe3ff;min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+  .sz-close{margin-left:auto;background:transparent;border:1px solid #264362;color:var(--muted);
+    border-radius:7px;padding:4px 8px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .sz-close:hover{color:#fff;border-color:var(--accent)}
+
+  .controls{display:flex;gap:6px;padding:6px 10px;background:var(--panel);border-top:1px solid #1a2f48;flex:none}
   .controls button{flex:1;background:#1c3450;border:1px solid #2a4a6b;color:var(--txt);
     border-radius:8px;padding:8px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
   .controls button:active{background:#2a4a6b}
@@ -106,7 +165,7 @@
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="app">
   <header>
     <h1>📺 全球电视直播</h1>
     <div class="live" id="liveStatus" title="点击可快捷切换下一条直播源">
@@ -114,10 +173,34 @@
     </div>
   </header>
 
-  <div class="stage">
-    <video id="video" autoplay playsinline webkit-playsinline x5-playsinline></video>
-    <div class="ph" id="placeholder">请选择下方省市 / 港澳台 / 国家频道开始观看<br>（支持多线路手动切源 · 无画面自动跳过 · 每日自动更新）</div>
-    <button class="fs-btn" id="fsBtn">全屏</button>
+  <div class="stage" id="stage">
+    <div class="player-box" id="playerBox">
+      <video id="video" autoplay playsinline webkit-playsinline x5-playsinline></video>
+      <div class="ph" id="placeholder">请选择下方省市 / 港澳台 / 国家频道开始观看<br>（支持多线路手动切源 · 自由调整窗口大小 · 每日自动更新）</div>
+      <div class="size-hud" id="sizeHud"></div>
+      <div class="resize-corner" id="resizeCorner" title="按住拖动可自由缩放播放窗口宽和高">⤡</div>
+    </div>
+    <div class="stage-tools">
+      <button class="st-btn" id="sizeToggleBtn" title="手动调整播放窗口尺寸大小与弱网流畅模式">📐 窗口大小</button>
+      <button class="st-btn" id="fsBtn" title="全屏观看">⛶ 全屏</button>
+    </div>
+    <div class="resize-bottom" id="resizeBottom" title="按住上下拖动可调整播放区域高度"><span></span></div>
+  </div>
+
+  <!-- 手动调整播放窗口尺寸与弱网流畅调节栏 -->
+  <div class="size-bar" id="sizeBar">
+    <span class="sz-label">📐 尺寸：</span>
+    <button class="sz-chip" data-scale="35" title="极小窗口 + 弱网深缓冲，信号差时最省流流畅">极小 35%</button>
+    <button class="sz-chip" data-scale="55" title="小窗口播放，兼顾流畅度并在下方展示更多频道">小窗 55%</button>
+    <button class="sz-chip" data-scale="75" title="适中窗口尺寸">适中 75%</button>
+    <button class="sz-chip active" data-scale="default" title="恢复默认窗口大小">默认</button>
+    <button class="sz-chip" data-scale="140" title="网页内放大为剧场大窗（无需进入全屏）">剧场大窗</button>
+    <div class="sz-slider-wrap" title="左右滑动无级调节播放窗口大小 (30% - 160%)">
+      <input type="range" id="sizeSlider" min="30" max="160" step="5" value="100">
+      <span class="sz-val" id="sizeValTxt">默认</span>
+    </div>
+    <button class="sz-chip" id="smoothBtn" title="点击切换弱网流畅策略：自动（缩小窗口即自动加深缓冲并限低码率）/ 常开 / 关闭">🚀 弱网流畅: 自动</button>
+    <button class="sz-close" id="sizeCloseBtn" title="收起窗口尺寸调节栏">收起 ▴</button>
   </div>
 
   <div class="controls">
@@ -167,6 +250,7 @@
 // 全球 189 个海外国家/地区代码（来自 iptv-org 官方实时库，排除 cn/hk/mo/tw 归入前两大区）
 const ALL_INTL_CODES = ["us","uk","jp","kr","sg","my","ca","au","fr","de","ru","th","vn","id","ph","in","it","es","pt","nl","ch","se","no","dk","fi","nz","br","ar","mx","cl","co","pe","tr","ae","sa","il","eg","za","pl","cz","at","be","ie","gr","hu","ro","ua","kz","pk","bd","lk","np","mm","kh","la","mn","kp","ad","af","ag","al","am","ao","aw","ax","az","ba","bb","bf","bg","bh","bi","bj","bn","bo","bq","bs","by","bz","cd","cg","ci","cm","cr","cu","cv","cw","cy","dj","do","dz","ec","ee","eh","er","et","fj","fo","ge","gf","gg","gh","gl","gm","gn","gp","gq","gt","gu","gy","hn","hr","ht","iq","ir","is","jm","jo","ke","kg","km","kn","kw","lb","lc","li","lt","lu","lv","ly","ma","mc","md","me","mg","mk","ml","mq","mr","mt","mu","mv","mw","mz","na","nc","ne","ng","ni","om","pa","pf","pg","pr","ps","py","qa","re","rs","rw","sd","si","sk","sl","sm","sn","so","sr","ss","sv","sx","sy","td","tg","tj","tm","tn","tt","tz","ug","uy","uz","va","vc","ve","vg","ws","xk","ye","zw"];
 
+// 中国大陆省市标准显示顺序
 const CN_GROUP_ORDER = ["央视频道","卫视频道","广东","北京","上海","江苏","浙江","湖南","四川","山东","河南","湖北","福建","安徽","河北","广西","江西","重庆","云南","辽宁","黑龙江","吉林","山西","陕西","天津","贵州","海南","甘肃","内蒙古","新疆","青海","宁夏","西藏","其他综合"];
 const HMT_GROUP_ORDER = ["香港","台湾","澳门"];
 
@@ -194,11 +278,12 @@ const INTL_COUNTRIES = ALL_INTL_CODES.map(code => ({
   label: `${codeToFlag(code)} ${codeToCountryName(code)}`
 }));
 
+// 本地初始兜底数据（启动后立即被 ./channels.json 覆盖）
 let LOCAL_CHANNELS = [
   { name:"翡翠台 Jade (81台)", region:"港澳台", group:"香港", sub:"香港 · TVB 粤语主频道",
     icon:"https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/TVB1.png", kw:["翡翠台","jade"],
-    url:"/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fjade",
-    pool:["/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fjade","/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Ffct"] },
+    url:"/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Ffct",
+    pool:["/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Ffct","/proxy?url=https%3A%2F%2Fcdn5.163189.xyz%2F163189%2Ffct"] },
   { name:"无线新闻台 TVB News (83台)", region:"港澳台", group:"香港", sub:"香港 · TVB 24小时新闻",
     icon:"https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/TVB1.png", kw:["无线新闻","tvbnews"],
     url:"https://h5cdn3.kylintv.tv/live/tvbnews_iphone.m3u8",
@@ -209,6 +294,7 @@ let LOCAL_CHANNELS = [
     pool:["/proxy?url=https%3A%2F%2Fcdn6.cc.cd%2F163189%2Fmzt"] }
 ];
 
+// 国际各国频道按需缓存: countryCode -> channel[]
 const intlCache = {};
 let intlLoading = false;
 
@@ -261,14 +347,15 @@ function getSources(ch){
   return out;
 }
 
-let activeRegion = '港澳台';
-let activeSubGroup = '香港';
+// 状态管理
+let activeRegion = '港澳台';     // '港澳台' | '中国大陆' | '国际各国' | '收藏'
+let activeSubGroup = '香港';     // 二级菜单当前选中项（省市名 / '全部' / 国家code）
 let query = '';
 let drawerQuery = '';
 
-let currentChannel = null;
-let currentList = [];
-let renderedCount = 0;
+let currentChannel = null;       // 当前正在播放的频道对象引用
+let currentList = [];            // 当前过滤后的可见频道数组
+let renderedCount = 0;           // 分页懒加载已渲染条数
 const PAGE_SIZE = 80;
 
 let hls = null, searching = false;
@@ -277,6 +364,7 @@ let failedSet = new Set();
 let playToken = 0;
 let cancelCurrentTry = null;
 
+// 跨全球收藏夹（保存完整频道对象，兼容旧版仅存名字）
 let favMap = {};
 try{
   const savedV2 = JSON.parse(localStorage.getItem('hk_fav_items_v2') || 'null');
@@ -312,6 +400,18 @@ function toggleFav(ch){
   saveFavs();
 }
 
+const appEl = document.getElementById('app');
+const stageEl = document.getElementById('stage');
+const playerBox = document.getElementById('playerBox');
+const sizeHud = document.getElementById('sizeHud');
+const sizeBar = document.getElementById('sizeBar');
+const sizeToggleBtn = document.getElementById('sizeToggleBtn');
+const sizeSlider = document.getElementById('sizeSlider');
+const sizeValTxt = document.getElementById('sizeValTxt');
+const smoothBtn = document.getElementById('smoothBtn');
+const resizeCorner = document.getElementById('resizeCorner');
+const resizeBottom = document.getElementById('resizeBottom');
+
 const video = document.getElementById('video');
 const listEl = document.getElementById('list');
 const sourcesBar = document.getElementById('sourcesBar');
@@ -339,6 +439,335 @@ function setStatus(state, txt){
   stxt.textContent = txt;
 }
 
+/* ================= 播放窗口手动调尺寸 & 弱网流畅策略 ================= */
+// mode: 'default' (默认大小) | 'scale' (百分比缩放 30~160) | 'free' (鼠标/触屏自由拖拽宽高)
+// smoothPref: 'auto' (窗口缩小时自动开启弱网流畅) | 'on' (常开) | 'off' (关闭)
+let layoutState = { mode: 'default', scale: 100, w: 0, h: 0, smoothPref: 'auto' };
+try{
+  const savedLayout = JSON.parse(localStorage.getItem('hk_player_layout_v1') || 'null');
+  if(savedLayout && typeof savedLayout === 'object'){
+    layoutState = Object.assign(layoutState, savedLayout);
+  }
+}catch(e){}
+
+function saveLayoutState(){
+  try{ localStorage.setItem('hk_player_layout_v1', JSON.stringify(layoutState)); }catch(e){}
+}
+
+function clampNum(v, min, max){
+  return Math.max(min, Math.min(max, v));
+}
+
+// 计算除播放区与频道列表之外的所有可见工具栏高度，确保缩放绝不挤出屏幕
+function getStageHeightBounds(){
+  const appH = appEl.clientHeight || window.innerHeight || 720;
+  let fixedBarsH = 0;
+  for(const el of appEl.children){
+    if(el !== stageEl && el !== listEl) fixedBarsH += el.offsetHeight;
+  }
+  const minListH = 95; // 底部至少保留约两行频道列表高度
+  const maxStageH = Math.max(120, appH - fixedBarsH - minListH);
+  return { appH, maxStageH };
+}
+
+// 计算当前屏幕 100% 基准的 16:9 视频框尺寸（自适应电脑宽屏与手机竖屏）
+function getReferenceBoxSize(){
+  const availW = appEl.clientWidth || window.innerWidth || 390;
+  const { appH } = getStageHeightBounds();
+  const refH = Math.round(appH * 0.42);
+  const baseW = Math.min(availW, Math.max(220, Math.round(refH * 16 / 9)));
+  const baseH = Math.max(124, Math.round(baseW * 9 / 16));
+  return { availW, baseW, baseH };
+}
+
+// 判断当前播放窗口是否已缩小（低于基准尺寸的 85%）
+function isWindowShrunk(){
+  if(layoutState.mode === 'default') return false;
+  if(layoutState.mode === 'scale') return Number(layoutState.scale) < 85;
+  if(layoutState.mode === 'free'){
+    const { baseW, baseH } = getReferenceBoxSize();
+    return (layoutState.w * layoutState.h) < (baseW * baseH * 0.75);
+  }
+  return false;
+}
+
+// 判断当前是否启用“弱网流畅优化（加大抗卡顿直播缓冲 + 按小窗尺寸限制高码率）”
+function isSmoothActive(){
+  if(layoutState.smoothPref === 'on') return true;
+  if(layoutState.smoothPref === 'off') return false;
+  return isWindowShrunk();
+}
+
+function buildHlsConfig(){
+  const smooth = isSmoothActive();
+  return {
+    capLevelToPlayerSize: true,
+    lowLatencyMode: !smooth,
+    liveSyncDurationCount: smooth ? 5 : 3,
+    liveMaxLatencyDurationCount: smooth ? 12 : 8,
+    maxBufferLength: smooth ? 60 : 30,
+    maxMaxBufferLength: smooth ? 120 : 60,
+    backBufferLength: smooth ? 15 : 30,
+    maxBufferHole: smooth ? 1.2 : 0.5,
+    nudgeOffset: smooth ? 0.2 : 0.1,
+    nudgeMaxRetry: smooth ? 10 : 5,
+    fragLoadingMaxRetry: smooth ? 6 : 4,
+    manifestLoadingMaxRetry: smooth ? 4 : 3,
+    levelLoadingMaxRetry: smooth ? 5 : 3,
+    startLevel: smooth ? 0 : -1
+  };
+}
+
+// 在不中断当前直播画面的前提下，动态同步 HLS 缓冲深度与小窗清晰度上限
+function syncHlsSmoothParams(){
+  if(!hls) return;
+  const smooth = isSmoothActive();
+  hls.config.lowLatencyMode = !smooth;
+  hls.config.liveSyncDurationCount = smooth ? 5 : 3;
+  hls.config.liveMaxLatencyDurationCount = smooth ? 12 : 8;
+  hls.config.maxBufferLength = smooth ? 60 : 30;
+  hls.config.maxMaxBufferLength = smooth ? 120 : 60;
+  hls.config.maxBufferHole = smooth ? 1.2 : 0.5;
+  hls.config.fragLoadingMaxRetry = smooth ? 6 : 4;
+  if(Array.isArray(hls.levels) && hls.levels.length > 1){
+    if(smooth){
+      const boxW = Math.max(160, playerBox.clientWidth || 320);
+      let capIdx = 0;
+      for(let i = 0; i < hls.levels.length; i++){
+        const lw = hls.levels[i].width || 0;
+        if(lw > 0 && lw <= boxW * 1.15) capIdx = i;
+      }
+      hls.autoLevelCapping = capIdx;
+    } else {
+      hls.autoLevelCapping = -1;
+    }
+  }
+}
+
+let hudTimer = null;
+function showSizeHud(text){
+  sizeHud.textContent = text;
+  sizeHud.classList.add('show');
+  clearTimeout(hudTimer);
+  hudTimer = setTimeout(()=> sizeHud.classList.remove('show'), 900);
+}
+
+function updateSizeUI(){
+  const smooth = isSmoothActive();
+  const barOpen = sizeBar.classList.contains('show');
+  if(layoutState.mode === 'default'){
+    sizeToggleBtn.textContent = barOpen ? '📐 窗口大小 ▴' : '📐 窗口大小';
+    sizeToggleBtn.classList.toggle('active', barOpen);
+    sizeSlider.value = 100;
+    sizeValTxt.textContent = '默认';
+  } else if(layoutState.mode === 'scale'){
+    sizeToggleBtn.textContent = `📐 窗口 ${layoutState.scale}%`;
+    sizeToggleBtn.classList.add('active');
+    sizeSlider.value = clampNum(Number(layoutState.scale) || 100, 30, 160);
+    sizeValTxt.textContent = `${layoutState.scale}%`;
+  } else {
+    const { baseH } = getReferenceBoxSize();
+    const w = Math.round(playerBox.clientWidth || layoutState.w);
+    const h = Math.round(playerBox.clientHeight || layoutState.h);
+    const eqPct = clampNum(Math.round((h / baseH) * 100), 30, 160);
+    sizeToggleBtn.textContent = `📐 ${w}×${h}`;
+    sizeToggleBtn.classList.add('active');
+    sizeSlider.value = eqPct;
+    sizeValTxt.textContent = `${w}×${h}`;
+  }
+
+  document.querySelectorAll('#sizeBar .sz-chip[data-scale]').forEach(btn => {
+    const ds = btn.dataset.scale;
+    const isAct = (ds === 'default' && layoutState.mode === 'default')
+               || (layoutState.mode === 'scale' && String(layoutState.scale) === ds);
+    btn.classList.toggle('active', isAct);
+  });
+
+  if(layoutState.smoothPref === 'on'){
+    smoothBtn.textContent = '🚀 弱网流畅: 常开';
+  } else if(layoutState.smoothPref === 'off'){
+    smoothBtn.textContent = '🚀 弱网流畅: 关闭';
+  } else {
+    smoothBtn.textContent = smooth ? '🚀 弱网流畅: 自动(已生效)' : '🚀 弱网流畅: 自动';
+  }
+  smoothBtn.classList.toggle('smooth-on', smooth);
+}
+
+function applyPlayerSize(showHud = false){
+  const { availW, baseW, baseH } = getReferenceBoxSize();
+  const { maxStageH } = getStageHeightBounds();
+
+  if(layoutState.mode === 'default'){
+    appEl.classList.remove('custom-size');
+    stageEl.style.height = '';
+    playerBox.style.width = '100%';
+    playerBox.style.height = '100%';
+  } else if(layoutState.mode === 'scale'){
+    appEl.classList.add('custom-size');
+    const sc = clampNum(Number(layoutState.scale) || 100, 30, 160) / 100;
+    let targetH = clampNum(Math.round(baseH * sc), 90, maxStageH);
+    let targetW = clampNum(Math.round(targetH * 16 / 9), 160, availW);
+    if(targetW >= availW && sc <= 1){
+      targetH = clampNum(Math.round(availW * 9 / 16), 90, maxStageH);
+    }
+    const padV = (targetW < availW - 6) ? 10 : 0;
+    const stageH = clampNum(targetH + padV, 96, maxStageH);
+    if(targetH > stageH - padV) targetH = Math.max(90, stageH - padV);
+    stageEl.style.height = stageH + 'px';
+    playerBox.style.width = targetW + 'px';
+    playerBox.style.height = targetH + 'px';
+    if(showHud) showSizeHud(`${targetW} × ${targetH} (${layoutState.scale}%)`);
+  } else if(layoutState.mode === 'free'){
+    appEl.classList.add('custom-size');
+    let targetW = clampNum(Math.round(layoutState.w || baseW), 160, availW);
+    let targetH = clampNum(Math.round(layoutState.h || baseH), 90, maxStageH);
+    const padV = (targetW < availW - 6) ? 10 : 0;
+    const stageH = clampNum(targetH + padV, 96, maxStageH);
+    if(targetH > stageH - padV) targetH = Math.max(90, stageH - padV);
+    stageEl.style.height = stageH + 'px';
+    playerBox.style.width = targetW + 'px';
+    playerBox.style.height = targetH + 'px';
+    const eqPct = clampNum(Math.round((targetH / baseH) * 100), 25, 180);
+    if(showHud) showSizeHud(`${targetW} × ${targetH} (约 ${eqPct}%)`);
+  }
+
+  updateSizeUI();
+  syncHlsSmoothParams();
+}
+
+// 绑定尺寸工具栏交互
+sizeToggleBtn.onclick = ()=>{
+  sizeBar.classList.toggle('show');
+  applyPlayerSize(false);
+};
+document.getElementById('sizeCloseBtn').onclick = ()=>{
+  sizeBar.classList.remove('show');
+  applyPlayerSize(false);
+};
+
+document.querySelectorAll('#sizeBar .sz-chip[data-scale]').forEach(btn => {
+  btn.onclick = ()=>{
+    const ds = btn.dataset.scale;
+    if(ds === 'default'){
+      layoutState.mode = 'default';
+      layoutState.scale = 100;
+      saveLayoutState();
+      applyPlayerSize(false);
+      toast('已恢复默认播放窗口大小');
+    } else {
+      layoutState.mode = 'scale';
+      layoutState.scale = Number(ds);
+      saveLayoutState();
+      applyPlayerSize(true);
+      if(isSmoothActive()){
+        toast(`已切换至 ${ds}% 窗口（弱网流畅深缓冲已生效）`);
+      } else if(Number(ds) > 100){
+        toast('已切换至网页剧场大窗模式');
+      } else {
+        toast(`已切换至 ${ds}% 窗口大小`);
+      }
+    }
+  };
+});
+
+sizeSlider.addEventListener('input', e => {
+  layoutState.mode = 'scale';
+  layoutState.scale = Number(e.target.value);
+  applyPlayerSize(true);
+});
+sizeSlider.addEventListener('change', ()=> saveLayoutState());
+
+smoothBtn.onclick = ()=>{
+  const order = ['auto', 'on', 'off'];
+  const next = order[(order.indexOf(layoutState.smoothPref) + 1) % order.length];
+  layoutState.smoothPref = next;
+  saveLayoutState();
+  updateSizeUI();
+  syncHlsSmoothParams();
+  if(next === 'on') toast('🚀 已开启「弱网流畅常开」：加大直播抗卡顿缓冲并优先省流码率');
+  else if(next === 'off') toast('已关闭弱网流畅限制（保持原画低延迟）');
+  else toast('已设为「自动」：缩小播放窗口时自动开启弱网流畅缓冲');
+};
+
+// 绑定右下角自由拖拽手柄（同时调节窗口宽和高）
+(function bindCornerDrag(){
+  let dragging = false, startX = 0, startY = 0, startW = 0, startH = 0, maxH = 500, maxW = 1200;
+  resizeCorner.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    resizeCorner.setPointerCapture(e.pointerId);
+    const rect = playerBox.getBoundingClientRect();
+    startX = e.clientX;
+    startY = e.clientY;
+    startW = rect.width;
+    startH = rect.height;
+    maxW = appEl.clientWidth || window.innerWidth;
+    maxH = getStageHeightBounds().maxStageH;
+    dragging = true;
+    resizeCorner.classList.add('dragging');
+  });
+  resizeCorner.addEventListener('pointermove', e => {
+    if(!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    // 视频窗口水平居中，宽度变化 2*dx 可令右下角与鼠标/手指 1:1 贴合跟随
+    layoutState.mode = 'free';
+    layoutState.w = clampNum(Math.round(startW + dx * 2), 160, maxW);
+    layoutState.h = clampNum(Math.round(startH + dy), 90, maxH);
+    applyPlayerSize(true);
+  });
+  const endDrag = e => {
+    if(!dragging) return;
+    dragging = false;
+    resizeCorner.classList.remove('dragging');
+    try{ resizeCorner.releasePointerCapture(e.pointerId); }catch(_){}
+    saveLayoutState();
+    syncHlsSmoothParams();
+  };
+  resizeCorner.addEventListener('pointerup', endDrag);
+  resizeCorner.addEventListener('pointercancel', endDrag);
+})();
+
+// 绑定播放区底边上下拖拽分隔条（按 16:9 比例快速拉高或压小播放窗口）
+(function bindBottomDrag(){
+  let dragging = false, startY = 0, startH = 0, maxH = 500, maxW = 1200;
+  resizeBottom.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    resizeBottom.setPointerCapture(e.pointerId);
+    const rect = playerBox.getBoundingClientRect();
+    startY = e.clientY;
+    startH = rect.height;
+    maxW = appEl.clientWidth || window.innerWidth;
+    maxH = getStageHeightBounds().maxStageH;
+    dragging = true;
+    resizeBottom.classList.add('dragging');
+  });
+  resizeBottom.addEventListener('pointermove', e => {
+    if(!dragging) return;
+    const dy = e.clientY - startY;
+    const newH = clampNum(Math.round(startH + dy), 90, maxH);
+    layoutState.mode = 'free';
+    layoutState.h = newH;
+    layoutState.w = clampNum(Math.round(newH * 16 / 9), 160, maxW);
+    applyPlayerSize(true);
+  });
+  const endDrag = e => {
+    if(!dragging) return;
+    dragging = false;
+    resizeBottom.classList.remove('dragging');
+    try{ resizeBottom.releasePointerCapture(e.pointerId); }catch(_){}
+    saveLayoutState();
+    syncHlsSmoothParams();
+  };
+  resizeBottom.addEventListener('pointerup', endDrag);
+  resizeBottom.addEventListener('pointercancel', endDrag);
+})();
+
+window.addEventListener('resize', ()=> applyPlayerSize(false));
+/* ===================================================================== */
+
+// 拉取同目录 ./channels.json
 async function applyRemote(){
   try{
     const r = await fetch('./channels.json', { cache:'no-store' });
@@ -347,6 +776,7 @@ async function applyRemote(){
     if(!Array.isArray(j) || !j.length) return false;
     LOCAL_CHANNELS = j.map(normalizeOldChannel);
     localStorage.setItem('hk_remote_channels', JSON.stringify(LOCAL_CHANNELS));
+    // 补全旧版收藏对象
     for(const c of LOCAL_CHANNELS){
       if(favMap[c.name] && favMap[c.name]._placeholder){
         favMap[c.name] = c;
@@ -358,6 +788,7 @@ async function applyRemote(){
   }catch(e){ return false; }
 }
 
+// 按需实时加载某国家的国际频道 M3U
 async function loadIntlCountry(code){
   if(intlCache[code]) return intlCache[code];
   intlLoading = true;
@@ -400,12 +831,14 @@ async function loadIntlCountry(code){
           }
           const entry = map.get(curMeta.name);
           if(line.startsWith('https://')){
+            // 国际 HTTPS 源：直连排第 1（快且省额度），非裸 IP 则加 Cloudflare 代理排第 2 作跨域双保险
             if(!entry.pool.includes(line)) entry.pool.push(line);
             if(!RAW_IP_RE.test(line)){
               const px = wrapProxy(line);
               if(!entry.pool.includes(px)) entry.pool.push(px);
             }
           } else if(!RAW_IP_RE.test(line)){
+            // HTTP 域名源：自动走 Cloudflare /proxy 转为 HTTPS
             const px = wrapProxy(line);
             if(!entry.pool.includes(px)) entry.pool.push(px);
           }
@@ -427,6 +860,7 @@ async function loadIntlCountry(code){
   return intlCache[code];
 }
 
+// 计算当前一级大区下的二级菜单列表
 function getSubGroupsForRegion(region){
   if(region === '港澳台'){
     const counts = {};
@@ -458,6 +892,7 @@ function getSubGroupsForRegion(region){
         items.push({ id: g, label: g, count: counts[g] || 0 });
       }
     }
+    // 补充任何未在预设顺序里的自定义省市组
     for(const g of Object.keys(counts)){
       if(!items.some(x => x.id === g)) items.push({ id: g, label: g, count: counts[g] });
     }
@@ -501,6 +936,7 @@ function renderSubNav(){
     subScroll.appendChild(btn);
   });
 
+  // 滚动激活项到可见视野
   requestAnimationFrame(()=>{
     const act = subScroll.querySelector('.sub-chip.active');
     if(act) act.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
@@ -621,6 +1057,7 @@ function refreshNavigationAndList(){
     btn.classList.toggle('active', btn.dataset.region === activeRegion);
   });
   renderSubNav();
+  applyPlayerSize(false);
   if(activeRegion === '国际各国' && !intlCache[activeSubGroup]){
     loadIntlCountry(activeSubGroup);
   } else {
@@ -628,6 +1065,7 @@ function refreshNavigationAndList(){
   }
 }
 
+// 渲染手动选源栏
 function renderSources(){
   if(!currentChannel){
     sourcesBar.classList.remove('show');
@@ -660,7 +1098,7 @@ function renderSources(){
   });
 }
 
-// 加载流并自动检验是否有真实视频画面（防止“有声音没画面”黑屏）
+// 加载流并自动检验是否有真实视频画面（防止“有声音没画面”黑屏），同时应用弱网流畅缓冲策略
 function trySource(url, requireVideo = true){
   if(cancelCurrentTry){ cancelCurrentTry(); cancelCurrentTry = null; }
   return new Promise((resolve,reject)=>{
@@ -710,10 +1148,13 @@ function trySource(url, requireVideo = true){
     video.addEventListener('resize', onResize);
     video.addEventListener('error', bad);
     if(window.Hls && Hls.isSupported()){
-      hls = new Hls({ liveSyncDuration:3 });
+      hls = new Hls(buildHlsConfig());
       hls.loadSource(url);
       hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, startPlay);
+      hls.on(Hls.Events.MANIFEST_PARSED, ()=>{
+        syncHlsSmoothParams();
+        startPlay();
+      });
       hls.on(Hls.Events.ERROR, (e,d)=>{ if(d.fatal) bad(); });
     } else if(video.canPlayType('application/vnd.apple.mpegurl')){
       video.src = url;
@@ -723,7 +1164,8 @@ function trySource(url, requireVideo = true){
       video.src = url;
       startPlay();
     }
-    const timer = setTimeout(bad, 10000);
+    const timeoutMs = isSmoothActive() ? 14000 : 10000;
+    const timer = setTimeout(bad, timeoutMs);
   });
 }
 
@@ -752,6 +1194,7 @@ async function manualSelectSource(srcIdx){
       ph.innerHTML = `🔊 ${ch.name}（源 ${srcIdx+1}）仅有声音、无视频画面<br>原因：该源为纯伴音广播流，或采用了当前浏览器不支持的 H.265 视频编码。<br>👉 请点击下方其他「源」切换，或尝试用 Edge / Safari 浏览器打开。`;
       toast(`源 ${srcIdx+1} 无视频画面，建议切其他源`);
     } else {
+      ph.style.background = '#0b1622';
       toast(`已切换到 源 ${srcIdx+1}`);
     }
   }catch(e){
@@ -823,6 +1266,7 @@ async function ensurePlayChannel(ch, forceRescan = false){
 
   searching = true;
   renderSources();
+  applyPlayerSize(false);
   renderChannelList(true);
 
   for(const idx of order){
@@ -892,6 +1336,7 @@ function finishPlay(ch, srcIdx, url){
   renderChannelList(true);
 }
 
+// 事件绑定
 document.querySelectorAll('#regionTabs .r-tab').forEach(btn => {
   btn.onclick = ()=>{
     activeRegion = btn.dataset.region;
@@ -922,6 +1367,7 @@ document.getElementById('search').addEventListener('input', e => {
 });
 
 video.onclick = ()=>{ if(video.muted){ video.muted = false; toast('🔊 已开启声音'); } };
+video.ondblclick = ()=> document.getElementById('fsBtn').click();
 video.addEventListener('error', ()=>{
   if(currentChannel && !searching && !video.paused) ensurePlayChannel(currentChannel);
 });
@@ -960,6 +1406,7 @@ document.getElementById('fsBtn').onclick = ()=>{
 
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
+// 启动初始化
 (async()=>{
   try{
     const cached = JSON.parse(localStorage.getItem('hk_remote_channels') || 'null');
@@ -967,6 +1414,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch
       LOCAL_CHANNELS = cached.map(normalizeOldChannel);
     }
   }catch(e){}
+  applyPlayerSize(false);
   refreshNavigationAndList();
   applyRemote();
 })();
