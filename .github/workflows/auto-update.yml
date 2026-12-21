@@ -1,0 +1,32 @@
+name: 自动搜索并更新直播源
+
+on:
+  schedule:
+    # 每天自动运行 2 次：北京时间 07:00 (UTC 23:00) 和 18:00 (UTC 10:00)
+    - cron: '0 23,10 * * *'
+  workflow_dispatch: # 支持随时手动点击立即运行
+
+permissions:
+  contents: write
+
+jobs:
+  update-channels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库代码
+        uses: actions/checkout@v4
+
+      - name: 全网搜索并实测验活港澳直播源
+        run: python3 scripts/update_sources.py
+
+      - name: 提交并推送最新可用源 (自动触发 Cloudflare Pages 更新)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet channels.json; then
+            echo "直播源无变化，无需提交"
+          else
+            git add channels.json
+            git commit -m "chore: 自动搜源验活更新 channels.json ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
