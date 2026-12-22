@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-全量自动搜源与真视频直播验活脚本：
-1. 聚合 16 个活跃维护的国内外开源 IPTV 源库；
+全量自动搜源 + 真视频轨道检验 + 真实分片下载测速优选脚本：
+1. 聚合 18 个活跃维护的国内外开源 IPTV 源库；
 2. 智能归类为【港澳台（香港/澳门/台湾）】与【中国大陆（央视频道/卫视频道/全国31个省市）】；
-3. 协议级过滤：彻底剔除 1970-01-01 循环录播片、#EXT-X-ENDLIST 断流录播片、/audio/ 纯伴音无画面流、裸 IP 与广告假源；
-4. 锁定香港本土数码地面电视（无删减香港本地广告原版）为翡翠台首选源。
+3. 真流测速优选：
+   - 原生支持 HTTPS + CORS(*) 的源【免代理浏览器直连】排第 1（完全绕开 Cloudflare 中转瓶颈，直连国内/官方高速 CDN）；
+   - 必须走 /proxy 代理的源实测视频分片下载速度（KB/s），自动淘汰跨网限速卡顿源与短期失效防盗链源；
+   - 严格校验 MPEG-TS / fMP4 真实视频轨道，剔除纯音频流、循环假源与证书错误源。
 """
 
 import json
@@ -20,10 +22,13 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
 SITE_ORIGIN = os.environ.get("SITE_ORIGIN", "https://tv.fsnhyan10099.dpdns.org").rstrip("/")
 
+# 18 大活跃公开 M3U / M3U8 源库
 PLAYLIST_SOURCES = [
     ("HK", "https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/channels/hmtv.m3u8"),
     ("CN", "https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/live.m3u8"),
     ("TW", "https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/channels/tw.m3u8"),
+    ("CN", "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"),
+    ("CN", "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u"),
     ("CN", "https://raw.githubusercontent.com/jamsluuuuu/iptv/main/china-hk-mo-tw-live.m3u"),
     ("CN", "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV1_ALL.m3u8"),
     ("CN", "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"),
@@ -39,7 +44,6 @@ PLAYLIST_SOURCES = [
     ("MO", "https://iptv-org.github.io/iptv/countries/mo.m3u"),
 ]
 
-# 协议级假源/录播死片/纯音频伴音流黑名单
 FAKE_STREAM_PATTERNS = [
     "#ext-x-endlist",
     "1970-01-01t00:",
@@ -50,6 +54,9 @@ FAKE_STREAM_PATTERNS = [
     "testvideo",
     "feiyang666999",
     "ottiptv.cc",
+    "jdshipin.com",
+    "indevs.in",
+    "bkpcp.top",
     "/rtp/",
     "/udp/",
     "sailei",
@@ -61,10 +68,12 @@ FAKE_STREAM_PATTERNS = [
     "youtu.be",
 ]
 
+EXPIRING_TOKEN_KWS = ("txtime=", "wstime=", "auth_key=", "expires=", "token=", "livekey=")
 RAW_IP_RE = re.compile(r"^https?://\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?(?:/|$)")
 NON_STD_PORT_RE = re.compile(r"^https?://[^/]+:(?!80(?:/|$)|443(?:/|$))\d+(?:/|$)")
+EXTINF_DUR_RE = re.compile(r"#EXTINF:\s*([0-9]+(?:\.[0-9]+)?)", re.I)
 
-# 港澳核心精品频道置顶定义（优先采用香港本土无删减原版信号）
+# 港澳核心精品频道置顶定义
 PINNED_HK_MO_DEFS = [
     {
         "name": "翡翠台 Jade (81台)",
@@ -75,8 +84,9 @@ PINNED_HK_MO_DEFS = [
         "exclude": ["明珠", "新闻", "新聞", "华剧", "華劇"],
         "seeds": [
             "https://cdn6.cc.cd/163189/fct",
-            "http://php.jdshipin.com/TVOD/iptv.php?id=fct",
+            "https://cdn5.163189.xyz/163189/fct",
         ],
+        "keep_seed_first": True,
     },
     {
         "name": "TVB Plus (82台)",
@@ -85,7 +95,7 @@ PINNED_HK_MO_DEFS = [
         "icon": "https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/TVB1.png",
         "kw": ["tvb plus", "tvbplus", "tvbp"],
         "exclude": [],
-        "seeds": [],
+        "seeds": ["https://cdn6.cc.cd/163189/tvbp"],
     },
     {
         "name": "无线新闻台 TVB News (83台)",
@@ -95,8 +105,8 @@ PINNED_HK_MO_DEFS = [
         "kw": ["无线新闻", "無綫新聞", "tvb news", "tvbnews", "tvb无线新闻"],
         "exclude": ["娱乐", "娛樂"],
         "seeds": [
-            "https://cdn6.cc.cd/163189/wxxw",
             "https://h5cdn3.kylintv.tv/live/tvbnews_iphone.m3u8",
+            "https://cdn6.cc.cd/163189/wxxw",
         ],
     },
     {
@@ -106,7 +116,7 @@ PINNED_HK_MO_DEFS = [
         "icon": "https://i.imgur.com/lPYxsUr.png",
         "kw": ["明珠台", "tvb pearl", "golden jade", "无线明珠"],
         "exclude": ["翡翠明珠"],
-        "seeds": [],
+        "seeds": ["https://cdn6.cc.cd/163189/mzt"],
     },
     {
         "name": "HOY TV (77台)",
@@ -129,16 +139,16 @@ PINNED_HK_MO_DEFS = [
     {
         "name": "ViuTV (99台)",
         "region": "港澳台", "group": "香港",
-        "sub": "香港免费粤语娱乐台 · 本土原版",
+        "sub": "香港免费粤语娱乐台",
         "icon": "https://i.imgur.com/NfVZPTT.png",
         "kw": ["viutv", "viu tv"],
         "exclude": ["six", "6"],
-        "seeds": ["http://php.jdshipin.com/TVOD/iptv.php?id=viutv"],
+        "seeds": [],
     },
     {
         "name": "Now 新闻台",
         "region": "港澳台", "group": "香港",
-        "sub": "香港 Now TV 24小时新闻 · 本土原版",
+        "sub": "香港 Now TV 24小时新闻",
         "icon": "https://i.imgur.com/LNokYLQ.png",
         "kw": ["now新闻", "now 新闻", "now新聞"],
         "exclude": ["rightnow"],
@@ -152,8 +162,8 @@ PINNED_HK_MO_DEFS = [
         "kw": ["港台电视 31", "港台电视31", "港台电祝31", "港台31", "rthk 31", "rthk tv 31", "rthktv31"],
         "exclude": [],
         "seeds": [
-            "https://cdn5.163189.xyz/live/rthk31/stream.m3u8",
             "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
+            "https://cdn5.163189.xyz/live/rthk31/stream.m3u8",
         ],
     },
     {
@@ -172,7 +182,7 @@ PINNED_HK_MO_DEFS = [
         "icon": "https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Phoenix1.png",
         "kw": ["凤凰香港", "鳳凰香港", "凤凰卫视香港"],
         "exclude": [],
-        "seeds": [],
+        "seeds": ["https://cdn6.cc.cd/163189/fhhk"],
     },
     {
         "name": "凤凰卫视中文台",
@@ -208,7 +218,16 @@ PINNED_HK_MO_DEFS = [
         "icon": "https://i.imgur.com/Mb5ssnu.png",
         "kw": ["天映", "celestial"],
         "exclude": [],
-        "seeds": ["https://cdn3.indevs.in/stream/live/ccm/stream_0.php"],
+        "seeds": [],
+    },
+    {
+        "name": "香港卫视",
+        "region": "港澳台", "group": "香港",
+        "sub": "香港卫视综合台",
+        "icon": "icon-goldrama.png",
+        "kw": ["香港卫视", "香港衛視", "hkstv"],
+        "exclude": [],
+        "seeds": [],
     },
     {
         "name": "澳视澳门",
@@ -230,8 +249,9 @@ PINNED_HK_MO_DEFS = [
     },
 ]
 
+# 全国 31 个省/直辖市/自治区 关键词字典
 PROVINCE_KEYWORDS = OrderedDict([
-    ("广东", ["广东", "广州", "深圳", "珠江", "南方", "佛山", "东莞", "珠海", "汕头", "潮州", "中山", "惠州", "江门", "湛江", "茂名", "肇庆", "梅州", "汕尾", "河源", "阳江", "清远", "揭阳", "云浮", "大湾区", "岭南", "嘉佳卡通", "guangdong", "guangzhou", "shenzhen", "foshan"]),
+    ("广东", ["广东", "广州", "深圳", "珠江", "南方", "佛山", "东莞", "珠海", "汕头", "潮州", "中山", "惠州", "江门", "湛江", "茂名", "肇庆", "梅州", "汕尾", "河源", "阳江", "清远", "揭阳", "云浮", "大湾区", "岭南", "嘉佳卡通", "南国都市", "guangdong", "guangzhou", "shenzhen", "foshan"]),
     ("北京", ["北京", "brtv", "btv", "卡酷", "beijing"]),
     ("上海", ["上海", "东方财经", "第一财经", "哈哈炫动", "纪实人文", "五星体育", "都市频道", "崇明", "金山", "嘉定", "浦东", "奉贤", "松江", "青浦", "shanghai", "dragon tv"]),
     ("江苏", ["江苏", "南京", "无锡", "徐州", "常州", "苏州", "南通", "连云港", "淮安", "盐城", "扬州", "镇江", "泰州", "宿迁", "优漫卡通", "靓妆", "jiangsu", "nanjing", "suzhou", "wuxi"]),
@@ -281,6 +301,11 @@ def unwrap_proxy(url: str) -> str:
     return url
 
 
+def has_expiring_token(url: str) -> bool:
+    low = url.lower()
+    return any(k in low for k in EXPIRING_TOKEN_KWS)
+
+
 def fetch_text(url: str, timeout: float = 10.0) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -318,7 +343,7 @@ def parse_m3u_full(content: str, hint_tag: str):
 
 def normalize_channel_name(name: str) -> str:
     s = re.sub(r"\[.*?\]|\(.*?\)|（.*?）", "", name).strip()
-    s = re.sub(r"\s+(1080[pi]|720p|576[pi]|4k|8k|hd|fhd|uhd|sd|蓝光|超清|高清|标清|备用\d*|线路\d*)$", "", s, flags=re.I).strip()
+    s = re.sub(r"[-_\s]*(1080[pi]|720p|576[pi]|4k|8k|hd|fhd|uhd|sd|蓝光|超清|高清|标清|备用\d*|线路\d*)$", "", s, flags=re.I).strip()
     m = re.match(r"^cctv[-_\s]*(\d+\+?)(.*)$", s, flags=re.I)
     if m:
         num = m.group(1)
@@ -335,7 +360,9 @@ def normalize_channel_name(name: str) -> str:
 
 def classify_channel(name: str, group_title: str, hint_tag: str):
     hay = f"{name} {group_title}".lower()
-    if any(w in hay for w in ["成人", "午夜", "情色", "18+", "xxx", "porn", "测试", "广播", "电台", "radio"]):
+    if any(w in hay for w in ["成人", "午夜", "情色", "18+", "xxx", "porn", "测试", "更新时间"]):
+        return None
+    if re.match(r"^\d{4}-\d{2}-\d{2}", name.strip()):
         return None
 
     if hint_tag == "MO" or any(k.lower() in hay for k in MO_KEYWORDS):
@@ -355,7 +382,6 @@ def classify_channel(name: str, group_title: str, hint_tag: str):
 
     if any(k in hay for k in ["cctv", "cgtn", "央视", "中央", "cetv", "中国教育", "风云", "第一剧场", "世界地理", "怀旧剧场", "兵器科技", "女性时尚", "央视文化"]):
         return ("中国大陆", "央视频道")
-
     if "卫视" in name or "卫视" in group_title:
         return ("中国大陆", "卫视频道")
 
@@ -372,7 +398,6 @@ def classify_channel(name: str, group_title: str, hint_tag: str):
 
 
 def has_video_pes(ts_bytes: bytes) -> bool:
-    """检查 TS/fMP4 分片是否包含真实视频画面流（剔除只有声音无画面的纯音频伴音流）"""
     if b"ftyp" in ts_bytes[:256] or b"moof" in ts_bytes[:256]:
         return True
     idx = 0
@@ -388,88 +413,121 @@ def has_video_pes(ts_bytes: bytes) -> bool:
     return False
 
 
-def verify_direct_hls(raw_url: str, timeout: float = 4.5):
-    """真视频直播验证：非裸 IP + 标准端口 + 无完结录播标签 + TS 分片真实含视频轨道"""
+def verify_direct_hls(raw_url: str, timeout: float = 5.0):
+    """真视频流验证 + 分片下载网速实测：返回 (ok, latency_ms, is_https_cors, speed_kbps)"""
     raw_url = unwrap_proxy(raw_url)
     low = raw_url.lower()
     if RAW_IP_RE.match(raw_url):
-        return (False, 99999, False)
+        return (False, 99999, False, 0)
     if any(low.split("?")[0].endswith(ext) for ext in (".flv", ".mp4", ".mp3")):
-        return (False, 99999, False)
+        return (False, 99999, False, 0)
     if any(bad in low for bad in FAKE_STREAM_PATTERNS):
-        return (False, 99999, False)
+        return (False, 99999, False, 0)
 
     t0 = time.monotonic()
     try:
-        req = urllib.request.Request(raw_url, headers={"User-Agent": UA, "Accept": "*/*"})
+        origin = urllib.parse.urlsplit(raw_url)
+        ref = f"{origin.scheme}://{origin.netloc}/"
+        req = urllib.request.Request(raw_url, headers={"User-Agent": UA, "Accept": "*/*", "Referer": ref})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             if resp.status != 200:
-                return (False, 99999, False)
+                return (False, 99999, False, 0)
             final_url = resp.geturl() or raw_url
-            cors = resp.headers.get("Access-Control-Allow-Origin", "")
-            raw_bytes = resp.read(12288)
+            m3u8_cors = resp.headers.get("Access-Control-Allow-Origin", "").strip() == "*"
+            raw_bytes = resp.read(16384)
     except Exception:
-        return (False, 99999, False)
+        return (False, 99999, False, 0)
 
-    is_https_cors = raw_url.startswith("https://") and cors.strip() == "*"
-    if not is_https_cors and (NON_STD_PORT_RE.match(raw_url) or NON_STD_PORT_RE.match(final_url)):
-        return (False, 99999, False)
+    m3u8_https_cors = raw_url.startswith("https://") and final_url.startswith("https://") and m3u8_cors
+    if not m3u8_https_cors and (NON_STD_PORT_RE.match(raw_url) or NON_STD_PORT_RE.match(final_url)):
+        return (False, 99999, False, 0)
 
     text = raw_bytes.decode("utf-8", errors="ignore").lstrip()
-    if not text.startswith("#EXTM3U"):
-        return (False, 99999, False)
-    if any(bad in text.lower() for bad in FAKE_STREAM_PATTERNS):
-        return (False, 99999, False)
+    if not text.startswith("#EXTM3U") or any(bad in text.lower() for bad in FAKE_STREAM_PATTERNS):
+        return (False, 99999, False, 0)
 
     cur_base = final_url
     cur_text = text
+    all_https_cors = m3u8_https_cors
+
     for _ in range(2):
         first_item = None
+        seg_dur = 6.0
         for line in cur_text.splitlines():
             s = line.strip()
-            if s and not s.startswith("#"):
+            if not s:
+                continue
+            if s.startswith("#"):
+                dm = EXTINF_DUR_RE.search(s)
+                if dm:
+                    try:
+                        seg_dur = max(1.5, float(dm.group(1)))
+                    except Exception:
+                        pass
+            else:
                 first_item = urllib.parse.urljoin(cur_base, s)
                 break
+
         if not first_item or RAW_IP_RE.match(first_item):
-            return (False, 99999, False)
-        if not is_https_cors and NON_STD_PORT_RE.match(first_item):
-            return (False, 99999, False)
+            return (False, 99999, False, 0)
+        if not all_https_cors and NON_STD_PORT_RE.match(first_item):
+            return (False, 99999, False, 0)
         if any(bad in first_item.lower() for bad in FAKE_STREAM_PATTERNS):
-            return (False, 99999, False)
+            return (False, 99999, False, 0)
 
         try:
-            req2 = urllib.request.Request(first_item, headers={"User-Agent": UA, "Accept": "*/*"})
+            sp = urllib.parse.urlsplit(first_item)
+            req2 = urllib.request.Request(first_item, headers={"User-Agent": UA, "Accept": "*/*", "Referer": f"{sp.scheme}://{sp.netloc}/"})
             with urllib.request.urlopen(req2, timeout=timeout) as resp2:
                 if resp2.status not in (200, 206):
-                    return (False, 99999, False)
+                    return (False, 99999, False, 0)
                 cur_base = resp2.geturl() or first_item
-                seg_bytes = resp2.read(16384)
+                seg_cors = resp2.headers.get("Access-Control-Allow-Origin", "").strip() == "*"
+                all_https_cors = all_https_cors and first_item.startswith("https://") and cur_base.startswith("https://") and seg_cors
+                cl_hdr = resp2.headers.get("Content-Length", "")
+                head_16k = resp2.read(16384)
+                dl_t0 = time.monotonic()
+                body_more = resp2.read(245760)  # 连接建立后实测纯传输吞吐率（排除 DNS/TLS 握手耗时干扰）
+                dl_dt = max(0.02, time.monotonic() - dl_t0)
+                seg_bytes = head_16k + body_more
         except Exception:
-            return (False, 99999, False)
+            return (False, 99999, False, 0)
 
         if not seg_bytes:
-            return (False, 99999, False)
-        seg_txt = seg_bytes.decode("utf-8", errors="ignore").lstrip()
+            return (False, 99999, False, 0)
+
+        seg_txt = seg_bytes[:4096].decode("utf-8", errors="ignore").lstrip()
         if seg_txt.startswith("#EXTM3U"):
             if any(bad in seg_txt.lower() for bad in FAKE_STREAM_PATTERNS):
-                return (False, 99999, False)
-            cur_text = seg_txt
+                return (False, 99999, False, 0)
+            cur_text = seg_bytes.decode("utf-8", errors="ignore")
             continue
         if seg_txt.lower().startswith(("<!doctype", "<html")):
-            return (False, 99999, False)
+            return (False, 99999, False, 0)
         if not has_video_pes(seg_bytes):
-            return (False, 99999, False)
+            return (False, 99999, False, 0)
+
+        speed_kbps = int((len(body_more) / 1024.0) / dl_dt) if len(body_more) >= 32768 else 500
+        # 若该源不支持浏览器直连（必须经海外 Cloudflare /proxy 中转），淘汰跨网严重限速的卡顿源
+        if not all_https_cors and len(body_more) >= 65536:
+            if speed_kbps < 160:
+                return (False, 99999, False, 0)
+            if cl_hdr.isdigit() and int(cl_hdr) > 500000:
+                req_kbps = (int(cl_hdr) / 1024.0) / seg_dur
+                if req_kbps > 220 and speed_kbps < req_kbps * 0.42:
+                    return (False, 99999, False, 0)
+
         latency = int((time.monotonic() - t0) * 1000)
-        return (True, latency, is_https_cors)
+        return (True, latency, all_https_cors, speed_kbps)
 
-    return (False, 99999, False)
+    return (False, 99999, False, 0)
 
 
-def verify_via_cf_proxy(raw_url: str, timeout: float = 6.5):
-    """经由线上 Cloudflare /proxy 端到端校验（用于置顶港澳台核心台）"""
+def verify_via_cf_proxy(raw_url: str, timeout: float = 8.5):
+    """经由线上 Cloudflare /proxy 端到端校验并测速"""
     raw_url = unwrap_proxy(raw_url)
-    if RAW_IP_RE.match(raw_url) or any(bad in raw_url.lower() for bad in FAKE_STREAM_PATTERNS):
-        return (False, 99999, False)
+    if RAW_IP_RE.match(raw_url) or any(b in raw_url.lower() for b in FAKE_STREAM_PATTERNS):
+        return (False, 99999, False, 0)
     t0 = time.monotonic()
     cur_url = SITE_ORIGIN + wrap_proxy(raw_url)
     for depth in range(4):
@@ -477,24 +535,42 @@ def verify_via_cf_proxy(raw_url: str, timeout: float = 6.5):
             req = urllib.request.Request(cur_url, headers={"User-Agent": UA, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 if resp.status not in (200, 206):
-                    return (False, 99999, False)
-                chunk = resp.read(16384)
+                    return (False, 99999, False, 0)
+                head_16k = resp.read(16384)
+                dl_t0 = time.monotonic()
+                body_more = resp.read(196608) if depth > 0 else b""
+                dl_dt = max(0.02, time.monotonic() - dl_t0)
+                chunk = head_16k + body_more
         except Exception:
-            return (False, 99999, False)
+            return (False, 99999, False, 0)
         if not chunk:
-            return (False, 99999, False)
+            return (False, 99999, False, 0)
         if depth > 0 and (chunk[0] == 0x47 or b"ftyp" in chunk[:256] or b"moof" in chunk[:256]):
             if not has_video_pes(chunk):
-                return (False, 99999, False)
-            return (True, int((time.monotonic() - t0) * 1000), False)
+                return (False, 99999, False, 0)
+            speed_kbps = int((len(body_more) / 1024.0) / dl_dt) if len(body_more) >= 32768 else 400
+            if len(body_more) >= 65536 and speed_kbps < 140:
+                return (False, 99999, False, 0)
+            return (True, int((time.monotonic() - t0) * 1000), False, speed_kbps)
         text = chunk.decode("utf-8", errors="ignore").lstrip()
         if not text.startswith("#EXTM3U") or any(b in text.lower() for b in FAKE_STREAM_PATTERNS):
-            return (False, 99999, False)
+            return (False, 99999, False, 0)
         nxt = next((l.strip() for l in text.splitlines() if l.strip() and not l.strip().startswith("#")), None)
         if not nxt or any(b in nxt.lower() for b in FAKE_STREAM_PATTERNS):
-            return (False, 99999, False)
+            return (False, 99999, False, 0)
         cur_url = (SITE_ORIGIN + nxt) if nxt.startswith("/") else (SITE_ORIGIN + wrap_proxy(nxt) if nxt.startswith(("http://", "https://")) else urllib.parse.urljoin(cur_url, nxt))
-    return (False, 99999, False)
+    return (False, 99999, False, 0)
+
+
+def rank_key(item):
+    """排序优先级：1.免代理HTTPS直连优先 -> 2.永久无过期Token优先 -> 3.实测下载网速高优先 -> 4.首包延迟低优先"""
+    lat, is_https_cors, speed_kbps, raw_u = item
+    return (
+        0 if is_https_cors else 1,
+        1 if has_expiring_token(raw_u) else 0,
+        -(min(speed_kbps, 4000) // 80),
+        lat,
+    )
 
 
 def main():
@@ -506,7 +582,7 @@ def main():
 
     raw_records = []
     print(f"[INFO] 正在并行抓取 {len(PLAYLIST_SOURCES)} 个国内外开源直播源库...")
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=10) as ex:
         fut_map = {ex.submit(fetch_text, u): (tag, u) for tag, u in PLAYLIST_SOURCES}
         for fut in as_completed(fut_map):
             tag, u = fut_map[fut]
@@ -529,7 +605,7 @@ def main():
                 continue
             if any(k.lower() in hay for k in pdef["kw"]):
                 cands.append(u)
-            if len(cands) >= 8:
+            if len(cands) >= 10:
                 break
         pinned_cands[pdef["name"]] = cands
         pinned_urls.update(cands)
@@ -562,39 +638,57 @@ def main():
             grouped_channels[key] = {"icon": logo if logo.startswith("https://") else "", "urls": []}
         if not grouped_channels[key]["icon"] and logo.startswith("https://"):
             grouped_channels[key]["icon"] = logo
-        if u not in grouped_channels[key]["urls"] and len(grouped_channels[key]["urls"]) < 6:
+        if u not in grouped_channels[key]["urls"] and len(grouped_channels[key]["urls"]) < 8:
             grouped_channels[key]["urls"].append(u)
 
-    general_urls = set()
+    all_probe_urls = set(pinned_urls)
     for info in grouped_channels.values():
-        general_urls.update(info["urls"])
+        all_probe_urls.update(info["urls"])
 
-    print(f"[INFO] 归类完成：置顶核心台 {len(PINNED_HK_MO_DEFS)} 个({len(pinned_urls)}条流)，全国省市及台港澳扩展台 {len(grouped_channels)} 个({len(general_urls)}条流)。开始真画面验活...")
+    print(f"[INFO] 归类完成：置顶核心台 {len(PINNED_HK_MO_DEFS)} 个，全国省市及台港澳扩展台 {len(grouped_channels)} 个（共 {len(all_probe_urls)} 条候选流）。开始并发真流测速...")
 
+    # 第一轮：全部候选流走直连+CORS+测速校验（可识别出免代理 HTTPS+CORS 极速直连源）
     probe_map = {}
-    with ThreadPoolExecutor(max_workers=16) as ex:
-        futs = {ex.submit(verify_via_cf_proxy, u): u for u in pinned_urls}
+    with ThreadPoolExecutor(max_workers=48) as ex:
+        futs = {ex.submit(verify_direct_hls, u): u for u in all_probe_urls}
         for f in as_completed(futs):
             probe_map[futs[f]] = f.result()
 
-    remaining_urls = general_urls - set(probe_map.keys())
-    with ThreadPoolExecutor(max_workers=45) as ex:
-        futs = {ex.submit(verify_direct_hls, u): u for u in remaining_urls}
-        for f in as_completed(futs):
-            probe_map[futs[f]] = f.result()
+    # 第二轮：置顶核心台中直连未过的候选，补充走线上 /proxy 端到端校验
+    retry_pinned = [u for u in pinned_urls if not probe_map.get(u, (False,))[0]]
+    if retry_pinned:
+        with ThreadPoolExecutor(max_workers=12) as ex:
+            futs = {ex.submit(verify_via_cf_proxy, u): u for u in retry_pinned}
+            for f in as_completed(futs):
+                res = f.result()
+                if res[0]:
+                    probe_map[futs[f]] = res
 
     final_channels = []
 
+    # 组装置顶港澳核心台
     for pdef in PINNED_HK_MO_DEFS:
         valid = []
         for u in pinned_cands[pdef["name"]]:
-            ok, lat, _ = probe_map.get(u, (False, 99999, False))
+            ok, lat, is_https_cors, spd = probe_map.get(u, (False, 99999, False, 0))
             if ok:
-                valid.append((lat, u))
-        valid.sort(key=lambda x: x[0])
+                valid.append((lat, is_https_cors, spd, u))
         if not valid:
             continue
-        pool = [wrap_proxy(u) for _, u in valid[:5]]
+        if pdef.get("keep_seed_first"):
+            seeds_set = set(pdef["seeds"])
+            seed_items = [x for x in valid if x[3] in seeds_set]
+            other_items = sorted([x for x in valid if x[3] not in seeds_set], key=rank_key)
+            valid = seed_items + other_items
+        else:
+            valid.sort(key=rank_key)
+
+        pool = []
+        for _, is_https_cors, _, raw_u in valid[:5]:
+            chosen = raw_u if is_https_cors else wrap_proxy(raw_u)
+            if chosen not in pool:
+                pool.append(chosen)
+
         final_channels.append({
             "name": pdef["name"],
             "region": pdef["region"],
@@ -606,6 +700,7 @@ def main():
             "pool": pool,
         })
 
+    # 组装全国各省市 + 台湾/港澳扩展台
     group_order = ["香港", "澳门", "台湾", "央视频道", "卫视频道"] + list(PROVINCE_KEYWORDS.keys()) + ["其他综合"]
     order_idx = {g: idx for idx, g in enumerate(group_order)}
 
@@ -613,17 +708,23 @@ def main():
     for (region, sub_group, norm_name), info in grouped_channels.items():
         valid = []
         for u in info["urls"]:
-            ok, lat, is_https_cors = probe_map.get(u, (False, 99999, False))
+            ok, lat, is_https_cors, spd = probe_map.get(u, (False, 99999, False, 0))
             if ok:
-                valid.append((lat, is_https_cors, u))
-        valid.sort(key=lambda x: x[0])
+                valid.append((lat, is_https_cors, spd, u))
         if not valid:
             continue
+        valid.sort(key=rank_key)
+
         pool = []
-        for _, is_https_cors, raw_u in valid[:5]:
+        direct_cnt = 0
+        for _, is_https_cors, _, raw_u in valid[:5]:
             chosen = raw_u if is_https_cors else wrap_proxy(raw_u)
             if chosen not in pool:
                 pool.append(chosen)
+                if is_https_cors:
+                    direct_cnt += 1
+
+        mode_hint = "含免代理直连" if direct_cnt > 0 else "测速优选"
         temp_items.append((
             order_idx.get(sub_group, 999),
             norm_name,
@@ -631,7 +732,7 @@ def main():
                 "name": norm_name,
                 "region": region,
                 "group": sub_group,
-                "sub": f"{sub_group} · 实测真画面 ({len(pool)}源)",
+                "sub": f"{sub_group} · {mode_hint} ({len(pool)}源)",
                 "icon": info["icon"] or "icon-192.png",
                 "kw": [norm_name],
                 "url": pool[0],
@@ -654,7 +755,7 @@ def main():
         g = f"{c['region']}-{c['group']}"
         stats[g] = stats.get(g, 0) + 1
     elapsed = int(time.monotonic() - t_start)
-    print(f"[DONE] 耗时 {elapsed}s，共生成 {len(final_channels)} 个实测真画面频道！")
+    print(f"[DONE] 耗时 {elapsed}s，共生成 {len(final_channels)} 个测速优选频道！分类统计：")
     for k, v in stats.items():
         print(f"  {k}: {v} 台")
 
