@@ -1,4 +1,4 @@
-// Cloudflare Pages Function: 将 HTTP / 无跨域头的直播源转为同源 HTTPS 流
+// Cloudflare Pages Function: 零缓冲极速流式透传代理（解决大码率直播分片攒内存卡顿问题）
 export async function onRequest(context) {
   const { request } = context;
 
@@ -20,18 +20,19 @@ export async function onRequest(context) {
   }
 
   try {
+    const targetObj = new URL(target);
     const reqHeaders = new Headers({
       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
-      'Accept': '*/*'
+      'Accept': '*/*',
+      'Referer': targetObj.origin + '/'
     });
     const range = request.headers.get('Range');
     if (range) reqHeaders.set('Range', range);
 
-    const upstream = await fetch(target, {
-      method: 'GET',
-      headers: reqHeaders,
-      redirect: 'follow'
-    });
+    let upstream = await fetch(target, { method: 'GET', headers: reqHeaders, redirect: 'follow' });
+    if (upstream.status >= 500) {
+      upstream = await fetch(target, { method: 'GET', headers: reqHeaders, redirect: 'follow' });
+    }
 
     if (!upstream.ok && upstream.status !== 206) {
       return new Response('Upstream error: ' + upstream.status, {
@@ -40,71 +41,137 @@ export async function onRequest(context) {
       });
     }
 
-    const finalUrl = upstream.url || target;
-    const pathname = new URL(finalUrl).pathname.toLowerCase();
-    const ct = (upstream.headers.get('Content-Type') || '').toLowerCase();
-
-    const isM3u8Hint = pathname.endsWith('.m3u8') || pathname.endsWith('.m3u') || ct.includes('mpegurl');
-    const isBinarySegment = !isM3u8Hint && (/\.(ts|m4s|mp4|aac|mp3|flv|key)$/i.test(pathname) || ct.startsWith('video/'));
-
-    if (!isBinarySegment) {
-      const buf = await upstream.arrayBuffer();
-      const text = new TextDecoder('utf-8').decode(buf);
-
-      // 若是 M3U8 列表，自动改写内部子流和 .ts 分片走同源代理
-      if (text.trimStart().startsWith('#EXTM3U')) {
-        const rewritten = text.split(/\r?\n/).map(line => {
-          const trimmed = line.trim();
-          if (!trimmed) return line;
-          if (trimmed.startsWith('#')) {
-            return line.replace(/URI="([^"]+)"/gi, (_, uri) => {
-              try {
-                const abs = new URL(uri, finalUrl).href;
-                return `URI="/proxy?url=${encodeURIComponent(abs)}"`;
-              } catch {
-                return `URI="${uri}"`;
-              }
-            });
-          }
-          try {
-            const abs = new URL(trimmed, finalUrl).href;
-            return `/proxy?url=${encodeURIComponent(abs)}`;
-          } catch {
-            return line;
-          }
-        }).join('\n');
-
-        return new Response(rewritten, {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/vnd.apple.mpegurl; charset=utf-8',
-            'Access-Control-Allow-Origin': '*',
-            'Cache-Control': 'no-store, no-cache, must-revalidate'
-          }
-        });
-      }
-
-      return new Response(buf, {
+    if (!upstream.body) {
+      return new Response(null, {
         status: upstream.status,
-        headers: {
-          'Content-Type': upstream.headers.get('Content-Type') || 'application/octet-stream',
-          'Access-Control-Allow-Origin': '*'
-        }
+        headers: { 'Access-Control-Allow-Origin': '*' }
       });
     }
 
-    // 视频分片直接流式透传
-    const respHeaders = new Headers();
-    respHeaders.set('Content-Type', upstream.headers.get('Content-Type') || 'video/mp2t');
-    respHeaders.set('Access-Control-Allow-Origin', '*');
-    const contentLength = upstream.headers.get('Content-Length');
-    if (contentLength) respHeaders.set('Content-Length', contentLength);
-    const contentRange = upstream.headers.get('Content-Range');
-    if (contentRange) respHeaders.set('Content-Range', contentRange);
+    const finalUrl = upstream.url || target;
+    const reader = upstream.body.getReader();
 
-    return new Response(upstream.body, {
-      status: upstream.status,
-      headers: respHeaders
+    // 仅嗅探首包前 16+ 字节判断是否为 #EXTM3U 播放列表，视频分片绝不整块进内存缓冲
+    const headChunks = [];
+    let headLen = 0;
+    while (headLen < 16) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value && value.byteLength > 0) {
+        headChunks.push(value);
+        headLen += value.byteLength;
+      }
+    }
+
+    if (headLen === 0) {
+      return new Response(null, {
+        status: upstream.status,
+        headers: { 'Access-Control-Allow-Origin': '*' }
+      });
+    }
+
+    const peek = new Uint8Array(Math.min(64, headLen));
+    let offset = 0;
+    for (const c of headChunks) {
+      const slice = c.subarray(0, Math.min(c.byteLength, peek.byteLength - offset));
+      peek.set(slice, offset);
+      offset += slice.byteLength;
+      if (offset >= peek.byteLength) break;
+    }
+
+    const headText = new TextDecoder('utf-8').decode(peek).trimStart();
+    const isM3u8 = headText.startsWith('#EXTM3U');
+
+    // 分支 1：非 M3U8（即 TS/fMP4 视频分片，包含伪装成 image/jpeg 或无后缀的大分片）-> 零延迟边收边发！
+    if (!isM3u8) {
+      const passthrough = new ReadableStream({
+        start(controller) {
+          for (const c of headChunks) controller.enqueue(c);
+        },
+        async pull(controller) {
+          try {
+            const { done, value } = await reader.read();
+            if (done) controller.close();
+            else controller.enqueue(value);
+          } catch (e) {
+            controller.error(e);
+          }
+        },
+        cancel(reason) {
+          reader.cancel(reason).catch(() => {});
+        }
+      });
+
+      let ct = upstream.headers.get('Content-Type') || 'video/mp2t';
+      // 修正部分源站将 MPEG-TS (首字节 0x47) 伪装成 image/jpeg 或 text/plain 的响应头
+      if (peek[0] === 0x47 && /^(image|text)\//i.test(ct)) {
+        ct = 'video/mp2t';
+      }
+
+      const respHeaders = new Headers({
+        'Content-Type': ct,
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'public, max-age=30'
+      });
+      const cl = upstream.headers.get('Content-Length');
+      if (cl) respHeaders.set('Content-Length', cl);
+      const cr = upstream.headers.get('Content-Range');
+      if (cr) respHeaders.set('Content-Range', cr);
+
+      return new Response(passthrough, {
+        status: upstream.status,
+        headers: respHeaders
+      });
+    }
+
+    // 分支 2：确实是 #EXTM3U 文本列表（通常仅 1~10 KB），读完后改写内部路径
+    const allChunks = [...headChunks];
+    let totalLen = headLen;
+    while (totalLen < 2 * 1024 * 1024) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value && value.byteLength > 0) {
+        allChunks.push(value);
+        totalLen += value.byteLength;
+      }
+    }
+
+    const fullBuf = new Uint8Array(totalLen);
+    let pos = 0;
+    for (const c of allChunks) {
+      fullBuf.set(c, pos);
+      pos += c.byteLength;
+    }
+
+    const text = new TextDecoder('utf-8').decode(fullBuf);
+    const rewritten = text.split(/\r?\n/).map(line => {
+      const trimmed = line.trim();
+      if (!trimmed) return line;
+      if (trimmed.startsWith('#')) {
+        return line.replace(/URI="([^"]+)"/gi, (_, uri) => {
+          try {
+            const abs = new URL(uri, finalUrl).href;
+            return `URI="/proxy?url=${encodeURIComponent(abs)}"`;
+          } catch {
+            return `URI="${uri}"`;
+          }
+        });
+      }
+      try {
+        const abs = new URL(trimmed, finalUrl).href;
+        return `/proxy?url=${encodeURIComponent(abs)}`;
+      } catch {
+        return line;
+      }
+    }).join('\n');
+
+    return new Response(rewritten, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/vnd.apple.mpegurl; charset=utf-8',
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'no-store, no-cache, must-revalidate'
+      }
     });
   } catch (err) {
     return new Response('Proxy fetch failed: ' + err.message, {
