@@ -71,10 +71,10 @@
       "港台电视 31",
       "港台电视31"
     ],
-    "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/stream02/streamPlaylist.m3u8",
+    "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
     "pool": [
-      "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/stream02/streamPlaylist.m3u8",
-      "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8"
+      "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
+      "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/stream02/streamPlaylist.m3u8"
     ]
   },
   {
@@ -137,6 +137,21 @@
     "pool": [
       "https://hrtv.118138.xyz/hr/576O5Lqe6Zu75b2x5Y-w.m3u8",
       "/proxy?url=http%3A%2F%2Fottproxy2.ist.ooo%2Flivehls%2FMOB-U1-NO%2F03.m3u8"
+    ]
+  },
+  {
+    "name": "香港卫视",
+    "region": "港澳台",
+    "group": "香港",
+    "sub": "香港 · 香港卫视综合台 (1源)",
+    "icon": "icon-goldrama.png",
+    "kw": [
+      "香港卫视",
+      "香港衛視"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fwebcast.hkstv.tv%2Flivestream%2Fmutfysrq%2Fplaylist.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fwebcast.hkstv.tv%2Flivestream%2Fmutfysrq%2Fplaylist.m3u8"
     ]
   },
   {
@@ -212,20 +227,6 @@
     ]
   },
   {
-    "name": "NOW",
-    "region": "港澳台",
-    "group": "香港",
-    "sub": "香港 · 测速优选 (1源)",
-    "icon": "icon-192.png",
-    "kw": [
-      "NOW"
-    ],
-    "url": "/proxy?url=https%3A%2F%2Fuycyyuuzyh.turknet.ercdn.net%2Fnphindgytw%2Fnowtv%2Fnowtv_720p.m3u8",
-    "pool": [
-      "/proxy?url=https%3A%2F%2Fuycyyuuzyh.turknet.ercdn.net%2Fnphindgytw%2Fnowtv%2Fnowtv_720p.m3u8"
-    ]
-  },
-  {
     "name": "NTD TV",
     "region": "港澳台",
     "group": "香港",
@@ -265,20 +266,6 @@
     "url": "/proxy?url=https%3A%2F%2Famg01076-amg01076c19-rakuten-gb-8653.playouts.now.amagi.tv%2Fplaylist%2Famg01076-lightning-now90s00s-rakutengb%2Fplaylist.m3u8",
     "pool": [
       "/proxy?url=https%3A%2F%2Famg01076-amg01076c19-rakuten-gb-8653.playouts.now.amagi.tv%2Fplaylist%2Famg01076-lightning-now90s00s-rakutengb%2Fplaylist.m3u8"
-    ]
-  },
-  {
-    "name": "Now TV",
-    "region": "港澳台",
-    "group": "香港",
-    "sub": "香港 · 测速优选 (1源)",
-    "icon": "icon-192.png",
-    "kw": [
-      "Now TV"
-    ],
-    "url": "/proxy?url=https%3A%2F%2Fuycyyuuzyh.turknet.ercdn.net%2Fnphindgytw%2Fnowtv%2Fnowtv_720p.m3u8",
-    "pool": [
-      "/proxy?url=https%3A%2F%2Fuycyyuuzyh.turknet.ercdn.net%2Fnphindgytw%2Fnowtv%2Fnowtv_720p.m3u8"
     ]
   },
   {
@@ -349,6 +336,20 @@
     "url": "https://hrtv.118138.xyz/hr/VFZCUw.m3u8",
     "pool": [
       "https://hrtv.118138.xyz/hr/VFZCUw.m3u8"
+    ]
+  },
+  {
+    "name": "TVBS新闻",
+    "region": "港澳台",
+    "group": "香港",
+    "sub": "香港 · 测速优选 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/TVBS%E6%96%B0%E9%97%BB.png",
+    "kw": [
+      "TVBS新闻"
+    ],
+    "url": "/proxy?url=https%3A%2F%2Fhami.gxdx.org%2Fhami%2F1560.m3u8%3Fkey%3D0a91c689988e5000119015531abd677ea1ecaf0b674350d7%26direct%3D1",
+    "pool": [
+      "/proxy?url=https%3A%2F%2Fhami.gxdx.org%2Fhami%2F1560.m3u8%3Fkey%3D0a91c689988e5000119015531abd677ea1ecaf0b674350d7%26direct%3D1"
     ]
   },
   {
@@ -450,17 +451,45 @@
     ]
   },
   {
-    "name": "香港电台普通话台",
+    "name": "AMC 電影台",
     "region": "港澳台",
-    "group": "香港",
-    "sub": "香港 · 含免代理直连 (1源)",
-    "icon": "icon-192.png",
+    "group": "台湾",
+    "sub": "台湾 · 测速优选 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/AMC%E9%9B%BB%E5%BD%B1%E5%8F%B0.png",
     "kw": [
-      "香港电台普通话台"
+      "AMC 電影台"
     ],
-    "url": "https://rthkradiopth-live.akamaized.net/hls/live/2040082/radiopth/index_64_a.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1032.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
     "pool": [
-      "https://rthkradiopth-live.akamaized.net/hls/live/2040082/radiopth/index_64_a.m3u8"
+      "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1032.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "ANIMAX動畫",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/ANIMAX%E5%8B%95%E7%95%ABHD.png",
+    "kw": [
+      "ANIMAX動畫"
+    ],
+    "url": "https://cc.qquu.bid/nas2-wireless/animax-stream/animax900.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-wireless/animax-stream/animax900.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "AXN",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 测速优选 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/AXN.png",
+    "kw": [
+      "AXN"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1054.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1054.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
     ]
   },
   {
@@ -478,6 +507,20 @@
     ]
   },
   {
+    "name": "Bloomberg News",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/Bloomberg%20News.png",
+    "kw": [
+      "Bloomberg News"
+    ],
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/live1066.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-hotel/stream/live1066.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
     "name": "CGNTV Chinese",
     "region": "港澳台",
     "group": "台湾",
@@ -489,6 +532,48 @@
     "url": "https://d3e05csss9c272.cloudfront.net/out/v1/f0bf71c57581470fb9379f603e8f5d83/CGNWebLiveCN.m3u8",
     "pool": [
       "https://d3e05csss9c272.cloudfront.net/out/v1/f0bf71c57581470fb9379f603e8f5d83/CGNWebLiveCN.m3u8"
+    ]
+  },
+  {
+    "name": "DAZN 1",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 测速优选 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/DAZN%201.png",
+    "kw": [
+      "DAZN 1"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1069.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1069.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "DISCOVERY",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/DISCOVERY%20HD.png",
+    "kw": [
+      "DISCOVERY"
+    ],
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/live1002.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-hotel/stream/live1002.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "DreamWorks夢工廠",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/DreamWorks%E5%A4%A2%E5%B7%A5%E5%BB%A0.png",
+    "kw": [
+      "DreamWorks夢工廠"
+    ],
+    "url": "https://cc.qquu.bid/nas2-wireless/ovo-stream/live1271.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-wireless/ovo-stream/live1271.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
     ]
   },
   {
@@ -517,6 +602,76 @@
     "url": "https://live.streamingfast.net/osmflivech1.m3u8",
     "pool": [
       "https://live.streamingfast.net/osmflivech1.m3u8"
+    ]
+  },
+  {
+    "name": "HBO",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 测速优选 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/HBO_HD.png",
+    "kw": [
+      "HBO"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1029.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1029.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "NHK BS",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://jrys.top/channellogo/NHKBS.png",
+    "kw": [
+      "NHK BS"
+    ],
+    "url": "https://cc.qquu.bid/nas2-wireless/alt-stream/live1155.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-wireless/alt-stream/live1155.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "NHK BSP",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://tse2.mm.bing.net/th/id/OIP.GF1BNIW5A1bSLxpj5eJxbAAAAA?r=0&pid=Api&h=220&P=0",
+    "kw": [
+      "NHK BSP"
+    ],
+    "url": "https://cc.qquu.bid/nas2-wireless/alt-stream/live1154.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-wireless/alt-stream/live1154.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "NHK PREMIUM",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://tse4.mm.bing.net/th/id/OIP.lND6hO27OTosmrQPQQNecgHaEK?r=0&pid=Api&h=220&P=0",
+    "kw": [
+      "NHK PREMIUM"
+    ],
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/live1027.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-hotel/stream/live1027.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "NHK WORLD",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/NHK%20WORLD.png",
+    "kw": [
+      "NHK WORLD"
+    ],
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/live1245.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-hotel/stream/live1245.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
     ]
   },
   {
@@ -562,6 +717,20 @@
     ]
   },
   {
+    "name": "Taiwan Plus",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/Taiwan%20Plus.png",
+    "kw": [
+      "Taiwan Plus"
+    ],
+    "url": "https://cc.qquu.bid/nas2-wireless/alt-stream/live1238.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-wireless/alt-stream/live1238.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
     "name": "Trace Sport Stars",
     "region": "港澳台",
     "group": "台湾",
@@ -590,6 +759,48 @@
     ]
   },
   {
+    "name": "momo綜合",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 测速优选 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/momo%E7%B6%9C%E5%90%88HD.jpg",
+    "kw": [
+      "momo綜合"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1248.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1248.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "momo親子台",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/momo%E8%A6%AA%E5%AD%90%E5%8F%B0HD.png",
+    "kw": [
+      "momo親子台"
+    ],
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/live1007.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-hotel/stream/live1007.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "nickjr.小尼克",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://modapp-chtmod.cdn.hinet.net/MODAPP/getImages.php?imageId=MOD_LIVE_0000000116.png",
+    "kw": [
+      "nickjr.小尼克"
+    ],
+    "url": "https://cc.qquu.bid/nas2-wireless/ovo-stream/live1266.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-wireless/ovo-stream/live1266.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
     "name": "东森洋片台",
     "region": "港澳台",
     "group": "台湾",
@@ -604,17 +815,17 @@
     ]
   },
   {
-    "name": "中天娛樂台",
+    "name": "中天綜合",
     "region": "港澳台",
     "group": "台湾",
-    "sub": "台湾 · 测速优选 (1源)",
-    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E4%B8%AD%E5%A4%A9%E5%A8%9B%E6%A8%82%E5%8F%B0.png",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E4%B8%AD%E5%A4%A9%E7%BB%BC%E5%90%88.png",
     "kw": [
-      "中天娛樂台"
+      "中天綜合"
     ],
-    "url": "/proxy?url=https%3A%2F%2Fhrtv.118138.xyz%2Fhr%2F5Lit5aSp5aix5LmQ.m3u8",
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/live1022.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
     "pool": [
-      "/proxy?url=https%3A%2F%2Fhrtv.118138.xyz%2Fhr%2F5Lit5aSp5aix5LmQ.m3u8"
+      "https://cc.qquu.bid/nas2-hotel/stream/live1022.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
     ]
   },
   {
@@ -635,28 +846,29 @@
     "name": "中視新聞",
     "region": "港澳台",
     "group": "台湾",
-    "sub": "台湾 · 含免代理直连 (1源)",
+    "sub": "台湾 · 含免代理直连 (2源)",
     "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E4%B8%AD%E8%A6%96%E6%96%B0%E8%81%9EHD.png",
     "kw": [
       "中視新聞"
     ],
-    "url": "https://hrtv.118138.xyz/hr/5Lit6KeG5paw6Ze7.m3u8",
+    "url": "https://cc.qquu.bid/nas2-wireless/alt-stream/live1115.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
     "pool": [
+      "https://cc.qquu.bid/nas2-wireless/alt-stream/live1115.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
       "https://hrtv.118138.xyz/hr/5Lit6KeG5paw6Ze7.m3u8"
     ]
   },
   {
-    "name": "人间卫视",
+    "name": "亞洲旅遊",
     "region": "港澳台",
     "group": "台湾",
     "sub": "台湾 · 含免代理直连 (1源)",
-    "icon": "https://live.zbds.top/logo/人间卫视.png",
+    "icon": "https://tse2.mm.bing.net/th/id/OIP.hsVtw4xevWcmk24qxQH_6AAAAA?r=0&pid=Api&h=220&P=0",
     "kw": [
-      "人间卫视"
+      "亞洲旅遊"
     ],
-    "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8",
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/live1219.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
     "pool": [
-      "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8"
+      "https://cc.qquu.bid/nas2-hotel/stream/live1219.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
     ]
   },
   {
@@ -716,6 +928,20 @@
     ]
   },
   {
+    "name": "公視兒少台",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://ptsxs.pts.org.tw/uploads/site/site_logo/6687c1fe3673764c1c8c8bcb/PTSlogoXS.png",
+    "kw": [
+      "公視兒少台"
+    ],
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/custom29.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-hotel/stream/custom29.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
     "name": "公视",
     "region": "港澳台",
     "group": "台湾",
@@ -727,6 +953,76 @@
     "url": "https://hrtv.118138.xyz/hr/5YWs6KeG.m3u8",
     "pool": [
       "https://hrtv.118138.xyz/hr/5YWs6KeG.m3u8"
+    ]
+  },
+  {
+    "name": "博斯運動一台",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E5%8D%9A%E6%96%AF%E8%BF%90%E5%8A%A8%E4%B8%80%E5%8F%B0.png",
+    "kw": [
+      "博斯運動一台"
+    ],
+    "url": "https://sg.jjg.ccwu.cc/ovo-stream/live1261.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://sg.jjg.ccwu.cc/ovo-stream/live1261.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "博斯運動二台",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 测速优选 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E5%8D%9A%E6%96%AF%E9%81%8B%E5%8B%95%E4%BA%8C%E5%8F%B0HD.png",
+    "kw": [
+      "博斯運動二台"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1225.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1225.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "原住民族電視",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%9B%BB%E8%A6%96.png",
+    "kw": [
+      "原住民族電視"
+    ],
+    "url": "https://cc.qquu.bid/nas2-wireless/alt-stream/live1122.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-wireless/alt-stream/live1122.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "台視新聞",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E5%8F%B0%E8%A6%96%E6%96%B0%E8%81%9EHD.png",
+    "kw": [
+      "台視新聞"
+    ],
+    "url": "https://cc.qquu.bid/nas2-wireless/alt-stream/live1107.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-wireless/alt-stream/live1107.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "台視綜合",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E5%8F%B0%E8%A7%86%E7%BB%BC%E5%90%88.png",
+    "kw": [
+      "台視綜合"
+    ],
+    "url": "https://cc.qquu.bid/nas2-wireless/alt-stream/live1109.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-wireless/alt-stream/live1109.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
     ]
   },
   {
@@ -786,6 +1082,48 @@
     ]
   },
   {
+    "name": "尼克兒童頻道",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://modapp-chtmod.cdn.hinet.net/MODAPP/getImages.php?imageId=MOD_LIVE_0000000021.png",
+    "kw": [
+      "尼克兒童頻道"
+    ],
+    "url": "https://cc.qquu.bid/nas2-wireless/ovo-stream/live1255.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-wireless/ovo-stream/live1255.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "廈門衛視",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 测速优选 (1源)",
+    "icon": "https://tse4.mm.bing.net/th/id/OIP.4lz7jtNp0k_k0Ci6CmtZkgHaEq?r=0&pid=Api&h=220&P=0",
+    "kw": [
+      "廈門衛視"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1033.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1033.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "旅遊生活",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://s.yimg.com/zb/imgv1/8d675069-0e8f-3bef-aae7-c0234d543221/t_500x300",
+    "kw": [
+      "旅遊生活"
+    ],
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/live1005.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-hotel/stream/live1005.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
     "name": "東森洋片台",
     "region": "港澳台",
     "group": "台湾",
@@ -828,20 +1166,6 @@
     ]
   },
   {
-    "name": "民視台灣台",
-    "region": "港澳台",
-    "group": "台湾",
-    "sub": "台湾 · 含免代理直连 (1源)",
-    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E6%B0%91%E8%A6%96%E5%8F%B0%E7%81%A3%E5%8F%B0.png",
-    "kw": [
-      "民視台灣台"
-    ],
-    "url": "https://hrtv.118138.xyz/hr/5rCR6KeG5Y-w5rm-.m3u8",
-    "pool": [
-      "https://hrtv.118138.xyz/hr/5rCR6KeG5Y-w5rm-.m3u8"
-    ]
-  },
-  {
     "name": "民視新聞台",
     "region": "港澳台",
     "group": "台湾",
@@ -853,20 +1177,6 @@
     "url": "https://hrtv.118138.xyz/hr/5rCR6KeG5paw6Ze7.m3u8",
     "pool": [
       "https://hrtv.118138.xyz/hr/5rCR6KeG5paw6Ze7.m3u8"
-    ]
-  },
-  {
-    "name": "民視旅遊台",
-    "region": "港澳台",
-    "group": "台湾",
-    "sub": "台湾 · 含免代理直连 (1源)",
-    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E6%B0%91%E8%A6%96%E6%97%85%E9%81%8A%E5%8F%B0.png",
-    "kw": [
-      "民視旅遊台"
-    ],
-    "url": "https://hrtv.118138.xyz/hr/5rCR6KeG5peF5ri4.m3u8",
-    "pool": [
-      "https://hrtv.118138.xyz/hr/5rCR6KeG5peF5ri4.m3u8"
     ]
   },
   {
@@ -887,28 +1197,57 @@
     "name": "民视",
     "region": "港澳台",
     "group": "台湾",
-    "sub": "台湾 · 含免代理直连 (1源)",
+    "sub": "台湾 · 含免代理直连 (2源)",
     "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E6%B0%91%E8%A7%86.png",
     "kw": [
       "民视"
     ],
     "url": "https://master.tucableip.com/ftvhd/tracks-v1a1/mono.ts.m3u8",
     "pool": [
-      "https://master.tucableip.com/ftvhd/tracks-v1a1/mono.ts.m3u8"
+      "https://master.tucableip.com/ftvhd/tracks-v1a1/mono.ts.m3u8",
+      "/proxy?url=https%3A%2F%2Fhami.gxdx.org%2Fhami%2F1534.m3u8%3Fkey%3D0a91c689988e5000119015531abd677ea1ecaf0b674350d7%26direct%3D1"
     ]
   },
   {
-    "name": "民视影剧台",
+    "name": "民视台湾",
     "region": "港澳台",
     "group": "台湾",
-    "sub": "台湾 · 含免代理直连 (1源)",
-    "icon": "https://apl-hamivideo.cdn.hinet.net/HamiVideo/getHamiVideoImg.php?imageId=sourceImages@Live@33@1551.jpg",
+    "sub": "台湾 · 测速优选 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E6%B0%91%E8%A7%86%E5%8F%B0%E6%B9%BE.png",
     "kw": [
-      "民视影剧台"
+      "民视台湾"
     ],
-    "url": "https://hrtv.118138.xyz/hr/5rCR6KeG5b2x5Ymn.m3u8",
+    "url": "/proxy?url=https%3A%2F%2Fhami.gxdx.org%2Fhami%2F1579.m3u8%3Fkey%3D0a91c689988e5000119015531abd677ea1ecaf0b674350d7%26direct%3D1",
     "pool": [
-      "https://hrtv.118138.xyz/hr/5rCR6KeG5b2x5Ymn.m3u8"
+      "/proxy?url=https%3A%2F%2Fhami.gxdx.org%2Fhami%2F1579.m3u8%3Fkey%3D0a91c689988e5000119015531abd677ea1ecaf0b674350d7%26direct%3D1"
+    ]
+  },
+  {
+    "name": "民视新闻",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 测速优选 (1源)",
+    "icon": "https://i.imgur.com/k4fhcPl.png",
+    "kw": [
+      "民视新闻"
+    ],
+    "url": "/proxy?url=https%3A%2F%2Fhami.gxdx.org%2Fhami%2F1533.m3u8%3Fkey%3D0a91c689988e5000119015531abd677ea1ecaf0b674350d7%26direct%3D1",
+    "pool": [
+      "/proxy?url=https%3A%2F%2Fhami.gxdx.org%2Fhami%2F1533.m3u8%3Fkey%3D0a91c689988e5000119015531abd677ea1ecaf0b674350d7%26direct%3D1"
+    ]
+  },
+  {
+    "name": "民视第一",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 测速优选 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E6%B0%91%E8%A7%86%E7%AC%AC%E4%B8%80.png",
+    "kw": [
+      "民视第一"
+    ],
+    "url": "/proxy?url=https%3A%2F%2Fhami.gxdx.org%2Fhami%2F1535.m3u8%3Fkey%3D0a91c689988e5000119015531abd677ea1ecaf0b674350d7%26direct%3D1",
+    "pool": [
+      "/proxy?url=https%3A%2F%2Fhami.gxdx.org%2Fhami%2F1535.m3u8%3Fkey%3D0a91c689988e5000119015531abd677ea1ecaf0b674350d7%26direct%3D1"
     ]
   },
   {
@@ -940,6 +1279,34 @@
     ]
   },
   {
+    "name": "華視教育體育文化台",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://tse1.mm.bing.net/th/id/OIP.eXjENnzHsCTn2KFFPc3xZwHaHa?r=0&pid=Api&h=220&P=0",
+    "kw": [
+      "華視教育體育文化台"
+    ],
+    "url": "https://cc.qquu.bid/nas2-wireless/alt-stream/live1119.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-wireless/alt-stream/live1119.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "華視新聞",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E8%8F%AF%E8%A6%96%E6%96%B0%E8%81%9E.png",
+    "kw": [
+      "華視新聞"
+    ],
+    "url": "https://hrtv.118138.xyz/hr/5Y2O6KeG5paw6Ze7.m3u8",
+    "pool": [
+      "https://hrtv.118138.xyz/hr/5Y2O6KeG5paw6Ze7.m3u8"
+    ]
+  },
+  {
     "name": "衛視電影台",
     "region": "港澳台",
     "group": "台湾",
@@ -951,6 +1318,76 @@
     "url": "/proxy?url=https%3A%2F%2Ftvbox.catvod.com%2Faliiptv%2Flive%2Fxkws.m3u8%3Fh%3Dea934f3bd7258873a982569d6c0ab036%26e%3D1799076048",
     "pool": [
       "/proxy?url=https%3A%2F%2Ftvbox.catvod.com%2Faliiptv%2Flive%2Fxkws.m3u8%3Fh%3Dea934f3bd7258873a982569d6c0ab036%26e%3D1799076048"
+    ]
+  },
+  {
+    "name": "鏡電視新聞",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E9%8F%A1%E9%9B%BB%E8%A6%96%E6%96%B0%E8%81%9EHD.png",
+    "kw": [
+      "鏡電視新聞"
+    ],
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/live1031.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-hotel/stream/live1031.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "靖天電影台",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E9%9D%96%E5%A4%A9%E9%9B%BB%E5%BD%B1%E5%8F%B0.png",
+    "kw": [
+      "靖天電影台"
+    ],
+    "url": "https://hrtv.118138.xyz/hr/6Z2W5aSp55S15b2x.m3u8",
+    "pool": [
+      "https://hrtv.118138.xyz/hr/6Z2W5aSp55S15b2x.m3u8"
+    ]
+  },
+  {
+    "name": "非凡商業",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E9%9D%9E%E5%87%A1%E5%95%86%E6%A5%ADHD.png",
+    "kw": [
+      "非凡商業"
+    ],
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/live1012.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-hotel/stream/live1012.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "韓國娛樂台",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 含免代理直连 (1源)",
+    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E9%9F%93%E5%9C%8B%E5%A8%9B%E6%A8%82%E5%8F%B0.jpg",
+    "kw": [
+      "韓國娛樂台"
+    ],
+    "url": "https://cc.qquu.bid/nas2-hotel/stream/live1024.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "https://cc.qquu.bid/nas2-hotel/stream/live1024.m3u8?key=XqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
+    ]
+  },
+  {
+    "name": "鳯凰衛視中文",
+    "region": "港澳台",
+    "group": "台湾",
+    "sub": "台湾 · 测速优选 (1源)",
+    "icon": "https://jrys.top/channellogo/%E5%87%A4%E5%87%B0%E4%B8%AD%E6%96%87%E5%8F%B0.png",
+    "kw": [
+      "鳯凰衛視中文"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1213.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fsg.jjg.ccwu.cc%2Fstream%2Flive1213.m3u8%3Fkey%3DXqVGqY6w4-aUy3ROcV8WJdvlD2USxBfL"
     ]
   },
   {
@@ -1000,7 +1437,7 @@
     "region": "中国大陆",
     "group": "央视频道",
     "sub": "央视频道 · 测速优选 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/CCTV-10.png",
+    "icon": "https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV10.png",
     "kw": [
       "CCTV-10 科教"
     ],
@@ -1042,14 +1479,14 @@
     "region": "中国大陆",
     "group": "央视频道",
     "sub": "央视频道 · 测速优选 (2源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/CCTV-13.png",
+    "icon": "https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV13.png",
     "kw": [
       "CCTV-13 新闻"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel21%2F1080p.m3u8",
+    "url": "/proxy?url=https%3A%2F%2Fshangyan-livod-cdn.cmsrict.com%2Fgitv_live%2FG_CCTV-13-HQ%2FG_CCTV-13-HQ.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel21%2F1080p.m3u8",
-      "/proxy?url=https%3A%2F%2Fshangyan-livod-cdn.cmsrict.com%2Fgitv_live%2FG_CCTV-13-HQ%2FG_CCTV-13-HQ.m3u8"
+      "/proxy?url=https%3A%2F%2Fshangyan-livod-cdn.cmsrict.com%2Fgitv_live%2FG_CCTV-13-HQ%2FG_CCTV-13-HQ.m3u8",
+      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel21%2F1080p.m3u8"
     ]
   },
   {
@@ -1071,7 +1508,7 @@
     "region": "中国大陆",
     "group": "央视频道",
     "sub": "央视频道 · 测速优选 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/CCTV-17.png",
+    "icon": "https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV17.png",
     "kw": [
       "CCTV-17 农业农村"
     ],
@@ -1099,7 +1536,7 @@
     "region": "中国大陆",
     "group": "央视频道",
     "sub": "央视频道 · 测速优选 (1源)",
-    "icon": "https://i.imgur.com/OK8mdJV.png",
+    "icon": "https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV5+.png",
     "kw": [
       "CCTV-5+ 体育赛事"
     ],
@@ -1126,14 +1563,15 @@
     "name": "CGTN",
     "region": "中国大陆",
     "group": "央视频道",
-    "sub": "央视频道 · 含免代理直连 (1源)",
+    "sub": "央视频道 · 含免代理直连 (2源)",
     "icon": "https://gitee.com/suxuang/logo/raw/master/mylogo/CGTN.png",
     "kw": [
       "CGTN"
     ],
     "url": "https://0472.org/hls/cgtn.m3u8",
     "pool": [
-      "https://0472.org/hls/cgtn.m3u8"
+      "https://0472.org/hls/cgtn.m3u8",
+      "/proxy?url=http%3A%2F%2Fenglish-livetx.cgtn.com%2Fhls%2Fyypdyyctzb_hd.m3u8"
     ]
   },
   {
@@ -1242,16 +1680,15 @@
     "name": "东方卫视",
     "region": "中国大陆",
     "group": "卫视频道",
-    "sub": "卫视频道 · 含免代理直连 (3源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/东方卫视.png",
+    "sub": "卫视频道 · 含免代理直连 (2源)",
+    "icon": "https://gitee.com/suxuang/logo/raw/master/mylogo/东方卫视4K.png",
     "kw": [
       "东方卫视"
     ],
     "url": "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8",
     "pool": [
       "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8",
-      "/proxy?url=http%3A%2F%2Fbp-resource-dfl.bestv.cn%2F155%2F3%2Fvideo.m3u8",
-      "/proxy?url=http%3A%2F%2Fbp-resource-dfl.bestv.cn%2F148%2F3%2Fvideo.m3u8"
+      "/proxy?url=http%3A%2F%2Fbp-resource-dfl.bestv.cn%2F155%2F3%2Fvideo.m3u8"
     ]
   },
   {
@@ -1319,25 +1756,11 @@
     "kw": [
       "延边卫视"
     ],
-    "url": "https://srs.iyb983.cn/video/CYS/index.m3u8",
+    "url": "https://srs.iyb983.cn:443/video/CYS/index.m3u8",
     "pool": [
-      "https://srs.iyb983.cn/video/CYS/index.m3u8",
       "https://srs.iyb983.cn:443/video/CYS/index.m3u8",
+      "https://srs.iyb983.cn/video/CYS/index.m3u8",
       "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXxinchang2%2F720p.m3u8%23"
-    ]
-  },
-  {
-    "name": "新疆卫视",
-    "region": "中国大陆",
-    "group": "卫视频道",
-    "sub": "卫视频道 · 测速优选 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/新疆卫视.png",
-    "kw": [
-      "新疆卫视"
-    ],
-    "url": "/proxy?url=http%3A%2F%2Fby4.nty.tv189.cn%2Flive%2Ftm-dxxjws-4000k.m3u8",
-    "pool": [
-      "/proxy?url=http%3A%2F%2Fby4.nty.tv189.cn%2Flive%2Ftm-dxxjws-4000k.m3u8"
     ]
   },
   {
@@ -1401,17 +1824,17 @@
     "region": "中国大陆",
     "group": "卫视频道",
     "sub": "卫视频道 · 含免代理直连 (5源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/浙江卫视.png",
+    "icon": "https://gitee.com/suxuang/logo/raw/master/mylogo/浙江卫视.png",
     "kw": [
       "浙江卫视"
     ],
-    "url": "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
+    "url": "https://ali-xwl.cztv.com/live/channel4k2160p.m3u8",
     "pool": [
-      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
       "https://ali-xwl.cztv.com/live/channel4k2160p.m3u8",
-      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel001%2F1080p.m3u8",
+      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
       "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel01%2F1080p.m3u8",
-      "/proxy?url=http%3A%2F%2Fzwebl02.cztv.com%2Flive%2Fchannel01720Pnew.m3u8%3Fauth_key%3D1798772729-a3c395f04f29848e6e8645e683d8a1ab-0-831562d40c6068c48af85b9a84fb8ced"
+      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel001%2F1080p.m3u8",
+      "/proxy?url=http%3A%2F%2Fzwebl02.cztv.com%2Flive%2Fchannel01720Pnew.m3u8%3Fauth_key%3D1798823139-6b976365b1f70d9eef5dbfc290faf8ec-0-60be16f0cee082e134bca7bea7e4227c"
     ]
   },
   {
@@ -1419,7 +1842,7 @@
     "region": "中国大陆",
     "group": "卫视频道",
     "sub": "卫视频道 · 测速优选 (3源)",
-    "icon": "https://cdn.jsdelivr.net/gh/jamsluuuuu/iptv@main/logos/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%86.png",
+    "icon": "https://gitee.com/suxuang/logo/raw/master/mylogo/深圳卫视4K.png",
     "kw": [
       "深圳卫视"
     ],
@@ -1449,14 +1872,14 @@
     "region": "中国大陆",
     "group": "卫视频道",
     "sub": "卫视频道 · 含免代理直连 (4源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/湖南卫视.png",
+    "icon": "https://gitee.com/suxuang/logo/raw/master/mylogo/湖南卫视.png",
     "kw": [
       "湖南卫视"
     ],
-    "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8",
+    "url": "https://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
     "pool": [
-      "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8",
       "https://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
+      "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8",
       "/proxy?url=http%3A%2F%2Fhlsal-ldvt.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi%2FHNWSZGST.m3u8",
       "/proxy?url=http%3A%2F%2Fhlsal-ldvt.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FdWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi%2FHNWSZGST.m3u8"
     ]
@@ -1494,7 +1917,7 @@
     "region": "中国大陆",
     "group": "卫视频道",
     "sub": "卫视频道 · 含免代理直连 (2源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/贵州卫视.png",
+    "icon": "https://gitee.com/suxuang/logo/raw/master/mylogo/贵州卫视.png",
     "kw": [
       "贵州卫视"
     ],
@@ -1509,7 +1932,7 @@
     "region": "中国大陆",
     "group": "卫视频道",
     "sub": "卫视频道 · 测速优选 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/陕西卫视.png",
+    "icon": "https://live.fanmingming.com/tv/陕西卫视.png",
     "kw": [
       "陕西卫视"
     ],
@@ -1594,15 +2017,15 @@
     "region": "中国大陆",
     "group": "广东",
     "sub": "广东 · 含免代理直连 (4源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/广州综合.png",
+    "icon": "https://live.fanmingming.cn/tv/广州综合.png",
     "kw": [
       "广州综合"
     ],
     "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8",
     "pool": [
       "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8",
-      "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=439b0fd2cf766b363c93a59cbcbe1370&txTime=18d00acf488",
       "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=f0147ae6453a80f5989f382368b72aad&txTime=18d00acf487",
+      "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=439b0fd2cf766b363c93a59cbcbe1370&txTime=18d00acf488",
       "/proxy?url=http%3A%2F%2Ftencentplay.gztv.com%2Flive%2Fzonghes.m3u8%3FtxSecret%3Dc8dbe86d6f86eb1a21999ab479fd5667%26txTime%3D18d3c4690e8"
     ]
   },
@@ -1727,38 +2150,25 @@
     "kw": [
       "句容党建"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fdangjians%2Fplaylist.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
+    "url": "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fdangjians%2Fplaylist.m3u8",
     "pool": [
+      "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fdangjians%2Fplaylist.m3u8",
       "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fdangjians%2Fplaylist.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
-      "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%3A80%2Flive%2Fdangjian%2Fplaylist.m3u8",
-      "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fdangjians%2Fplaylist.m3u8"
-    ]
-  },
-  {
-    "name": "句容影院",
-    "region": "中国大陆",
-    "group": "江苏",
-    "sub": "江苏 · 测速优选 (1源)",
-    "icon": "https://raw.githubusercontent.com/fanmingming/live/main/tv/句容影院.png",
-    "kw": [
-      "句容影院"
-    ],
-    "url": "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fyingshis%2Fchunklist_w1994429382.m3u8%3Fzjiangsd",
-    "pool": [
-      "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fyingshis%2Fchunklist_w1994429382.m3u8%3Fzjiangsd"
+      "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%3A80%2Flive%2Fdangjian%2Fplaylist.m3u8"
     ]
   },
   {
     "name": "句容新闻综合",
     "region": "中国大陆",
     "group": "江苏",
-    "sub": "江苏 · 测速优选 (1源)",
+    "sub": "江苏 · 测速优选 (2源)",
     "icon": "https://raw.githubusercontent.com/fanmingming/live/main/tv/句容新闻综合.png",
     "kw": [
       "句容新闻综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fjrxwzhs%2Fplaylist.m3u8%3Fzjiangsd",
+    "url": "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fjrxwzhs%2Fplaylist.m3u8",
     "pool": [
+      "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fjrxwzhs%2Fplaylist.m3u8",
       "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fjrxwzhs%2Fplaylist.m3u8%3Fzjiangsd"
     ]
   },
@@ -1771,10 +2181,10 @@
     "kw": [
       "句容生活"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fshenghuos%2Fplaylist.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
+    "url": "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fshenghuos%2Fplaylist.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fshenghuos%2Fplaylist.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
-      "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fshenghuos%2Fplaylist.m3u8"
+      "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fshenghuos%2Fplaylist.m3u8",
+      "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fshenghuos%2Fplaylist.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D"
     ]
   },
   {
@@ -1821,20 +2231,6 @@
     ]
   },
   {
-    "name": "扬州新闻频道",
-    "region": "中国大陆",
-    "group": "江苏",
-    "sub": "江苏 · 测速优选 (1源)",
-    "icon": "icon-192.png",
-    "kw": [
-      "扬州新闻频道"
-    ],
-    "url": "/proxy?url=http%3A%2F%2Fcm-wshls.homecdn.com%2Flive%2F8bb.m3u8",
-    "pool": [
-      "/proxy?url=http%3A%2F%2Fcm-wshls.homecdn.com%2Flive%2F8bb.m3u8"
-    ]
-  },
-  {
     "name": "扬州邗江",
     "region": "中国大陆",
     "group": "江苏",
@@ -1850,33 +2246,18 @@
     ]
   },
   {
-    "name": "武进新闻",
-    "region": "中国大陆",
-    "group": "江苏",
-    "sub": "江苏 · 测速优选 (2源)",
-    "icon": "https://raw.githubusercontent.com/fanmingming/live/main/tv/武进新闻.png",
-    "kw": [
-      "武进新闻"
-    ],
-    "url": "/proxy?url=http%3A%2F%2Flive.wjyanghu.com%2Flive%2FCH1.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
-    "pool": [
-      "/proxy?url=http%3A%2F%2Flive.wjyanghu.com%2Flive%2FCH1.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
-      "/proxy?url=https%3A%2F%2Flive.wjyanghu.com%2Flive%2FCH1.m3u8"
-    ]
-  },
-  {
     "name": "苏州",
     "region": "中国大陆",
     "group": "江苏",
     "sub": "江苏 · 含免代理直连 (2源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/苏州4k.png",
+    "icon": "https://gitee.com/suxuang/logo/raw/master/mylogo/苏州4K.png",
     "kw": [
       "苏州"
     ],
-    "url": "https://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8",
+    "url": "https://live-auth.51kandianshi.com/szgd/csztv1.m3u8",
     "pool": [
-      "https://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8",
-      "https://live-auth.51kandianshi.com/szgd/csztv1.m3u8"
+      "https://live-auth.51kandianshi.com/szgd/csztv1.m3u8",
+      "https://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8"
     ]
   },
   {
@@ -1884,7 +2265,7 @@
     "region": "中国大陆",
     "group": "江苏",
     "sub": "江苏 · 含免代理直连 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/苏州文化生活.png",
+    "icon": "https://gitee.com/suxuang/epglogo/raw/master/jiangsu/Suzhou3.png",
     "kw": [
       "苏州文化生活"
     ],
@@ -1898,7 +2279,7 @@
     "region": "中国大陆",
     "group": "江苏",
     "sub": "江苏 · 含免代理直连 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/苏州新闻综合.png",
+    "icon": "https://gitee.com/suxuang/epglogo/raw/master/jiangsu/Suzhou1.png",
     "kw": [
       "苏州新闻综合"
     ],
@@ -1912,7 +2293,7 @@
     "region": "中国大陆",
     "group": "江苏",
     "sub": "江苏 · 含免代理直连 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/苏州生活资讯.png",
+    "icon": "https://gitee.com/suxuang/epglogo/raw/master/jiangsu/Suzhou5.png",
     "kw": [
       "苏州生活资讯"
     ],
@@ -1941,7 +2322,7 @@
     "region": "中国大陆",
     "group": "江苏",
     "sub": "江苏 · 含免代理直连 (2源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/苏州社会经济.png",
+    "icon": "https://gitee.com/suxuang/epglogo/raw/master/jiangsu/Suzhou2.png",
     "kw": [
       "苏州社会经济"
     ],
@@ -1977,34 +2358,6 @@
     "url": "/proxy?url=http%3A%2F%2Fzjtv-wshls.homecdn.com%2Flive%2F2aa16.m3u8",
     "pool": [
       "/proxy?url=http%3A%2F%2Fzjtv-wshls.homecdn.com%2Flive%2F2aa16.m3u8"
-    ]
-  },
-  {
-    "name": "镇江新闻综合",
-    "region": "中国大陆",
-    "group": "江苏",
-    "sub": "江苏 · 测速优选 (1源)",
-    "icon": "https://livecdn.zbds.org/logo/镇江新闻综合.png",
-    "kw": [
-      "镇江新闻综合"
-    ],
-    "url": "/proxy?url=http%3A%2F%2Fcm-wshls.homecdn.com%2Flive%2F2aa50.m3u8",
-    "pool": [
-      "/proxy?url=http%3A%2F%2Fcm-wshls.homecdn.com%2Flive%2F2aa50.m3u8"
-    ]
-  },
-  {
-    "name": "镇江新闻综合频道",
-    "region": "中国大陆",
-    "group": "江苏",
-    "sub": "江苏 · 测速优选 (1源)",
-    "icon": "icon-192.png",
-    "kw": [
-      "镇江新闻综合频道"
-    ],
-    "url": "/proxy?url=http%3A%2F%2Fcm-wshls.homecdn.com%2Flive%2F2aa50.m3u8",
-    "pool": [
-      "/proxy?url=http%3A%2F%2Fcm-wshls.homecdn.com%2Flive%2F2aa50.m3u8"
     ]
   },
   {
@@ -2181,15 +2534,43 @@
     "region": "中国大陆",
     "group": "浙江",
     "sub": "浙江 · 含免代理直连 (3源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/之江纪录.png",
+    "icon": "https://gitee.com/suxuang/epglogo/raw/master/zhejiang/Zhejiang8.png",
     "kw": [
       "之江纪录"
     ],
-    "url": "https://ali-m-l.cztv.com/channels/lantian/channel12/720p.m3u8",
+    "url": "https://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8",
     "pool": [
-      "https://ali-m-l.cztv.com/channels/lantian/channel12/720p.m3u8",
       "https://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8",
+      "https://ali-m-l.cztv.com/channels/lantian/channel12/720p.m3u8",
       "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel012%2F1080p.m3u8"
+    ]
+  },
+  {
+    "name": "云和新闻综合",
+    "region": "中国大陆",
+    "group": "浙江",
+    "sub": "浙江 · 测速优选 (1源)",
+    "icon": "https://live.fanmingming.cn/tv/云和新闻综合.png",
+    "kw": [
+      "云和新闻综合"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyunhe1%2F720p.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyunhe1%2F720p.m3u8"
+    ]
+  },
+  {
+    "name": "云和新闻综合频道",
+    "region": "中国大陆",
+    "group": "浙江",
+    "sub": "浙江 · 测速优选 (1源)",
+    "icon": "icon-192.png",
+    "kw": [
+      "云和新闻综合频道"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyunhe1%2F720p.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyunhe1%2F720p.m3u8"
     ]
   },
   {
@@ -2254,14 +2635,14 @@
     "name": "余姚综合",
     "region": "中国大陆",
     "group": "浙江",
-    "sub": "浙江 · 含免代理直连 (1源)",
+    "sub": "浙江 · 测速优选 (1源)",
     "icon": "https://www.xn--rgv465a.top/tvlogo/余姚综合.png",
     "kw": [
       "余姚综合"
     ],
-    "url": "https://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyuyao1%2F720p.m3u8%3F",
     "pool": [
-      "https://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8"
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyuyao1%2F720p.m3u8%3F"
     ]
   },
   {
@@ -2287,9 +2668,9 @@
     "kw": [
       "余杭未来E"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyuhang3%2F720p.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyuhang3%2F720p.m3u8%3Fzzhed",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyuhang3%2F720p.m3u8"
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyuhang3%2F720p.m3u8%3Fzzhed"
     ]
   },
   {
@@ -2315,9 +2696,9 @@
     "kw": [
       "余杭综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyuhang1%2F720p.m3u8%3Fzzhed",
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyuhang1%2F720p.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyuhang1%2F720p.m3u8%3Fzzhed"
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyuhang1%2F720p.m3u8"
     ]
   },
   {
@@ -2457,9 +2838,9 @@
     "kw": [
       "平湖民生休闲"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXpinghu2%2F720p.m3u8%3Fzzhed",
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXpinghu2%2F720p.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXpinghu2%2F720p.m3u8%3Fzzhed"
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXpinghu2%2F720p.m3u8"
     ]
   },
   {
@@ -2537,7 +2918,7 @@
     "region": "中国大陆",
     "group": "浙江",
     "sub": "浙江 · 测速优选 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/文成新闻综合.png",
+    "icon": "https://live.fanmingming.cn/tv/文成新闻综合.png",
     "kw": [
       "文成新闻综合"
     ],
@@ -2705,14 +3086,13 @@
     "name": "浙江公共新闻",
     "region": "中国大陆",
     "group": "浙江",
-    "sub": "浙江 · 含免代理直连 (3源)",
+    "sub": "浙江 · 测速优选 (2源)",
     "icon": "https://www.xn--rgv465a.top/tvlogo/浙江公共新闻.png",
     "kw": [
       "浙江公共新闻"
     ],
-    "url": "https://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel07%2F1080p.m3u8",
     "pool": [
-      "https://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8",
       "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel07%2F1080p.m3u8",
       "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel007%2F1080p.m3u8"
     ]
@@ -2722,7 +3102,7 @@
     "region": "中国大陆",
     "group": "浙江",
     "sub": "浙江 · 含免代理直连 (2源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/浙江国际.png",
+    "icon": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang7.png",
     "kw": [
       "浙江国际"
     ],
@@ -2752,7 +3132,7 @@
     "region": "中国大陆",
     "group": "浙江",
     "sub": "浙江 · 含免代理直连 (2源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/浙江教科.png",
+    "icon": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang3.png",
     "kw": [
       "浙江教科"
     ],
@@ -2800,10 +3180,10 @@
     "kw": [
       "浙江数码时代"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel12%2F720p.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel12%2F720p.m3u8%3Fzzhed",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel12%2F720p.m3u8",
-      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel12%2F720p.m3u8%3Fzzhed"
+      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel12%2F720p.m3u8%3Fzzhed",
+      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel12%2F720p.m3u8"
     ]
   },
   {
@@ -2811,7 +3191,7 @@
     "region": "中国大陆",
     "group": "浙江",
     "sub": "浙江 · 含免代理直连 (3源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/浙江新闻.png",
+    "icon": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang5.png",
     "kw": [
       "浙江新闻"
     ],
@@ -2827,16 +3207,16 @@
     "region": "中国大陆",
     "group": "浙江",
     "sub": "浙江 · 含免代理直连 (4源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/浙江民生.png",
+    "icon": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang4.png",
     "kw": [
       "浙江民生"
     ],
-    "url": "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8?",
+    "url": "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8",
     "pool": [
-      "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8?",
       "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8",
-      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel006%2F1080p.m3u8",
-      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel06%2F720p.m3u8"
+      "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8?",
+      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel06%2F1080p.m3u8",
+      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel006%2F1080p.m3u8"
     ]
   },
   {
@@ -2844,7 +3224,7 @@
     "region": "中国大陆",
     "group": "浙江",
     "sub": "浙江 · 含免代理直连 (1源)",
-    "icon": "https://tb.zbds.top/logo/浙江民生休闲.png",
+    "icon": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang4.png",
     "kw": [
       "浙江民生休闲"
     ],
@@ -2854,20 +3234,34 @@
     ]
   },
   {
+    "name": "浙江留学",
+    "region": "中国大陆",
+    "group": "浙江",
+    "sub": "浙江 · 测速优选 (1源)",
+    "icon": "https://livecdn.zbds.org/logo/浙江留学.png",
+    "kw": [
+      "浙江留学"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fali-vl.cztv.com%2Fchannels%2Flantian%2Fchannel009%2F360p.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fali-vl.cztv.com%2Fchannels%2Flantian%2Fchannel009%2F360p.m3u8"
+    ]
+  },
+  {
     "name": "浙江经济",
     "region": "中国大陆",
     "group": "浙江",
     "sub": "浙江 · 含免代理直连 (4源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/浙江经济.png",
+    "icon": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang2.png",
     "kw": [
       "浙江经济"
     ],
-    "url": "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8",
+    "url": "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8?",
     "pool": [
-      "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8",
       "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8?",
-      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel03%2F720p.m3u8",
-      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel003%2F1080p.m3u8"
+      "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8",
+      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel003%2F1080p.m3u8",
+      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel03%2F720p.m3u8"
     ]
   },
   {
@@ -2882,22 +3276,21 @@
     "url": "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8",
     "pool": [
       "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8",
-      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel03%2F1080p.m3u8%23https%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel003%2F1080p.m3u8%23http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel003%2F1080p.m3u8",
-      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel03%2F1080p.m3u8"
+      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel03%2F1080p.m3u8",
+      "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel03%2F1080p.m3u8%23https%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel003%2F1080p.m3u8%23http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel003%2F1080p.m3u8"
     ]
   },
   {
     "name": "浙江经视",
     "region": "中国大陆",
     "group": "浙江",
-    "sub": "浙江 · 含免代理直连 (2源)",
+    "sub": "浙江 · 测速优选 (1源)",
     "icon": "https://www.xn--rgv465a.top/tvlogo/浙江经视.png",
     "kw": [
       "浙江经视"
     ],
-    "url": "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel003%2F720p.m3u8",
     "pool": [
-      "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8",
       "/proxy?url=http%3A%2F%2Fali-m-l.cztv.com%2Fchannels%2Flantian%2Fchannel003%2F720p.m3u8"
     ]
   },
@@ -2920,28 +3313,28 @@
     "region": "中国大陆",
     "group": "浙江",
     "sub": "浙江 · 含免代理直连 (2源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/浙江钱江.png",
+    "icon": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang1.png",
     "kw": [
       "浙江钱江"
     ],
-    "url": "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8?",
+    "url": "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8",
     "pool": [
-      "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8?",
-      "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8"
+      "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8",
+      "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8?"
     ]
   },
   {
     "name": "浙江钱江都市",
     "region": "中国大陆",
     "group": "浙江",
-    "sub": "浙江 · 含免代理直连 (1源)",
-    "icon": "https://tb.zbds.top/logo/钱江都市.png",
+    "sub": "浙江 · 测速优选 (1源)",
+    "icon": "https://www.xn--rgv465a.top/tvlogo/浙江钱江都市.png",
     "kw": [
       "浙江钱江都市"
     ],
-    "url": "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fali-xwl.cztv.com%2Flive%2Fchannel021080Plxw.m3u8",
     "pool": [
-      "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8"
+      "/proxy?url=http%3A%2F%2Fali-xwl.cztv.com%2Flive%2Fchannel021080Plxw.m3u8"
     ]
   },
   {
@@ -2992,23 +3385,21 @@
     "name": "湖州文化娱乐",
     "region": "中国大陆",
     "group": "浙江",
-    "sub": "浙江 · 含免代理直连 (3源)",
+    "sub": "浙江 · 测速优选 (1源)",
     "icon": "https://www.xn--rgv465a.top/tvlogo/湖州文化娱乐.png",
     "kw": [
       "湖州文化娱乐"
     ],
-    "url": "https://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887",
+    "url": "/proxy?url=http%3A%2F%2Fhzcm-live.media.hugd.com%2F613c47f0ab0d4eaa98b21378d0db6ded%2F0051d31c9dd543a7825eea4e49675b2a.m3u8%3Fauth_key%3D2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887%26fbl%3D",
     "pool": [
-      "https://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887",
-      "/proxy?url=http%3A%2F%2Fhzcm-live.media.hugd.com%2F613c47f0ab0d4eaa98b21378d0db6ded%2F0051d31c9dd543a7825eea4e49675b2a.m3u8%3Fauth_key%3D2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887%26fbl%3D",
-      "/proxy?url=http%3A%2F%2Fhzcm-live.media.hugd.com%2F613c47f0ab0d4eaa98b21378d0db6ded%2F0051d31c9dd543a7825eea4e49675b2a.m3u8%3Fauth_key%3D2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887"
+      "/proxy?url=http%3A%2F%2Fhzcm-live.media.hugd.com%2F613c47f0ab0d4eaa98b21378d0db6ded%2F0051d31c9dd543a7825eea4e49675b2a.m3u8%3Fauth_key%3D2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887%26fbl%3D"
     ]
   },
   {
     "name": "湖州新闻综合",
     "region": "中国大陆",
     "group": "浙江",
-    "sub": "浙江 · 含免代理直连 (4源)",
+    "sub": "浙江 · 含免代理直连 (3源)",
     "icon": "https://www.xn--rgv465a.top/tvlogo/湖州新闻综合.png",
     "kw": [
       "湖州新闻综合"
@@ -3017,7 +3408,6 @@
     "pool": [
       "https://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865",
       "/proxy?url=http%3A%2F%2Fhzcm-live.media.hugd.com%2F3f5fa7d64c7c46a38c6bd8ad35e836cc%2F65128273761b4731ae53729ea6dcf932.m3u8%3Fauth_key%3D2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865",
-      "/proxy?url=http%3A%2F%2Fhzcm-live.media.hugd.com%2F3f5fa7d64c7c46a38c6bd8ad35e836cc%2F65128273761b4731ae53729ea6dcf932.m3u8%3Fauth_key%3D2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865%26fbl%3D",
       "/proxy?url=http%3A%2F%2Fhzcm-live.media.hugd.com%2F3f5fa7d64c7c46a38c6bd8ad35e836cc%2F65128273761b4731ae53729ea6dcf932.m3u8%3Fauth_key%3D2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865%26amp%3Bfbl%3D"
     ]
   },
@@ -3073,9 +3463,9 @@
     "kw": [
       "萧山生活"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXxiaoshan2%2F720p.m3u8%3Fzzhed",
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXxiaoshan2%2F720p.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXxiaoshan2%2F720p.m3u8%3Fzzhed"
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXxiaoshan2%2F720p.m3u8"
     ]
   },
   {
@@ -3154,7 +3544,7 @@
     "region": "中国大陆",
     "group": "浙江",
     "sub": "浙江 · 测速优选 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/象山新闻综合.png",
+    "icon": "https://live.fanmingming.cn/tv/象山新闻综合.png",
     "kw": [
       "象山新闻综合"
     ],
@@ -3207,11 +3597,25 @@
     ]
   },
   {
+    "name": "钱江都市",
+    "region": "中国大陆",
+    "group": "浙江",
+    "sub": "浙江 · 含免代理直连 (1源)",
+    "icon": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang1.png",
+    "kw": [
+      "钱江都市"
+    ],
+    "url": "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8",
+    "pool": [
+      "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8"
+    ]
+  },
+  {
     "name": "青田电视台",
     "region": "中国大陆",
     "group": "浙江",
     "sub": "浙江 · 测速优选 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/青田电视台.png",
+    "icon": "https://live.fanmingming.cn/tv/青田电视台.png",
     "kw": [
       "青田电视台"
     ],
@@ -3260,20 +3664,6 @@
     "url": "https://l.cztvcloud.com/channels/lantian/SXlongyou2/720p.m3u8",
     "pool": [
       "https://l.cztvcloud.com/channels/lantian/SXlongyou2/720p.m3u8"
-    ]
-  },
-  {
-    "name": "Changsha News Channel",
-    "region": "中国大陆",
-    "group": "湖南",
-    "sub": "湖南 · 含免代理直连 (1源)",
-    "icon": "https://www.tvchinese.net/uploads/tv/csxwpd.jpg",
-    "kw": [
-      "Changsha News Channel"
-    ],
-    "url": "https://35848-live.hlsplay.aodianyun.com/guangdianyun_35848/tv_channel_346.m3u8?auth_key=1827562249-0-0-3d20ddee1ec840d7460ac6e3a9cb32e2&extra_key=fOKBT4wd6Ly9yyWc2DnUZK9Ki3jOG8lMk2JyW3IB3Vw2Qz0n2GmuEDSAwOXwT1MQep7g8bjXc48HDDQRGQYbrCBTwhc3JvN3RvVVvNll6R0V0XR8XapWcdErfz_T8Oen711krdRrOjqh-TsA5tzmoGXmgSo1mGkqM6UUtZsAilo",
-    "pool": [
-      "https://35848-live.hlsplay.aodianyun.com/guangdianyun_35848/tv_channel_346.m3u8?auth_key=1827562249-0-0-3d20ddee1ec840d7460ac6e3a9cb32e2&extra_key=fOKBT4wd6Ly9yyWc2DnUZK9Ki3jOG8lMk2JyW3IB3Vw2Qz0n2GmuEDSAwOXwT1MQep7g8bjXc48HDDQRGQYbrCBTwhc3JvN3RvVVvNll6R0V0XR8XapWcdErfz_T8Oen711krdRrOjqh-TsA5tzmoGXmgSo1mGkqM6UUtZsAilo"
     ]
   },
   {
@@ -3327,9 +3717,9 @@
     "kw": [
       "湖南国际频道"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODAxMjUzJnV1aWQ9NzM5MTcxNjE5NzE3NGU1NmI1OTg5ZDU2YzZmNmFkMTkmcz00YzE2YmQ5MGE3Yzg0NzFmNTU3YzUzMGFjZmVlMTI5ZCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FHNGJMPP360.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODUxNjUzJnV1aWQ9MDk2MGE5YzMzZTA3NGRlNGJjMDkyMDRmOWMwZDMwOGYmcz0yYjE4NzM1ODliZmEzMWFjMWFjZjI5M2Q3NmJmZDZhYiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FHNGJMPP360.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODAxMjUzJnV1aWQ9NzM5MTcxNjE5NzE3NGU1NmI1OTg5ZDU2YzZmNmFkMTkmcz00YzE2YmQ5MGE3Yzg0NzFmNTU3YzUzMGFjZmVlMTI5ZCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FHNGJMPP360.m3u8"
+      "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODUxNjUzJnV1aWQ9MDk2MGE5YzMzZTA3NGRlNGJjMDkyMDRmOWMwZDMwOGYmcz0yYjE4NzM1ODliZmEzMWFjMWFjZjI5M2Q3NmJmZDZhYiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FHNGJMPP360.m3u8"
     ]
   },
   {
@@ -3341,9 +3731,9 @@
     "kw": [
       "湖南娱乐频道"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODAxMjIxJnV1aWQ9ZGFlZmI1N2Q1ODdiNDUzZWEwM2RiYzU2YzA1NTM3OGQmcz0yMGE4NjFlOTJmMzBkZDhkMGU5NWY0YmJhZjVjZTNhZCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FHNYLMPP360.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODg1MTYyMCZ1dWlkPTMyNTMyZmUwNTRjNzRhMDU5YmIyZjlmYTA5MGRlY2U0JnM9MzgzMTRlZGQ0OTJhMTg5ZjlhYTVmNmU2ZWJiMjUxMzImdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNYLMPP360.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODAxMjIxJnV1aWQ9ZGFlZmI1N2Q1ODdiNDUzZWEwM2RiYzU2YzA1NTM3OGQmcz0yMGE4NjFlOTJmMzBkZDhkMGU5NWY0YmJhZjVjZTNhZCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FHNYLMPP360.m3u8"
+      "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODg1MTYyMCZ1dWlkPTMyNTMyZmUwNTRjNzRhMDU5YmIyZjlmYTA5MGRlY2U0JnM9MzgzMTRlZGQ0OTJhMTg5ZjlhYTVmNmU2ZWJiMjUxMzImdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNYLMPP360.m3u8"
     ]
   },
   {
@@ -3355,9 +3745,9 @@
     "kw": [
       "湖南爱晚"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODAxMjA0JnV1aWQ9MzNiODUwMzcyYTgyNDU1NmFlMDJmN2I3YWRjODE4NGQmcz02M2NlOGYwZGYwYmI1NDgxMTU5YWQ5OWE2ZjUyYWIwMyZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FHNGGMPP360.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODg1MTYwNCZ1dWlkPTg3MzhmYjE5ZmFmZDRmNTM5OWEzNzZkZTViMGVmMDI5JnM9YzRmNzQwYTA0NmNmNTNmZTIzNWIzZGJlMGU0MjZmMmYmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNGGMPP360.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODAxMjA0JnV1aWQ9MzNiODUwMzcyYTgyNDU1NmFlMDJmN2I3YWRjODE4NGQmcz02M2NlOGYwZGYwYmI1NDgxMTU5YWQ5OWE2ZjUyYWIwMyZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FHNGGMPP360.m3u8"
+      "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODg1MTYwNCZ1dWlkPTg3MzhmYjE5ZmFmZDRmNTM5OWEzNzZkZTViMGVmMDI5JnM9YzRmNzQwYTA0NmNmNTNmZTIzNWIzZGJlMGU0MjZmMmYmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNGGMPP360.m3u8"
     ]
   },
   {
@@ -3369,9 +3759,9 @@
     "kw": [
       "湖南电视剧"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1hbF9waG9uZTMmZXM9MTc5ODgwMTI2MCZ1dWlkPTdkZDM3NzY2OTY2NjRiNjE5NzcwYzQ4NmQzNGQ3M2Q4JnM9YzRiODdmOTYyMmFhNjA5YjlhMTkyMTRiZjRlMTQ2YjUmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNDSJMPP360.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1hbF9waG9uZTMmZXM9MTc5ODg1MTY2MiZ1dWlkPTcyOTZlZTc2MjJmNzRlYWM5NzllYjVmZmYwYWFjOTVmJnM9NDc1MzUwYTgzMjBhZGMzYzNhYTZiNDM2NTA0NmIyZjQmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNDSJMPP360.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1hbF9waG9uZTMmZXM9MTc5ODgwMTI2MCZ1dWlkPTdkZDM3NzY2OTY2NjRiNjE5NzcwYzQ4NmQzNGQ3M2Q4JnM9YzRiODdmOTYyMmFhNjA5YjlhMTkyMTRiZjRlMTQ2YjUmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNDSJMPP360.m3u8"
+      "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1hbF9waG9uZTMmZXM9MTc5ODg1MTY2MiZ1dWlkPTcyOTZlZTc2MjJmNzRlYWM5NzllYjVmZmYwYWFjOTVmJnM9NDc1MzUwYTgzMjBhZGMzYzNhYTZiNDM2NTA0NmIyZjQmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNDSJMPP360.m3u8"
     ]
   },
   {
@@ -3383,9 +3773,9 @@
     "kw": [
       "湖南经视"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODgwMTIyOSZ1dWlkPTgyYmI5NWJmMmYwMTQxNTI5YzllYTI1M2M1MDg3NmJlJnM9Y2I4OGE4NWYxYmFiNjMzMjVkZDg3MWVkNWM3MmNlYzAmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNJSMPP360.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODg1MTYyOSZ1dWlkPWVkYzY2OGY4OWFlMjRmMzc5N2I3ODM5NTA1ZWY2ZjhlJnM9Njc4MzE0ZWE3NTRkMGQzYjhmOGQxNjRlZjQ1YjhkNGYmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNJSMPP360.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODgwMTIyOSZ1dWlkPTgyYmI5NWJmMmYwMTQxNTI5YzllYTI1M2M1MDg3NmJlJnM9Y2I4OGE4NWYxYmFiNjMzMjVkZDg3MWVkNWM3MmNlYzAmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNJSMPP360.m3u8"
+      "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODg1MTYyOSZ1dWlkPWVkYzY2OGY4OWFlMjRmMzc5N2I3ODM5NTA1ZWY2ZjhlJnM9Njc4MzE0ZWE3NTRkMGQzYjhmOGQxNjRlZjQ1YjhkNGYmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNJSMPP360.m3u8"
     ]
   },
   {
@@ -3397,9 +3787,9 @@
     "kw": [
       "湖南都市"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODAxMjEzJnV1aWQ9ZWFjMWE1Yzc5MDJlNGYyMDgxMzk1ODU0NDg5N2I3MWEmcz1lZTZhMWE4ZjNlZmZlMGFjYzZiMmEwZGMzYmFlMjE0NiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FHNDSMPP360.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODg1MTYxMiZ1dWlkPTk1ZGYwZGMxNTBhMTQzOGRiNjEwM2Y5ZTc5ODQ2NmFhJnM9ODJjMzZkYzFlZjNjNzNjZmQ2NmQwYjY0NTgwMDliY2ImdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNDSMPP360.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODAxMjEzJnV1aWQ9ZWFjMWE1Yzc5MDJlNGYyMDgxMzk1ODU0NDg5N2I3MWEmcz1lZTZhMWE4ZjNlZmZlMGFjYzZiMmEwZGMzYmFlMjE0NiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FHNDSMPP360.m3u8"
+      "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODg1MTYxMiZ1dWlkPTk1ZGYwZGMxNTBhMTQzOGRiNjEwM2Y5ZTc5ODQ2NmFhJnM9ODJjMzZkYzFlZjNjNzNjZmQ2NmQwYjY0NTgwMDliY2ImdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FHNDSMPP360.m3u8"
     ]
   },
   {
@@ -3425,9 +3815,9 @@
     "kw": [
       "金鹰卡通"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODgwMTI0NSZ1dWlkPWViZWRkZTc3NDU0ZjRiNzY4M2JkOTU5ZmFkNDNmMDNmJnM9NDA2ZjE4MWU2MGU4NmJjYjNkMjQzMDMzNzlmN2JkZWMmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FJYKTMPP360.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODg1MTY0NSZ1dWlkPTIwODMwMmUwM2Y0NTRkMzJiMDgzOTNkN2FiNGI1M2FmJnM9NDEwODZhNGUxNGI5ZjdmNDlmZjkzN2MzOTU2NzkyNzYmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FJYKTMPP360.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODgwMTI0NSZ1dWlkPWViZWRkZTc3NDU0ZjRiNzY4M2JkOTU5ZmFkNDNmMDNmJnM9NDA2ZjE4MWU2MGU4NmJjYjNkMjQzMDMzNzlmN2JkZWMmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FJYKTMPP360.m3u8"
+      "/proxy?url=http%3A%2F%2Fphoneqq.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODg1MTY0NSZ1dWlkPTIwODMwMmUwM2Y0NTRkMzJiMDgzOTNkN2FiNGI1M2FmJnM9NDEwODZhNGUxNGI5ZjdmNDlmZjkzN2MzOTU2NzkyNzYmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA%2C%2FJYKTMPP360.m3u8"
     ]
   },
   {
@@ -3439,9 +3829,9 @@
     "kw": [
       "长沙新闻频道"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODAxMjY4JnV1aWQ9MWEzZWNiNDdiZDAzNDFiODk4YWQzNjkwOTJiNmQyMmEmcz1lNzk5M2IxYmQ3YjhjNGQ2MDY1NTQzMGY1OWIwYTEyOSZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FCSXWMPP360.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODUxNjcwJnV1aWQ9OGFjMWQzZjlhZTc0NGZiN2I2YzkwYTNiMzU4ODQwZGEmcz0zZDU5MmQwNjhkMDFiOWEwZTgzNjI4ZjEzZmU3OWM2MiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FCSXWMPP360.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODAxMjY4JnV1aWQ9MWEzZWNiNDdiZDAzNDFiODk4YWQzNjkwOTJiNmQyMmEmcz1lNzk5M2IxYmQ3YjhjNGQ2MDY1NTQzMGY1OWIwYTEyOSZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FCSXWMPP360.m3u8"
+      "/proxy?url=http%3A%2F%2Fphoneal.qing.mgtv.com%2Fnn_live%2Fnn_x64%2FY2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4ODUxNjcwJnV1aWQ9OGFjMWQzZjlhZTc0NGZiN2I2YzkwYTNiMzU4ODQwZGEmcz0zZDU5MmQwNjhkMDFiOWEwZTgzNjI4ZjEzZmU3OWM2MiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA%2C%2C%2FCSXWMPP360.m3u8"
     ]
   },
   {
@@ -3474,17 +3864,30 @@
     ]
   },
   {
+    "name": "名山综合",
+    "region": "中国大陆",
+    "group": "四川",
+    "sub": "四川 · 含免代理直连 (1源)",
+    "icon": "https://www.xn--rgv465a.top/tvlogo/名山综合.png",
+    "kw": [
+      "名山综合"
+    ],
+    "url": "https://m3u8channel-bx.yunxya.com/nmip-media/channellive/channel104666/playlist.m3u8",
+    "pool": [
+      "https://m3u8channel-bx.yunxya.com/nmip-media/channellive/channel104666/playlist.m3u8"
+    ]
+  },
+  {
     "name": "荥经综合",
     "region": "中国大陆",
     "group": "四川",
-    "sub": "四川 · 含免代理直连 (2源)",
+    "sub": "四川 · 测速优选 (1源)",
     "icon": "https://live.fanmingming.cn/tv/荥经综合.png",
     "kw": [
       "荥经综合"
     ],
-    "url": "https://m3u8channel-yj.yunxya.com/nmip-media/channellive/channel101140/playlist.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fm3u8channel-yj.yunxya.com%2Fnmip-media%2Fchannellive%2Fchannel101140%2Fplaylist.m3u8",
     "pool": [
-      "https://m3u8channel-yj.yunxya.com/nmip-media/channellive/channel101140/playlist.m3u8",
       "/proxy?url=http%3A%2F%2Fm3u8channel-yj.yunxya.com%2Fnmip-media%2Fchannellive%2Fchannel101140%2Fplaylist.m3u8"
     ]
   },
@@ -3493,7 +3896,7 @@
     "region": "中国大陆",
     "group": "四川",
     "sub": "四川 · 含免代理直连 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/雅安新闻综合.png",
+    "icon": "https://live.fanmingming.cn/tv/雅安新闻综合.png",
     "kw": [
       "雅安新闻综合"
     ],
@@ -3514,6 +3917,20 @@
     "url": "https://m3u8channel-yc.yunxya.com/nmip-media/channellive/channel100103/playlist.m3u8",
     "pool": [
       "https://m3u8channel-yc.yunxya.com/nmip-media/channellive/channel100103/playlist.m3u8"
+    ]
+  },
+  {
+    "name": "青川综合",
+    "region": "中国大陆",
+    "group": "四川",
+    "sub": "四川 · 测速优选 (1源)",
+    "icon": "https://live.fanmingming.cn/tv/青川综合.png",
+    "kw": [
+      "青川综合"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fqcfile.qcrmt.com%2Fnmip-media%2Fchannellive%2Fchannel100933%2Fplaylist.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fqcfile.qcrmt.com%2Fnmip-media%2Fchannellive%2Fchannel100933%2Fplaylist.m3u8"
     ]
   },
   {
@@ -3542,10 +3959,24 @@
     "url": "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=0022259e056a78ac3f7afcdbba1ea563&wsTime=1797426242",
     "pool": [
       "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=0022259e056a78ac3f7afcdbba1ea563&wsTime=1797426242",
-      "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=65d46e1020fab89a5b41a83f3154193c&wsTime=1797354280",
       "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549",
+      "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=9017e81b67087de8c6046c961704cf83&wsTime=1798531471",
       "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=4e913efa396b88dc499f8ba6e0d16bfe&wsTime=1798697048",
-      "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=9017e81b67087de8c6046c961704cf83&wsTime=1798531471"
+      "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=65d46e1020fab89a5b41a83f3154193c&wsTime=1797354280"
+    ]
+  },
+  {
+    "name": "Jingmen Comprehensive News Channel",
+    "region": "中国大陆",
+    "group": "湖北",
+    "sub": "湖北 · 含免代理直连 (1源)",
+    "icon": "https://www.tvchinese.net/uploads/tv/jmsxwpd.jpg",
+    "kw": [
+      "Jingmen Comprehensive News Channel"
+    ],
+    "url": "https://stream.jmtv.com.cn/xwzh/sd/live.m3u8?_upt=341f4b8e1791883036",
+    "pool": [
+      "https://stream.jmtv.com.cn/xwzh/sd/live.m3u8?_upt=341f4b8e1791883036"
     ]
   },
   {
@@ -3560,6 +3991,20 @@
     "url": "/proxy?url=http%3A%2F%2Flivestream.hannews.com.cn%2Fhannews%2F1511-hannews.m3u8%3FtxSecret%3D894cfb3bf400ee80f6b4c1a1ed0bd3ab%26txTime%3D760D3C40",
     "pool": [
       "/proxy?url=http%3A%2F%2Flivestream.hannews.com.cn%2Fhannews%2F1511-hannews.m3u8%3FtxSecret%3D894cfb3bf400ee80f6b4c1a1ed0bd3ab%26txTime%3D760D3C40"
+    ]
+  },
+  {
+    "name": "荆门公共频道",
+    "region": "中国大陆",
+    "group": "湖北",
+    "sub": "湖北 · 测速优选 (1源)",
+    "icon": "icon-192.png",
+    "kw": [
+      "荆门公共频道"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fstream.jmtv.com.cn%2Fngpd%2Fsd%2Flive.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fstream.jmtv.com.cn%2Fngpd%2Fsd%2Flive.m3u8"
     ]
   },
   {
@@ -3602,6 +4047,20 @@
     "url": "/proxy?url=http%3A%2F%2Flive.zohi.tv%3A80%2Fvideo%2Fs10001-fztv-3%2Findex.m3u8",
     "pool": [
       "/proxy?url=http%3A%2F%2Flive.zohi.tv%3A80%2Fvideo%2Fs10001-fztv-3%2Findex.m3u8"
+    ]
+  },
+  {
+    "name": "Anhui TV",
+    "region": "中国大陆",
+    "group": "安徽",
+    "sub": "安徽 · 测速优选 (1源)",
+    "icon": "https://i.imgur.com/gDn101f.png",
+    "kw": [
+      "Anhui TV"
+    ],
+    "url": "/proxy?url=https%3A%2F%2Frestream.pdtvhd.com%2Fmemfs%2Fc1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8",
+    "pool": [
+      "/proxy?url=https%3A%2F%2Frestream.pdtvhd.com%2Fmemfs%2Fc1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8"
     ]
   },
   {
@@ -3817,6 +4276,34 @@
     ]
   },
   {
+    "name": "Harbin Comprehensive News Channel",
+    "region": "中国大陆",
+    "group": "黑龙江",
+    "sub": "黑龙江 · 测速优选 (1源)",
+    "icon": "https://www.tvchinese.net/uploads/tv/haerbin.jpg",
+    "kw": [
+      "Harbin Comprehensive News Channel"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Flivenew.bingchengxinwen.cn%2Fxwzh_sd%2Fsd%2Flive.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Flivenew.bingchengxinwen.cn%2Fxwzh_sd%2Fsd%2Flive.m3u8"
+    ]
+  },
+  {
+    "name": "Harbin Lifestyle Channel",
+    "region": "中国大陆",
+    "group": "黑龙江",
+    "sub": "黑龙江 · 测速优选 (1源)",
+    "icon": "https://www.tvchinese.net/uploads/tv/haerbin.jpg",
+    "kw": [
+      "Harbin Lifestyle Channel"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Flivenew.bingchengxinwen.cn%2Fshpd_sd%2Fsd%2Flive.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Flivenew.bingchengxinwen.cn%2Fshpd_sd%2Fsd%2Flive.m3u8"
+    ]
+  },
+  {
     "name": "Harbin Movie Channel",
     "region": "中国大陆",
     "group": "黑龙江",
@@ -3890,16 +4377,15 @@
     "name": "九台综合",
     "region": "中国大陆",
     "group": "吉林",
-    "sub": "吉林 · 测速优选 (3源)",
+    "sub": "吉林 · 测速优选 (2源)",
     "icon": "https://raw.githubusercontent.com/fanmingming/live/main/tv/九台综合.png",
     "kw": [
       "九台综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fstream10.jlntv.cn%2Fjiutaitv%2Fsd%2Flive.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
+    "url": "/proxy?url=http%3A%2F%2Fstream10.jlntv.cn%2Fjiutaitv%2Fsd%2Flive.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fstream10.jlntv.cn%2Fjiutaitv%2Fsd%2Flive.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
-      "/proxy?url=http%3A%2F%2Fstream10.jlntv.cn%2Fjiutaitv%2Fsd%2Flive.m3u8%3Fzjild",
-      "/proxy?url=http%3A%2F%2Fstream10.jlntv.cn%2Fjiutaitv%2Fsd%2Flive.m3u8"
+      "/proxy?url=http%3A%2F%2Fstream10.jlntv.cn%2Fjiutaitv%2Fsd%2Flive.m3u8",
+      "/proxy?url=http%3A%2F%2Fstream10.jlntv.cn%2Fjiutaitv%2Fsd%2Flive.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D"
     ]
   },
   {
@@ -3914,6 +4400,20 @@
     "url": "/proxy?url=http%3A%2F%2Fstream2.jlntv.cn%2Fnaxw%2Fsd%2Flive.m3u8",
     "pool": [
       "/proxy?url=http%3A%2F%2Fstream2.jlntv.cn%2Fnaxw%2Fsd%2Flive.m3u8"
+    ]
+  },
+  {
+    "name": "前郭综合频道",
+    "region": "中国大陆",
+    "group": "吉林",
+    "sub": "吉林 · 测速优选 (1源)",
+    "icon": "icon-192.png",
+    "kw": [
+      "前郭综合频道"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fstream2.jlntv.cn%2Fqg%2Fsd%2Flive.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fstream2.jlntv.cn%2Fqg%2Fsd%2Flive.m3u8"
     ]
   },
   {
@@ -4047,14 +4547,13 @@
     "name": "德惠综合",
     "region": "中国大陆",
     "group": "吉林",
-    "sub": "吉林 · 测速优选 (2源)",
+    "sub": "吉林 · 测速优选 (1源)",
     "icon": "https://livecdn.zbds.org/logo/德惠综合.png",
     "kw": [
       "德惠综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fstream11.jlntv.cn%2Fdehuitv%2Fsd%2Flive.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
+    "url": "/proxy?url=http%3A%2F%2Fstream11.jlntv.cn%2Fdehuitv%2Fsd%2Flive.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fstream11.jlntv.cn%2Fdehuitv%2Fsd%2Flive.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
       "/proxy?url=http%3A%2F%2Fstream11.jlntv.cn%2Fdehuitv%2Fsd%2Flive.m3u8"
     ]
   },
@@ -4124,11 +4623,11 @@
     "kw": [
       "汪清综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fwq%2Fsd%2Flive.m3u8%3F_upt%3Deb80947d1699080781",
+    "url": "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fwq%2Fsd%2Flive.m3u8",
     "pool": [
+      "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fwq%2Fsd%2Flive.m3u8",
       "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fwq%2Fsd%2Flive.m3u8%3F_upt%3Deb80947d1699080781",
-      "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fwq%2Fsd%2Flive.m3u8%3Fzjild",
-      "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fwq%2Fsd%2Flive.m3u8"
+      "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fwq%2Fsd%2Flive.m3u8%3Fzjild"
     ]
   },
   {
@@ -4210,18 +4709,18 @@
     "kw": [
       "舒兰新闻综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fstream8.jlntv.cn%2Fshulan%2Fsd%2Flive.m3u8%3F_upt%3D332db6421699196585",
+    "url": "/proxy?url=http%3A%2F%2Fstream8.jlntv.cn%2Fshulan%2Fsd%2Flive.m3u8",
     "pool": [
+      "/proxy?url=http%3A%2F%2Fstream8.jlntv.cn%2Fshulan%2Fsd%2Flive.m3u8",
       "/proxy?url=http%3A%2F%2Fstream8.jlntv.cn%2Fshulan%2Fsd%2Flive.m3u8%3F_upt%3D332db6421699196585",
-      "/proxy?url=http%3A%2F%2Fstream8.jlntv.cn%2Fshulan%2Fsd%2Flive.m3u8%3Fzjild",
-      "/proxy?url=http%3A%2F%2Fstream8.jlntv.cn%2Fshulan%2Fsd%2Flive.m3u8"
+      "/proxy?url=http%3A%2F%2Fstream8.jlntv.cn%2Fshulan%2Fsd%2Flive.m3u8%3Fzjild"
     ]
   },
   {
     "name": "辉南新闻综合",
     "region": "中国大陆",
     "group": "吉林",
-    "sub": "吉林 · 测速优选 (2源)",
+    "sub": "吉林 · 测速优选 (3源)",
     "icon": "https://raw.githubusercontent.com/fanmingming/live/main/tv/辉南新闻综合.png",
     "kw": [
       "辉南新闻综合"
@@ -4229,7 +4728,8 @@
     "url": "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fhn%2Fsd%2Flive.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
     "pool": [
       "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fhn%2Fsd%2Flive.m3u8%3F%25E5%2585%25B3%25E6%25B3%25A8%25E5%25BE%25AE%25E4%25BF%25A1%25E5%2585%25AC%25E4%25BC%2597%25E5%258F%25B7%5B%25E6%2599%25B4%25E5%259B%25AD%5D",
-      "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fhn%2Fsd%2Flive.m3u8"
+      "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fhn%2Fsd%2Flive.m3u8",
+      "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fhn%2Fsd%2Flive.m3u8%3Fzjild"
     ]
   },
   {
@@ -4279,7 +4779,7 @@
     "region": "中国大陆",
     "group": "吉林",
     "sub": "吉林 · 测速优选 (1源)",
-    "icon": "https://livecdn.zbds.org/logo/长白山电视台.png",
+    "icon": "https://tb.zbds.top/logo/长白山电视台.png",
     "kw": [
       "长白山电视台"
     ],
@@ -4297,11 +4797,11 @@
     "kw": [
       "太谷新闻综合"
     ],
-    "url": "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&tpid=1516989100&type=0",
+    "url": "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&amp;amp;tpid=1516989100&amp;amp;type=0",
     "pool": [
-      "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&tpid=1516989100&type=0",
       "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&amp;amp;tpid=1516989100&amp;amp;type=0",
-      "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&amp;tpid=1516989100&amp;type=0"
+      "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&amp;tpid=1516989100&amp;type=0",
+      "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&tpid=1516989100&type=0"
     ]
   },
   {
@@ -4378,14 +4878,15 @@
     "name": "嘉峪关综合",
     "region": "中国大陆",
     "group": "甘肃",
-    "sub": "甘肃 · 含免代理直连 (1源)",
+    "sub": "甘肃 · 含免代理直连 (2源)",
     "icon": "https://www.xn--rgv465a.top/tvlogo/嘉峪关综合.png",
     "kw": [
       "嘉峪关综合"
     ],
     "url": "https://play.kankanlive.com/live/1656487214793905.m3u8",
     "pool": [
-      "https://play.kankanlive.com/live/1656487214793905.m3u8"
+      "https://play.kankanlive.com/live/1656487214793905.m3u8",
+      "/proxy?url=http%3A%2F%2Fplay.kankanlive.com%2Flive%2F1720583434627241.m3u8"
     ]
   },
   {
@@ -4417,20 +4918,6 @@
     ]
   },
   {
-    "name": "永昌综合",
-    "region": "中国大陆",
-    "group": "甘肃",
-    "sub": "甘肃 · 含免代理直连 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/永昌综合.png",
-    "kw": [
-      "永昌综合"
-    ],
-    "url": "https://play.kankanlive.com/live/1652755738635915.m3u8",
-    "pool": [
-      "https://play.kankanlive.com/live/1652755738635915.m3u8"
-    ]
-  },
-  {
     "name": "甘南综合",
     "region": "中国大陆",
     "group": "甘肃",
@@ -4449,7 +4936,7 @@
     "region": "中国大陆",
     "group": "甘肃",
     "sub": "甘肃 · 含免代理直连 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/甘肃经济.png",
+    "icon": "https://gitee.com/suxuang/epglogo/raw/master/gansu/Gansu2.png",
     "kw": [
       "甘肃经济"
     ],
@@ -4463,7 +4950,7 @@
     "region": "中国大陆",
     "group": "甘肃",
     "sub": "甘肃 · 含免代理直连 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/甘肃都市.png",
+    "icon": "https://gitee.com/suxuang/epglogo/raw/master/gansu/Gansu1.png",
     "kw": [
       "甘肃都市"
     ],
@@ -4548,7 +5035,7 @@
     "region": "中国大陆",
     "group": "内蒙古",
     "sub": "内蒙古 · 测速优选 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/内蒙农牧.png",
+    "icon": "https://live.fanmingming.cn/tv/内蒙古农牧.png",
     "kw": [
       "内蒙农牧"
     ],
@@ -4839,6 +5326,20 @@
     ]
   },
   {
+    "name": "THAIPBS-3",
+    "region": "中国大陆",
+    "group": "其他综合",
+    "sub": "其他综合 · 测速优选 (1源)",
+    "icon": "icon-192.png",
+    "kw": [
+      "THAIPBS-3"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fthaipbs-live.cdn.byteark.com%2Flive%2Fplaylist_480p%2Findex.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fthaipbs-live.cdn.byteark.com%2Flive%2Fplaylist_480p%2Findex.m3u8"
+    ]
+  },
+  {
     "name": "TV BRICS Chinese",
     "region": "中国大陆",
     "group": "其他综合",
@@ -4937,20 +5438,6 @@
     ]
   },
   {
-    "name": "九台",
-    "region": "中国大陆",
-    "group": "其他综合",
-    "sub": "其他综合 · 测速优选 (1源)",
-    "icon": "https://tb.zbds.top/logo/九台.png",
-    "kw": [
-      "九台"
-    ],
-    "url": "/proxy?url=http%3A%2F%2Fstream10.jlntv.cn%2Fjiutaitv%2Fsd%2Flive.m3u8%3Fzjild",
-    "pool": [
-      "/proxy?url=http%3A%2F%2Fstream10.jlntv.cn%2Fjiutaitv%2Fsd%2Flive.m3u8%3Fzjild"
-    ]
-  },
-  {
     "name": "九台综合",
     "region": "中国大陆",
     "group": "其他综合",
@@ -4962,6 +5449,20 @@
     "url": "/proxy?url=http%3A%2F%2Fstream10.jlntv.cn%2Fjiutaitv%2Fsd%2Flive.m3u8",
     "pool": [
       "/proxy?url=http%3A%2F%2Fstream10.jlntv.cn%2Fjiutaitv%2Fsd%2Flive.m3u8"
+    ]
+  },
+  {
+    "name": "云和新闻综合",
+    "region": "中国大陆",
+    "group": "其他综合",
+    "sub": "其他综合 · 测速优选 (1源)",
+    "icon": "https://tb.zbds.top/logo/云和新闻综合.png",
+    "kw": [
+      "云和新闻综合"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyunhe1%2F720p.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXyunhe1%2F720p.m3u8"
     ]
   },
   {
@@ -5021,20 +5522,6 @@
     ]
   },
   {
-    "name": "俄罗斯IGITV",
-    "region": "中国大陆",
-    "group": "其他综合",
-    "sub": "其他综合 · 测速优选 (1源)",
-    "icon": "icon-192.png",
-    "kw": [
-      "俄罗斯IGITV"
-    ],
-    "url": "/proxy?url=http%3A%2F%2Fhls-igi.cdnvideo.ru%2Figi%2Figi_hq%2Fplaylist.m3u8",
-    "pool": [
-      "/proxy?url=http%3A%2F%2Fhls-igi.cdnvideo.ru%2Figi%2Figi_hq%2Fplaylist.m3u8"
-    ]
-  },
-  {
     "name": "兴隆综合",
     "region": "中国大陆",
     "group": "其他综合",
@@ -5091,20 +5578,6 @@
     ]
   },
   {
-    "name": "句容影院",
-    "region": "中国大陆",
-    "group": "其他综合",
-    "sub": "其他综合 · 测速优选 (1源)",
-    "icon": "https://livecdn.zbds.org/logo/句容影院.png",
-    "kw": [
-      "句容影院"
-    ],
-    "url": "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fyingshis%2Fchunklist_w1994429382.m3u8%3Fzjiangsd",
-    "pool": [
-      "/proxy?url=http%3A%2F%2Fjrlive.jrntv.com%2Flive%2F_definst_%2Fyingshis%2Fchunklist_w1994429382.m3u8%3Fzjiangsd"
-    ]
-  },
-  {
     "name": "句容生活",
     "region": "中国大陆",
     "group": "其他综合",
@@ -5130,6 +5603,20 @@
     "url": "https://hrtv.118138.xyz/hr/5Y-w6KeG.m3u8",
     "pool": [
       "https://hrtv.118138.xyz/hr/5Y-w6KeG.m3u8"
+    ]
+  },
+  {
+    "name": "名山综合",
+    "region": "中国大陆",
+    "group": "其他综合",
+    "sub": "其他综合 · 含免代理直连 (1源)",
+    "icon": "https://www.xn--rgv465a.top/tvlogo/名山综合.png",
+    "kw": [
+      "名山综合"
+    ],
+    "url": "https://m3u8channel-bx.yunxya.com/nmip-media/channellive/channel104666/playlist.m3u8",
+    "pool": [
+      "https://m3u8channel-bx.yunxya.com/nmip-media/channellive/channel104666/playlist.m3u8"
     ]
   },
   {
@@ -5183,9 +5670,9 @@
     "kw": [
       "嵊泗综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXshengsi1%2F720p.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXshengzhou1%2F720p.m3u8%3Fzzhed",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXshengsi1%2F720p.m3u8"
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXshengzhou1%2F720p.m3u8%3Fzzhed"
     ]
   },
   {
@@ -5267,9 +5754,9 @@
     "kw": [
       "开化国家公园"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXkaihua2%2F720p.m3u8%3Fzzhed%23http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXkaihua2%2F720p.m3u8zzhed%23http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXkaihua2%2F720p.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXkaihua2%2F720p.m3u8%3Fzzhed",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXkaihua2%2F720p.m3u8%3Fzzhed%23http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXkaihua2%2F720p.m3u8zzhed%23http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXkaihua2%2F720p.m3u8"
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXkaihua2%2F720p.m3u8%3Fzzhed"
     ]
   },
   {
@@ -5285,20 +5772,6 @@
     "pool": [
       "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXkaihua1%2F720p.m3u8",
       "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXkaihua1%2F720p.m3u8%3Fzzhed"
-    ]
-  },
-  {
-    "name": "怀仁综合",
-    "region": "中国大陆",
-    "group": "其他综合",
-    "sub": "其他综合 · 含免代理直连 (1源)",
-    "icon": "https://livecdn.zbds.org/logo/怀仁综合.png",
-    "kw": [
-      "怀仁综合"
-    ],
-    "url": "https://1yp7hc5p.live.sxmty.com/live/hls/bff8529922344209985b6e49baa9555a/efa2543628fc4a7ea93d3d6c975f77dc-1.m3u8",
-    "pool": [
-      "https://1yp7hc5p.live.sxmty.com/live/hls/bff8529922344209985b6e49baa9555a/efa2543628fc4a7ea93d3d6c975f77dc-1.m3u8"
     ]
   },
   {
@@ -5319,14 +5792,15 @@
     "name": "敦化一套",
     "region": "中国大陆",
     "group": "其他综合",
-    "sub": "其他综合 · 测速优选 (1源)",
-    "icon": "https://tb.zbds.top/logo/敦化一套.png",
+    "sub": "其他综合 · 测速优选 (2源)",
+    "icon": "https://livecdn.zbds.org/logo/敦化一套.png",
     "kw": [
       "敦化一套"
     ],
     "url": "/proxy?url=http%3A%2F%2Fstream8.jlntv.cn%2Fdhtv%2Fplaylist.m3u8%3Fzjild",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fstream8.jlntv.cn%2Fdhtv%2Fplaylist.m3u8%3Fzjild"
+      "/proxy?url=http%3A%2F%2Fstream8.jlntv.cn%2Fdhtv%2Fplaylist.m3u8%3Fzjild",
+      "/proxy?url=http%3A%2F%2Fstream8.jlntv.cn%2Fdhtv%2Fplaylist.m3u8"
     ]
   },
   {
@@ -5352,9 +5826,9 @@
     "kw": [
       "文成综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXwencheng1%2F720p.m3u8%3Fzzhed%3F",
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXwencheng1%2F720p.m3u8%3Fzzhed",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXwencheng1%2F720p.m3u8%3Fzzhed%3F"
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXwencheng1%2F720p.m3u8%3Fzzhed"
     ]
   },
   {
@@ -5512,6 +5986,20 @@
     ]
   },
   {
+    "name": "梅河口综合",
+    "region": "中国大陆",
+    "group": "其他综合",
+    "sub": "其他综合 · 测速优选 (1源)",
+    "icon": "icon-192.png",
+    "kw": [
+      "梅河口综合"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fstream4.jlntv.cn%2Fmhk%2Fsd%2Flive.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fstream4.jlntv.cn%2Fmhk%2Fsd%2Flive.m3u8"
+    ]
+  },
+  {
     "name": "武义新闻综合",
     "region": "中国大陆",
     "group": "其他综合",
@@ -5599,29 +6087,14 @@
     "name": "汶川新闻综合",
     "region": "中国大陆",
     "group": "其他综合",
-    "sub": "其他综合 · 测速优选 (2源)",
+    "sub": "其他综合 · 测速优选 (1源)",
     "icon": "https://www.xn--rgv465a.top/tvlogo/汶川新闻综合.png",
     "kw": [
       "汶川新闻综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Ffile.ysxtv.cn%2Fcms%2Fvideos%2Fnmip-media%2Fchannellive%2Fchannel4%2Fplaylist.m3u8%3Fzsicd",
+    "url": "/proxy?url=http%3A%2F%2Ffile.ysxtv.cn%2Fcms%2Fvideos%2Fnmip-media%2Fchannellive%2Fchannel4%2Fplaylist.m3u8%3Fzsicd%23rtmp%3A%2F%2Ftv.mcrm.org.cn%3A1935%2Fchannellive%2Ftv01",
     "pool": [
-      "/proxy?url=http%3A%2F%2Ffile.ysxtv.cn%2Fcms%2Fvideos%2Fnmip-media%2Fchannellive%2Fchannel4%2Fplaylist.m3u8%3Fzsicd",
       "/proxy?url=http%3A%2F%2Ffile.ysxtv.cn%2Fcms%2Fvideos%2Fnmip-media%2Fchannellive%2Fchannel4%2Fplaylist.m3u8%3Fzsicd%23rtmp%3A%2F%2Ftv.mcrm.org.cn%3A1935%2Fchannellive%2Ftv01"
-    ]
-  },
-  {
-    "name": "沐川综合",
-    "region": "中国大陆",
-    "group": "其他综合",
-    "sub": "其他综合 · 测速优选 (1源)",
-    "icon": "https://www.xn--rgv465a.top/tvlogo/沐川综合.png",
-    "kw": [
-      "沐川综合"
-    ],
-    "url": "/proxy?url=http%3A%2F%2Ffile.ysxtv.cn%2Fcms%2Fvideos%2Fnmip-media%2Fchannellive%2Fchannel4%2Fplaylist.m3u8%3Fzsicd",
-    "pool": [
-      "/proxy?url=http%3A%2F%2Ffile.ysxtv.cn%2Fcms%2Fvideos%2Fnmip-media%2Fchannellive%2Fchannel4%2Fplaylist.m3u8%3Fzsicd"
     ]
   },
   {
@@ -5639,6 +6112,20 @@
     ]
   },
   {
+    "name": "泰国PBS",
+    "region": "中国大陆",
+    "group": "其他综合",
+    "sub": "其他综合 · 测速优选 (1源)",
+    "icon": "icon-192.png",
+    "kw": [
+      "泰国PBS"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fthaipbs-live.cdn.byteark.com%2Flive-en%2Fplaylist_720p%2Findex.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fthaipbs-live.cdn.byteark.com%2Flive-en%2Fplaylist_720p%2Findex.m3u8"
+    ]
+  },
+  {
     "name": "洞头综合",
     "region": "中国大陆",
     "group": "其他综合",
@@ -5647,9 +6134,9 @@
     "kw": [
       "洞头综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXdongtou1%2F720p.m3u8%3Fzzhed%3F",
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXdongtou1%2F720p.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXdongtou1%2F720p.m3u8%3Fzzhed%3F"
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXdongtou1%2F720p.m3u8"
     ]
   },
   {
@@ -5745,9 +6232,9 @@
     "kw": [
       "缙云综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXjinyun1%2F720p.m3u8%3Fzzhed",
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXjinyun1%2F720p.m3u8%3Fzzhed%3F",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXjinyun1%2F720p.m3u8%3Fzzhed"
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXjinyun1%2F720p.m3u8%3Fzzhed%3F"
     ]
   },
   {
@@ -5793,20 +6280,6 @@
     ]
   },
   {
-    "name": "荥经综合",
-    "region": "中国大陆",
-    "group": "其他综合",
-    "sub": "其他综合 · 含免代理直连 (1源)",
-    "icon": "https://tb.zbds.top/logo/荥经综合.png",
-    "kw": [
-      "荥经综合"
-    ],
-    "url": "https://m3u8channel-yj.yunxya.com/nmip-media/channellive/channel101140/playlist.m3u8",
-    "pool": [
-      "https://m3u8channel-yj.yunxya.com/nmip-media/channellive/channel101140/playlist.m3u8"
-    ]
-  },
-  {
     "name": "营山电视台",
     "region": "中国大陆",
     "group": "其他综合",
@@ -5829,10 +6302,10 @@
     "kw": [
       "衢江新闻综合"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXqujiang1%2F720p.m3u8%3Fzzhed",
+    "url": "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXqujiang1%2F720p.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXqujiang1%2F720p.m3u8%3Fzzhed",
-      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXqujiang1%2F720p.m3u8"
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXqujiang1%2F720p.m3u8",
+      "/proxy?url=http%3A%2F%2Fl.cztvcloud.com%2Fchannels%2Flantian%2FSXqujiang1%2F720p.m3u8%3Fzzhed"
     ]
   },
   {
@@ -5878,17 +6351,17 @@
     ]
   },
   {
-    "name": "越南越南",
+    "name": "辉南新闻",
     "region": "中国大陆",
     "group": "其他综合",
     "sub": "其他综合 · 测速优选 (1源)",
-    "icon": "icon-192.png",
+    "icon": "https://tb.zbds.top/logo/辉南新闻.png",
     "kw": [
-      "越南越南"
+      "辉南新闻"
     ],
-    "url": "/proxy?url=http%3A%2F%2Fantvlive.ab5c6921.cdnviet.com%2Fantv%2Fchunklist.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fhn%2Fsd%2Flive.m3u8%3Fzjild",
     "pool": [
-      "/proxy?url=http%3A%2F%2Fantvlive.ab5c6921.cdnviet.com%2Fantv%2Fchunklist.m3u8"
+      "/proxy?url=http%3A%2F%2Fstream5.jlntv.cn%2Fhn%2Fsd%2Flive.m3u8%3Fzjild"
     ]
   },
   {
@@ -5945,6 +6418,20 @@
     "url": "/proxy?url=http%3A%2F%2Fstream2.jlntv.cn%2Fja%2Fsd%2Flive.m3u8",
     "pool": [
       "/proxy?url=http%3A%2F%2Fstream2.jlntv.cn%2Fja%2Fsd%2Flive.m3u8"
+    ]
+  },
+  {
+    "name": "青川综合",
+    "region": "中国大陆",
+    "group": "其他综合",
+    "sub": "其他综合 · 测速优选 (1源)",
+    "icon": "https://tb.zbds.top/logo/青川综合.png",
+    "kw": [
+      "青川综合"
+    ],
+    "url": "/proxy?url=http%3A%2F%2Fqcfile.qcrmt.com%2Fnmip-media%2Fchannellive%2Fchannel100933%2Fplaylist.m3u8",
+    "pool": [
+      "/proxy?url=http%3A%2F%2Fqcfile.qcrmt.com%2Fnmip-media%2Fchannellive%2Fchannel100933%2Fplaylist.m3u8"
     ]
   },
   {
@@ -6082,10 +6569,10 @@
     "kw": [
       "韩国EBS第一频道"
     ],
-    "url": "/proxy?url=http%3A%2F%2Febsonairios.ebs.co.kr%2Fgroundwavetablet500k%2Ftablet500k%2Fgroundwavetablet500k.m3u8",
+    "url": "/proxy?url=http%3A%2F%2Febsonairios.ebs.co.kr%2Fgroundwavetablet500k%2Ftablet500k%2Fplaylist.m3u8",
     "pool": [
-      "/proxy?url=http%3A%2F%2Febsonairios.ebs.co.kr%2Fgroundwavetablet500k%2Ftablet500k%2Fgroundwavetablet500k.m3u8",
-      "/proxy?url=http%3A%2F%2Febsonairios.ebs.co.kr%2Fgroundwavetablet500k%2Ftablet500k%2Fplaylist.m3u8"
+      "/proxy?url=http%3A%2F%2Febsonairios.ebs.co.kr%2Fgroundwavetablet500k%2Ftablet500k%2Fplaylist.m3u8",
+      "/proxy?url=http%3A%2F%2Febsonairios.ebs.co.kr%2Fgroundwavetablet500k%2Ftablet500k%2Fgroundwavetablet500k.m3u8"
     ]
   },
   {
